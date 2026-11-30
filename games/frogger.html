@@ -2,115 +2,191 @@
 <html lang="cs"><head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
-<title>Frogger</title>
+<title>Frogger v2</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#0b3d2e,#052e1f);font-family:system-ui,sans-serif;color:#fff;user-select:none;touch-action:none}
-#leave{position:fixed;top:12px;left:12px;z-index:99;width:48px;height:48px;border:none;border-radius:14px;background:linear-gradient(145deg,#f87171,#dc2626);color:#fff;font-size:28px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(220,38,38,.45)}
-h1{margin-bottom:6px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
-#sc{margin-bottom:8px;font-weight:700}
-canvas{border-radius:14px;max-width:96vw;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+body{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#020617;font-family:system-ui,sans-serif;color:#fff;user-select:none;touch-action:none;
+}
+#leave{
+  position:fixed;top:12px;left:12px;z-index:99;width:48px;height:48px;border:none;border-radius:14px;
+  background:#ef4444;color:#fff;font-size:28px;font-weight:900;cursor:pointer;
+}
+h1{margin-bottom:4px;font-size:1.5rem}
+.badge{display:inline-block;background:#22c55e;color:#052e16;font-weight:900;font-size:.7rem;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+#sc{margin-bottom:8px;font-weight:700;font-size:1.1rem}
+canvas{border:3px solid #22c55e;border-radius:12px;max-width:96vw;cursor:pointer;box-shadow:0 0 40px rgba(34,197,94,.25)}
 .hint{margin-top:10px;color:#86efac;font-size:.8rem}
 </style></head><body>
 <button type="button" id="leave">&times;</button>
 <h1>FROGGER</h1>
+<div class="badge">REALISTICKY VZHLED</div>
 <div id="sc">Score 0</div>
 <canvas id="c" width="400" height="480"></canvas>
-<p class="hint">Sipky / WASD · dostan se nahoru</p>
+<p class="hint">Sipky / WASD · prejdi silnici nahoru</p>
 <script>
 (function(){
 document.getElementById("leave").onclick=function(){location.href="../index.html";};
-var cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=400,H=480,CS=40;
-var frog={x:4,y:11},cars=[],score=0,run=false,dead=false;
+var cv=document.getElementById("c"),ctx=cv.getContext("2d");
+var W=400,H=480,CS=40;
+var frog={x:4,y:11},cars=[],score=0,run=false,dead=false,frame=0;
 function spawn(){
   cars=[];
   for(var row=0;row<5;row++){
     var y=2+row,spd=(row%2?1:-1)*(1.2+row*0.25),n=2+((row*2)%3);
-    for(var i=0;i<n;i++)cars.push({x:(i*5+row)%12,y:y,w:2,spd:spd,color:["#ef4444","#f97316","#eab308","#3b82f6","#a855f7"][row]});
+    for(var i=0;i<n;i++){
+      cars.push({x:(i*5+row)%12,y:y,w:2,spd:spd,color:["#dc2626","#ea580c","#ca8a04","#2563eb","#7c3aed"][row]});
+    }
   }
 }
 function reset(){frog={x:4,y:11};spawn();run=true;dead=false;}
-function drawCar(c){
-  var x=c.x*CS,y=c.y*CS,w=c.w*CS,h=CS,dir=c.spd>0?1:-1;
-  ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x+4,y+h-8,w-6,5);
-  ctx.fillStyle=c.color;
-  ctx.beginPath();
-  ctx.moveTo(x+6,y+10);ctx.lineTo(x+w-6,y+10);ctx.lineTo(x+w-2,y+18);
-  ctx.lineTo(x+w-2,y+h-12);ctx.lineTo(x+6,y+h-12);ctx.lineTo(x+2,y+18);
-  ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(x+w*0.22,y+12,w*0.45,10);
-  ctx.fillStyle="#7dd3fc";
-  if(dir>0){ctx.fillRect(x+w*0.55,y+13,w*0.22,9);ctx.fillRect(x+w*0.28,y+13,w*0.18,9);}
-  else{ctx.fillRect(x+w*0.2,y+13,w*0.22,9);ctx.fillRect(x+w*0.5,y+13,w*0.18,9);}
-  ctx.fillStyle="#111";
-  ctx.beginPath();ctx.arc(x+14,y+h-11,5,0,6.28);ctx.fill();
-  ctx.beginPath();ctx.arc(x+w-14,y+h-11,5,0,6.28);ctx.fill();
-  ctx.fillStyle="#666";
-  ctx.beginPath();ctx.arc(x+14,y+h-11,2,0,6.28);ctx.fill();
-  ctx.beginPath();ctx.arc(x+w-14,y+h-11,2,0,6.28);ctx.fill();
-  ctx.fillStyle=dir>0?"#fde68a":"#fca5a5";
-  if(dir>0)ctx.fillRect(x+w-5,y+20,3,6);else ctx.fillRect(x+2,y+20,3,6);
+function carDraw(c){
+  var x=c.x*CS+2,y=c.y*CS+6,w=c.w*CS-4,h=CS-12,dir=c.spd>0?1:-1;
+  // shadow
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(x+2,y+h-2,w,5);
+  // body
+  ctx.fillStyle=c.color;ctx.fillRect(x,y+4,w,h-6);
+  // rounded top via extra rect
+  ctx.fillRect(x+6,y,w-12,8);
+  // windows
+  ctx.fillStyle="#93c5fd";
+  ctx.fillRect(x+w*0.15,y+6,w*0.25,8);
+  ctx.fillRect(x+w*0.55,y+6,w*0.25,8);
+  // roof dark
+  ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x+w*0.2,y+2,w*0.5,5);
+  // wheels
+  ctx.fillStyle="#0a0a0a";
+  ctx.fillRect(x+6,y+h-8,10,8);
+  ctx.fillRect(x+w-16,y+h-8,10,8);
+  ctx.fillStyle="#737373";
+  ctx.fillRect(x+8,y+h-6,6,4);
+  ctx.fillRect(x+w-14,y+h-6,6,4);
+  // headlights
+  ctx.fillStyle=dir>0?"#fef08a":"#fecaca";
+  if(dir>0)ctx.fillRect(x+w-4,y+10,4,6);
+  else ctx.fillRect(x,y+10,4,6);
 }
-function drawFrog(fx,fy){
+function frogDraw(fx,fy){
   var cx=fx*CS+CS/2,cy=fy*CS+CS/2;
-  ctx.fillStyle="#16a34a";
-  ctx.beginPath();ctx.ellipse(cx-12,cy+8,7,4,0.4,0,6.28);ctx.fill();
-  ctx.beginPath();ctx.ellipse(cx+12,cy+8,7,4,-0.4,0,6.28);ctx.fill();
-  ctx.beginPath();ctx.ellipse(cx-10,cy-6,6,4,0.5,0,6.28);ctx.fill();
-  ctx.beginPath();ctx.ellipse(cx+10,cy-6,6,4,-0.5,0,6.28);ctx.fill();
-  var g=ctx.createRadialGradient(cx-3,cy-4,2,cx,cy,16);
-  g.addColorStop(0,"#86efac");g.addColorStop(0.6,"#4ade80");g.addColorStop(1,"#16a34a");
-  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy+1,13,12,0,0,6.28);ctx.fill();
-  ctx.fillStyle="rgba(220,252,231,.55)";ctx.beginPath();ctx.ellipse(cx,cy+4,7,6,0,0,6.28);ctx.fill();
-  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(cx-5,cy-7,4.5,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(cx+5,cy-7,4.5,0,6.28);ctx.fill();
-  ctx.fillStyle="#14532d";ctx.beginPath();ctx.arc(cx-4.5,cy-7,2.2,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(cx+5.5,cy-7,2.2,0,6.28);ctx.fill();
-  ctx.strokeStyle="#14532d";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy+2,5,0.15,Math.PI-0.15);ctx.stroke();
-}
-function drawGrass(y,h,dark){
-  var g=ctx.createLinearGradient(0,y,0,y+h);
-  g.addColorStop(0,dark?"#166534":"#22c55e");g.addColorStop(1,dark?"#14532d":"#16a34a");
-  ctx.fillStyle=g;ctx.fillRect(0,y,W,h);
-  ctx.strokeStyle="rgba(255,255,255,.12)";ctx.lineWidth=1;
-  for(var i=0;i<40;i++){var gx=(i*37+y*3)%W,gy=y+8+(i%5)*6;ctx.beginPath();ctx.moveTo(gx,gy+8);ctx.lineTo(gx+2,gy);ctx.stroke();}
+  // back legs
+  ctx.fillStyle="#15803d";
+  ctx.fillRect(cx-16,cy+4,10,8);
+  ctx.fillRect(cx+6,cy+4,10,8);
+  // front legs
+  ctx.fillRect(cx-14,cy-8,9,7);
+  ctx.fillRect(cx+5,cy-8,9,7);
+  // body
+  ctx.fillStyle="#4ade80";
+  ctx.beginPath();ctx.arc(cx,cy,13,0,6.28);ctx.fill();
+  // belly
+  ctx.fillStyle="#bbf7d0";
+  ctx.beginPath();ctx.arc(cx,cy+3,7,0,6.28);ctx.fill();
+  // head bump
+  ctx.fillStyle="#22c55e";
+  ctx.beginPath();ctx.arc(cx,cy-6,9,0,6.28);ctx.fill();
+  // eyes
+  ctx.fillStyle="#fff";
+  ctx.beginPath();ctx.arc(cx-5,cy-9,4,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+5,cy-9,4,0,6.28);ctx.fill();
+  ctx.fillStyle="#14532d";
+  ctx.beginPath();ctx.arc(cx-4,cy-9,2,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.arc(cx+6,cy-9,2,0,6.28);ctx.fill();
 }
 function loop(){
+  frame++;
   if(run&&!dead){
     for(var i=0;i<cars.length;i++){
-      var c=cars[i];c.x+=c.spd*0.05;if(c.x>12)c.x=-c.w;if(c.x<-c.w)c.x=12;
+      var c=cars[i];
+      c.x+=c.spd*0.05;
+      if(c.x>12)c.x=-c.w;
+      if(c.x<-c.w)c.x=12;
       if(c.y===frog.y&&frog.x+0.7>c.x&&frog.x<c.x+c.w){dead=true;run=false;}
     }
     if(frog.y<=0){score++;document.getElementById("sc").textContent="Score "+score;frog={x:4,y:11};}
   }
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
-  var wg=ctx.createLinearGradient(0,0,0,CS);wg.addColorStop(0,"#0284c7");wg.addColorStop(1,"#0369a1");
-  ctx.fillStyle=wg;ctx.fillRect(0,0,W,CS);
-  ctx.fillStyle="#4ade80";
-  for(var p=0;p<5;p++){ctx.beginPath();ctx.arc(40+p*80,CS/2,14,0,6.28);ctx.fill();ctx.fillStyle="#166534";ctx.beginPath();ctx.arc(40+p*80,CS/2,4,0,6.28);ctx.fill();ctx.fillStyle="#4ade80";}
-  drawGrass(CS,CS,false);
-  for(var r=2;r<=6;r++){
-    var y=r*CS;var ag=ctx.createLinearGradient(0,y,0,y+CS);
-    ag.addColorStop(0,"#374151");ag.addColorStop(0.5,"#1f2937");ag.addColorStop(1,"#374151");
-    ctx.fillStyle=ag;ctx.fillRect(0,y,W,CS);
-    if(r<6){ctx.strokeStyle="#fbbf24";ctx.lineWidth=2;ctx.setLineDash([12,14]);ctx.beginPath();ctx.moveTo(0,y+CS);ctx.lineTo(W,y+CS);ctx.stroke();ctx.setLineDash([]);}
+
+  // === SCENE ===
+  // night sky top
+  ctx.fillStyle="#0c4a6e";ctx.fillRect(0,0,W,CS);
+  // water ripples
+  ctx.strokeStyle="rgba(125,211,252,.35)";ctx.lineWidth=2;
+  for(var i=0;i<6;i++){
+    ctx.beginPath();
+    ctx.moveTo(10+i*65,(frame*0.5+i*8)%CS);
+    ctx.lineTo(40+i*65,(frame*0.5+i*8+6)%CS);
+    ctx.stroke();
   }
-  drawGrass(7*CS,CS*2,true);
-  drawGrass(9*CS,CS*3,false);
-  ctx.fillStyle="#94a3b8";ctx.fillRect(0,CS*2-3,W,3);ctx.fillRect(0,CS*7,W,3);
-  for(i=0;i<cars.length;i++)drawCar(cars[i]);
-  drawFrog(frog.x,frog.y);
-  if(!run&&!dead){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText("Klikni / sipka = start",W/2,H/2);}
-  if(dead){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fecaca";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2);ctx.fillStyle="#fff";ctx.font="14px system-ui";ctx.fillText("Klikni pro restart",W/2,H/2+28);}
+  // lilypads
+  for(var p=0;p<5;p++){
+    ctx.fillStyle="#16a34a";
+    ctx.beginPath();ctx.arc(40+p*80,CS/2,13,0,6.28);ctx.fill();
+    ctx.fillStyle="#14532d";
+    ctx.beginPath();ctx.arc(40+p*80,CS/2,4,0,6.28);ctx.fill();
+  }
+
+  // safe grass band
+  ctx.fillStyle="#15803d";ctx.fillRect(0,CS,W,CS);
+  ctx.fillStyle="#22c55e";
+  for(var g=0;g<20;g++)ctx.fillRect((g*23+10)%W,CS+8+(g%3)*10,3,8);
+
+  // ROAD
+  for(var r=2;r<=6;r++){
+    var y=r*CS;
+    ctx.fillStyle=(r%2===0)?"#1f2937":"#111827";
+    ctx.fillRect(0,y,W,CS);
+  }
+  // yellow dashes
+  ctx.strokeStyle="#facc15";ctx.lineWidth=3;ctx.setLineDash([16,12]);
+  for(var r=2;r<6;r++){
+    ctx.beginPath();ctx.moveTo(0,r*CS+CS);ctx.lineTo(W,r*CS+CS);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // curb
+  ctx.fillStyle="#9ca3af";ctx.fillRect(0,CS*2-4,W,4);ctx.fillRect(0,CS*7,W,4);
+
+  // lower park
+  ctx.fillStyle="#166534";ctx.fillRect(0,CS*7,W,CS*2);
+  ctx.fillStyle="#14532d";
+  for(var g=0;g<25;g++)ctx.fillRect((g*19)%W,CS*7+6+(g%4)*12,2,7);
+
+  // start zone
+  ctx.fillStyle="#22c55e";ctx.fillRect(0,CS*9,W,CS*3);
+  ctx.fillStyle="#16a34a";
+  for(var g=0;g<30;g++)ctx.fillRect((g*17+5)%W,CS*9+8+(g%5)*14,3,9);
+  // home plate marker
+  ctx.fillStyle="rgba(255,255,255,.2)";
+  ctx.fillRect(frog.x*CS+4,CS*11+8,CS-8,CS-16);
+
+  // cars
+  for(i=0;i<cars.length;i++)carDraw(cars[i]);
+  // frog
+  frogDraw(frog.x,frog.y);
+
+  if(!run&&!dead){
+    ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#4ade80";ctx.font="bold 22px system-ui";ctx.textAlign="center";
+    ctx.fillText("NOVY VZHLED · KLIKNI START",W/2,H/2);
+  }
+  if(dead){
+    ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fecaca";ctx.font="bold 28px system-ui";ctx.textAlign="center";
+    ctx.fillText("Game Over",W/2,H/2);
+    ctx.fillStyle="#fff";ctx.font="14px system-ui";ctx.fillText("Klikni pro restart",W/2,H/2+30);
+  }
   requestAnimationFrame(loop);
 }
 function move(dx,dy){
-  if(!run){reset();return;}if(dead){reset();return;}
-  frog.x=Math.max(0,Math.min(9,frog.x+dx));frog.y=Math.max(0,Math.min(11,frog.y+dy));
+  if(!run){reset();return;}
+  if(dead){reset();return;}
+  frog.x=Math.max(0,Math.min(9,frog.x+dx));
+  frog.y=Math.max(0,Math.min(11,frog.y+dy));
 }
 document.addEventListener("keydown",function(e){
-  if(["ArrowUp","KeyW"].indexOf(e.code)>=0){e.preventDefault();move(0,-1);}
-  if(["ArrowDown","KeyS"].indexOf(e.code)>=0){e.preventDefault();move(0,1);}
-  if(["ArrowLeft","KeyA"].indexOf(e.code)>=0){e.preventDefault();move(-1,0);}
-  if(["ArrowRight","KeyD"].indexOf(e.code)>=0){e.preventDefault();move(1,0);}
+  if(e.code==="ArrowUp"||e.code==="KeyW"){e.preventDefault();move(0,-1);}
+  if(e.code==="ArrowDown"||e.code==="KeyS"){e.preventDefault();move(0,1);}
+  if(e.code==="ArrowLeft"||e.code==="KeyA"){e.preventDefault();move(-1,0);}
+  if(e.code==="ArrowRight"||e.code==="KeyD"){e.preventDefault();move(1,0);}
 });
 cv.addEventListener("pointerdown",function(){if(!run||dead)reset();});
 requestAnimationFrame(loop);
