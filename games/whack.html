@@ -52,10 +52,10 @@ h1 { margin-bottom: 8px; }
 /* hole opening - clips the mole */
 .hole {
   position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 20%;
-  bottom: 28%;
+  left: 8%;
+  right: 8%;
+  top: 10%;
+  bottom: 22%;
   background: #1a120a;
   border-radius: 50%;
   overflow: hidden;
@@ -64,23 +64,24 @@ h1 { margin-bottom: 8px; }
 .mole {
   position: absolute;
   left: 50%;
-  width: 70%;
-  height: 70%;
+  width: 88%;
+  height: 92%;
   bottom: 0;
-  transform: translateX(-50%) translateY(100%);
+  transform: translateX(-50%) translateY(110%);
   transition: transform 0.2s ease-out;
-  background: #b8956c;
-  border-radius: 50% 50% 45% 45%;
+  background: #d4a574;
+  border-radius: 50% 50% 42% 42%;
+  box-shadow: inset 0 -10px 16px rgba(0,0,0,.25), 0 0 0 2px rgba(0,0,0,.15);
   z-index: 2;
 }
 .mole.up {
-  transform: translateX(-50%) translateY(15%);
+  transform: translateX(-50%) translateY(5%);
 }
 .mole .eye {
   position: absolute;
   top: 32%;
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   background: #111;
   border-radius: 50%;
   border: 2px solid #fff;
@@ -91,9 +92,9 @@ h1 { margin-bottom: 8px; }
   position: absolute;
   left: 50%;
   top: 52%;
-  width: 14px;
-  height: 10px;
-  margin-left: -7px;
+  width: 18px;
+  height: 14px;
+  margin-left: -9px;
   background: #5c4033;
   border-radius: 50%;
 }
@@ -102,8 +103,8 @@ h1 { margin-bottom: 8px; }
   position: absolute;
   left: 4%;
   right: 4%;
-  bottom: 8%;
-  height: 36%;
+  bottom: 4%;
+  height: 28%;
   background: #8b5a2b;
   border-radius: 50% 50% 40% 40%;
   z-index: 3;
