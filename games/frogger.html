@@ -1,44 +1,22 @@
 <!DOCTYPE html>
 <html lang="cs"><head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
 <title>Frogger</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b3d2e;font-family:system-ui,sans-serif;color:#fff;user-select:none;touch-action:none}
-#leave{position:fixed;top:12px;left:12px;z-index:99;width:48px;height:48px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-size:28px;font-weight:900;cursor:pointer}
-h1{margin-bottom:6px}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#0b3d2e,#052e1f);font-family:system-ui,sans-serif;color:#fff;user-select:none;touch-action:none}
+#leave{position:fixed;top:12px;left:12px;z-index:99;width:48px;height:48px;border:none;border-radius:14px;background:linear-gradient(145deg,#f87171,#dc2626);color:#fff;font-size:28px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(220,38,38,.45)}
+h1{margin-bottom:6px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
 #sc{margin-bottom:8px;font-weight:700}
-canvas{border-radius:10px;max-width:96vw;background:#14532d;cursor:pointer}
-.hint{margin-top:8px;color:#86efac;font-size:.8rem}
-
-/* visual polish – no gameplay changes */
-html{-webkit-tap-highlight-color:transparent}
-body{
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;
-}
-#leave,.leave-btn,button#leave{
-  position:fixed!important;top:12px!important;left:12px!important;z-index:9999!important;
-  width:48px!important;height:48px!important;border:none!important;border-radius:14px!important;
-  background:linear-gradient(145deg,#f87171,#dc2626)!important;color:#fff!important;
-  font-size:28px!important;font-weight:900!important;cursor:pointer!important;
-  box-shadow:0 6px 20px rgba(220,38,38,.45)!important;line-height:1!important;
-}
-#leave:active,.leave-btn:active,button#leave:active{transform:scale(.94)}
-canvas{
-  border-radius:14px!important;
-  box-shadow:0 16px 40px rgba(0,0,0,.35)!important;
-}
-h1{
-  letter-spacing:.02em;
-  text-shadow:0 2px 12px rgba(0,0,0,.25);
-}
-
+canvas{border-radius:14px;max-width:96vw;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.hint{margin-top:10px;color:#86efac;font-size:.8rem}
 </style></head><body>
 <button type="button" id="leave">&times;</button>
 <h1>FROGGER</h1>
 <div id="sc">Score 0</div>
 <canvas id="c" width="400" height="480"></canvas>
-<p class="hint">Sipky / WASD \u00b7 dostan se nahoru</p>
+<p class="hint">Sipky / WASD · dostan se nahoru</p>
 <script>
 (function(){
 document.getElementById("leave").onclick=function(){location.href="../index.html";};
@@ -52,6 +30,49 @@ function spawn(){
   }
 }
 function reset(){frog={x:4,y:11};spawn();run=true;dead=false;}
+function drawCar(c){
+  var x=c.x*CS,y=c.y*CS,w=c.w*CS,h=CS,dir=c.spd>0?1:-1;
+  ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(x+4,y+h-8,w-6,5);
+  ctx.fillStyle=c.color;
+  ctx.beginPath();
+  ctx.moveTo(x+6,y+10);ctx.lineTo(x+w-6,y+10);ctx.lineTo(x+w-2,y+18);
+  ctx.lineTo(x+w-2,y+h-12);ctx.lineTo(x+6,y+h-12);ctx.lineTo(x+2,y+18);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(x+w*0.22,y+12,w*0.45,10);
+  ctx.fillStyle="#7dd3fc";
+  if(dir>0){ctx.fillRect(x+w*0.55,y+13,w*0.22,9);ctx.fillRect(x+w*0.28,y+13,w*0.18,9);}
+  else{ctx.fillRect(x+w*0.2,y+13,w*0.22,9);ctx.fillRect(x+w*0.5,y+13,w*0.18,9);}
+  ctx.fillStyle="#111";
+  ctx.beginPath();ctx.arc(x+14,y+h-11,5,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.arc(x+w-14,y+h-11,5,0,6.28);ctx.fill();
+  ctx.fillStyle="#666";
+  ctx.beginPath();ctx.arc(x+14,y+h-11,2,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.arc(x+w-14,y+h-11,2,0,6.28);ctx.fill();
+  ctx.fillStyle=dir>0?"#fde68a":"#fca5a5";
+  if(dir>0)ctx.fillRect(x+w-5,y+20,3,6);else ctx.fillRect(x+2,y+20,3,6);
+}
+function drawFrog(fx,fy){
+  var cx=fx*CS+CS/2,cy=fy*CS+CS/2;
+  ctx.fillStyle="#16a34a";
+  ctx.beginPath();ctx.ellipse(cx-12,cy+8,7,4,0.4,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+12,cy+8,7,4,-0.4,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx-10,cy-6,6,4,0.5,0,6.28);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+10,cy-6,6,4,-0.5,0,6.28);ctx.fill();
+  var g=ctx.createRadialGradient(cx-3,cy-4,2,cx,cy,16);
+  g.addColorStop(0,"#86efac");g.addColorStop(0.6,"#4ade80");g.addColorStop(1,"#16a34a");
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy+1,13,12,0,0,6.28);ctx.fill();
+  ctx.fillStyle="rgba(220,252,231,.55)";ctx.beginPath();ctx.ellipse(cx,cy+4,7,6,0,0,6.28);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(cx-5,cy-7,4.5,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(cx+5,cy-7,4.5,0,6.28);ctx.fill();
+  ctx.fillStyle="#14532d";ctx.beginPath();ctx.arc(cx-4.5,cy-7,2.2,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(cx+5.5,cy-7,2.2,0,6.28);ctx.fill();
+  ctx.strokeStyle="#14532d";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy+2,5,0.15,Math.PI-0.15);ctx.stroke();
+}
+function drawGrass(y,h,dark){
+  var g=ctx.createLinearGradient(0,y,0,y+h);
+  g.addColorStop(0,dark?"#166534":"#22c55e");g.addColorStop(1,dark?"#14532d":"#16a34a");
+  ctx.fillStyle=g;ctx.fillRect(0,y,W,h);
+  ctx.strokeStyle="rgba(255,255,255,.12)";ctx.lineWidth=1;
+  for(var i=0;i<40;i++){var gx=(i*37+y*3)%W,gy=y+8+(i%5)*6;ctx.beginPath();ctx.moveTo(gx,gy+8);ctx.lineTo(gx+2,gy);ctx.stroke();}
+}
 function loop(){
   if(run&&!dead){
     for(var i=0;i<cars.length;i++){
@@ -60,14 +81,25 @@ function loop(){
     }
     if(frog.y<=0){score++;document.getElementById("sc").textContent="Score "+score;frog={x:4,y:11};}
   }
-  ctx.fillStyle="#14532d";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#1e293b";for(var r=2;r<=6;r++)ctx.fillRect(0,r*CS,W,CS);
-  ctx.fillStyle="#0ea5e9";ctx.fillRect(0,0,W,CS);
-  ctx.fillStyle="#22c55e";ctx.fillRect(0,11*CS,W,CS);
-  for(i=0;i<cars.length;i++){c=cars[i];ctx.fillStyle=c.color;ctx.fillRect(c.x*CS+2,c.y*CS+6,c.w*CS-4,CS-12);}
-  ctx.fillStyle="rgba(74,222,128,.3)";ctx.beginPath();ctx.arc(frog.x*CS+CS/2,frog.y*CS+CS/2,17,0,6.28);ctx.fill();ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(frog.x*CS+CS/2,frog.y*CS+CS/2,14,0,6.28);ctx.fill();ctx.fillStyle="#166534";ctx.beginPath();ctx.arc(frog.x*CS+CS/2-4,frog.y*CS+CS/2-3,2.2,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(frog.x*CS+CS/2+4,frog.y*CS+CS/2-3,2.2,0,6.28);ctx.fill();
-  if(!run&&!dead){ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="20px system-ui";ctx.textAlign="center";ctx.fillText("Klikni / sipka = start",W/2,H/2);}
-  if(dead){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fecaca";ctx.font="bold 24px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2);}
+  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
+  var wg=ctx.createLinearGradient(0,0,0,CS);wg.addColorStop(0,"#0284c7");wg.addColorStop(1,"#0369a1");
+  ctx.fillStyle=wg;ctx.fillRect(0,0,W,CS);
+  ctx.fillStyle="#4ade80";
+  for(var p=0;p<5;p++){ctx.beginPath();ctx.arc(40+p*80,CS/2,14,0,6.28);ctx.fill();ctx.fillStyle="#166534";ctx.beginPath();ctx.arc(40+p*80,CS/2,4,0,6.28);ctx.fill();ctx.fillStyle="#4ade80";}
+  drawGrass(CS,CS,false);
+  for(var r=2;r<=6;r++){
+    var y=r*CS;var ag=ctx.createLinearGradient(0,y,0,y+CS);
+    ag.addColorStop(0,"#374151");ag.addColorStop(0.5,"#1f2937");ag.addColorStop(1,"#374151");
+    ctx.fillStyle=ag;ctx.fillRect(0,y,W,CS);
+    if(r<6){ctx.strokeStyle="#fbbf24";ctx.lineWidth=2;ctx.setLineDash([12,14]);ctx.beginPath();ctx.moveTo(0,y+CS);ctx.lineTo(W,y+CS);ctx.stroke();ctx.setLineDash([]);}
+  }
+  drawGrass(7*CS,CS*2,true);
+  drawGrass(9*CS,CS*3,false);
+  ctx.fillStyle="#94a3b8";ctx.fillRect(0,CS*2-3,W,3);ctx.fillRect(0,CS*7,W,3);
+  for(i=0;i<cars.length;i++)drawCar(cars[i]);
+  drawFrog(frog.x,frog.y);
+  if(!run&&!dead){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText("Klikni / sipka = start",W/2,H/2);}
+  if(dead){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fecaca";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2);ctx.fillStyle="#fff";ctx.font="14px system-ui";ctx.fillText("Klikni pro restart",W/2,H/2+28);}
   requestAnimationFrame(loop);
 }
 function move(dx,dy){
