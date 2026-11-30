@@ -17,6 +17,13 @@ h1{margin-bottom:4px;font-size:1.5rem}
 #sc{margin-bottom:8px;font-weight:700;font-size:1.1rem}
 canvas{border:2px solid #334155;border-radius:12px;max-width:96vw;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .hint{margin-top:10px;color:#86efac;font-size:.8rem}
+
+/* soft motion */
+*{transition:none}
+button,a,.cell,.btn,.tile,.card-face{
+  transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
+}
+canvas{image-rendering:auto!important}
 </style></head><body>
 <button type="button" id="leave">&times;</button>
 <h1>FROGGER</h1>
@@ -67,7 +74,7 @@ function carDraw(c){
 }
 function frogDraw(fx,fy){
   var bob=0;
-  if(hopT>0){bob=-Math.sin(hopT*Math.PI)*10;hopT-=0.12;if(hopT<0)hopT=0;}
+  if(hopT>0){bob=-Math.sin(hopT*Math.PI)*12;hopT-=0.08;if(hopT<0)hopT=0;}
   var cx=fx*CS+CS/2,cy=fy*CS+CS/2+bob;
   // back legs
   ctx.fillStyle="#15803d";
