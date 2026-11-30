@@ -149,14 +149,17 @@ else if(id==="simon"){
   ctx.fillStyle="#3b82f6";ctx.fillRect(170,108,120,80);
 }
 else if(id==="frogger"){
-  ctx.fillStyle="#14532d";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#0ea5e9";ctx.fillRect(0,0,W,28);
-  ctx.fillStyle="#1e293b";ctx.fillRect(0,50,W,90);
-  ctx.fillStyle="#ef4444";ctx.fillRect(30,60,54,22);
-  ctx.fillStyle="#3b82f6";ctx.fillRect(150,88,60,22);
-  ctx.fillStyle="#eab308";ctx.fillRect(90,116,50,22);
-  ctx.fillStyle="#22c55e";ctx.fillRect(0,H-34,W,34);
+  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#0284c7";ctx.fillRect(0,0,W,28);
+  ctx.fillStyle="#4ade80";for(var p=0;p<5;p++){ctx.beginPath();ctx.arc(36+p*62,14,10,0,6.28);ctx.fill();}
+  ctx.fillStyle="#22c55e";ctx.fillRect(0,28,W,22);
+  ctx.fillStyle="#1f2937";ctx.fillRect(0,50,W,90);
+  ctx.strokeStyle="#fbbf24";ctx.setLineDash([10,12]);ctx.beginPath();ctx.moveTo(0,95);ctx.lineTo(W,95);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#ef4444";ctx.fillRect(24,58,56,22);ctx.fillStyle="#7dd3fc";ctx.fillRect(48,62,16,8);
+  ctx.fillStyle="#3b82f6";ctx.fillRect(150,100,60,22);ctx.fillStyle="#7dd3fc";ctx.fillRect(160,104,14,8);
+  ctx.fillStyle="#22c55e";ctx.fillRect(0,H-40,W,40);
   ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(W/2,H-18,14,0,6.28);ctx.fill();
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(W/2-5,H-22,3,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(W/2+5,H-22,3,0,6.28);ctx.fill();
 }
 else{ctx.fillStyle="#6366f1";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 18px Arial";ctx.textAlign="center";ctx.fillText(id,W/2,H/2);}
 }catch(e){ctx.fillStyle="#334155";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="16px Arial";ctx.textAlign="center";ctx.fillText(id,W/2,H/2);}

@@ -101,7 +101,7 @@ function loop(){
   ctx.fillStyle="#e2e8f0";
   roundRect(ctx,paddle.x,paddle.y,paddle.w,paddle.h,5);ctx.fill();
   ctx.shadowColor="#fbbf24";ctx.shadowBlur=10;
-  ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(251,191,36,.35)";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r+4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(ball.x-2,ball.y-2,Math.max(2,ball.r*0.35),0,Math.PI*2);ctx.fill();
   ctx.shadowBlur=0;
   if(!run){
     ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);
