@@ -40,7 +40,6 @@ a.card:hover{border-color:#a5b4fc;transform:translateY(-3px)}
     <a class="card" href="games/connect4.html" data-g="connect4"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Connect 4</strong><small>1v1 / Bot</small></div></a>
     <a class="card" href="games/simon.html" data-g="simon"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Simon</strong><small>Arcade</small></div></a>
     <a class="card" href="games/frogger.html" data-g="frogger"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Frogger</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/asteroids.html" data-g="asteroids"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Asteroids</strong><small>Arcade</small></div></a>
     <a class="card" href="games/catch.html" data-g="catch"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Catch</strong><small>Arcade</small></div></a>
     <a class="card" href="games/whack.html" data-g="whack"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Whack-a-Mole</strong><small>Arcade</small></div></a>
 
@@ -152,7 +151,6 @@ else if(id==="simon"){
   ctx.fillStyle="#eab308";ctx.fillRect(30,108,120,80);
   ctx.fillStyle="#3b82f6";ctx.fillRect(170,108,120,80);
 }
-else if(id==="asteroids"){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.strokeStyle="#e2e8f0";ctx.beginPath();ctx.moveTo(60,40);ctx.lineTo(90,55);ctx.lineTo(80,90);ctx.lineTo(50,85);ctx.closePath();ctx.stroke();ctx.strokeStyle="#38bdf8";ctx.beginPath();ctx.moveTo(W/2+20,H/2);ctx.lineTo(W/2-10,H/2+12);ctx.lineTo(W/2-6,H/2);ctx.lineTo(W/2-10,H/2-12);ctx.closePath();ctx.stroke();}
 else if(id==="catch"){ctx.fillStyle="#e0f2fe";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(80,60,14,0,6.28);ctx.fill();ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.arc(200,40,12,0,6.28);ctx.fill();ctx.fillStyle="#b45309";ctx.fillRect(W/2-40,H-36,80,16);}
 else if(id==="whack"){ctx.fillStyle="#fef3c7";ctx.fillRect(0,0,W,H);ctx.fillStyle="#92400e";for(var i=0;i<3;i++)for(var j=0;j<2;j++){ctx.beginPath();ctx.arc(60+i*100,55+j*70,28,0,6.28);ctx.fill();}ctx.fillStyle="#a16207";ctx.beginPath();ctx.arc(160,55,20,0,6.28);ctx.fill();}
 else if(id==="frogger"){
