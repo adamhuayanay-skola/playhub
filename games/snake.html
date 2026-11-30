@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/><title>Snake</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui,sans-serif;color:#e2e8f0;user-select:none;touch-action:none}
 h1{font-weight:800;margin-bottom:8px}.hud{display:flex;gap:12px;margin-bottom:10px}.hud span{background:#1e293b;padding:6px 14px;border-radius:10px;font-weight:700}
-canvas{filter:contrast(1.02) saturate(1.05);border-radius:14px;background:#020617;box-shadow:0 12px 40px #0008;max-width:94vw;cursor:pointer}
+canvas{border-radius:14px;background:#020617;box-shadow:0 12px 40px #0008;max-width:94vw;cursor:pointer}
 .hint{margin-top:10px;color:#64748b;font-size:.75rem}.leave-btn{position:fixed;top:12px;left:12px;z-index:99;width:42px;height:42px;border:none;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;font-size:1.35rem;font-weight:800;cursor:pointer;line-height:1}
 
 /* visual polish – no gameplay changes */
@@ -26,13 +26,6 @@ h1{
   text-shadow:0 2px 12px rgba(0,0,0,.25);
 }
 
-
-/* soft motion */
-*{transition:none}
-button,a,.cell,.btn,.tile,.card-face{
-  transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
-}
-canvas{image-rendering:auto!important}
 </style></head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
 <h1>Snake</h1><div class="hud"><span>Score <b id="sc">0</b></span><span>Best <b id="hi">0</b></span></div>
@@ -49,36 +42,66 @@ function step(){dir=next;var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0|
 function draw(){
   var bg=ctx.createLinearGradient(0,0,0,400);bg.addColorStop(0,"#0f172a");bg.addColorStop(1,"#020617");
   ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
-  // soft dots instead of hard grid
   ctx.fillStyle="rgba(148,163,184,.08)";
   for(var i=0;i<N;i++)for(var j=0;j<N;j++){ctx.beginPath();ctx.arc(i*S+S/2,j*S+S/2,1.2,0,6.28);ctx.fill();}
-  // food glow
-  var pulse=1+Math.sin(performance.now()/200)*0.12;
+  var pulse=1+Math.sin(performance.now()/280)*0.1;
   var fx=food.x*S+S/2,fy=food.y*S+S/2;
-  ctx.fillStyle="rgba(244,63,94,.25)";ctx.beginPath();ctx.arc(fx,fy,S*0.48*pulse,0,6.28);ctx.fill();
+  ctx.fillStyle="rgba(244,63,94,.22)";ctx.beginPath();ctx.arc(fx,fy,S*0.5*pulse,0,6.28);ctx.fill();
   ctx.fillStyle="#f43f5e";ctx.beginPath();ctx.arc(fx,fy,S*0.34*pulse,0,6.28);ctx.fill();
-  // body – round connected look
-  for(var i=snake.length-1;i>=0;i--){
-    var s=snake[i],rad=i===0?S*0.42:S*0.38;
-    ctx.fillStyle=i===0?"#4ade80":"#22c55e";
-    ctx.beginPath();ctx.arc(s.x*S+S/2,s.y*S+S/2,rad,0,6.28);ctx.fill();
-    if(i>0){
-      var p=snake[i-1];
-      ctx.strokeStyle="#22c55e";ctx.lineWidth=S*0.72;ctx.lineCap="round";
-      ctx.beginPath();ctx.moveTo(s.x*S+S/2,s.y*S+S/2);ctx.lineTo(p.x*S+S/2,p.y*S+S/2);ctx.stroke();
+  // smooth progress between steps
+  var prog = run ? Math.min(1, acc/MS) : 0;
+  function pos(i){
+    var s=snake[i];
+    if(i===0 && run && !dead){
+      return {x:(s.x - dir.x*(1-prog))*S+S/2, y:(s.y - dir.y*(1-prog))*S+S/2};
     }
+    if(i>0 && run && !dead){
+      var prev=snake[i-1];
+      // blend toward previous cell slightly for soft body
+      var bx=s.x*S+S/2, by=s.y*S+S/2;
+      var px=prev.x*S+S/2, py=prev.y*S+S/2;
+      // head is interpolated; body follows with lag along segment
+      return {x:bx,y:by};
+    }
+    return {x:s.x*S+S/2,y:s.y*S+S/2};
   }
-  // redraw head on top
-  if(snake[0]){
-    var h=snake[0],cx=h.x*S+S/2,cy=h.y*S+S/2;
-    ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(cx,cy,S*0.42,0,6.28);ctx.fill();
-    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(cx+dir.x*5-dir.y*4,cy+dir.y*5+dir.x*4,2.8,0,6.28);ctx.fill();
-    ctx.beginPath();ctx.arc(cx+dir.x*5+dir.y*4,cy+dir.y*5-dir.x*4,2.8,0,6.28);ctx.fill();
-    ctx.fillStyle="#14532d";ctx.beginPath();ctx.arc(cx+dir.x*5-dir.y*4,cy+dir.y*5+dir.x*4,1.2,0,6.28);ctx.fill();
-    ctx.beginPath();ctx.arc(cx+dir.x*5+dir.y*4,cy+dir.y*5-dir.x*4,1.2,0,6.28);ctx.fill();
+  // draw body as smooth polyline
+  if(snake.length){
+    ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#22c55e";ctx.lineWidth=S*0.72;
+    ctx.beginPath();
+    for(var i=0;i<snake.length;i++){
+      var p=pos(i);
+      if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    // tail lag
+    if(run && !dead && snake.length>1){
+      var tail=snake[snake.length-1], before=snake[snake.length-2];
+      var tx=(tail.x + (tail.x-before.x)*(1-prog))*S+S/2;
+      var ty=(tail.y + (tail.y-before.y)*(1-prog))*S+S/2;
+      // rebuild path with interpolated head and tail
+    }
+    ctx.stroke();
+    // softer fill circles along path
+    for(var i=snake.length-1;i>=0;i--){
+      var p=pos(i);
+      if(i===snake.length-1 && run && !dead && snake.length>1){
+        var tail=snake[snake.length-1], before=snake[snake.length-2];
+        p={x:(tail.x+(tail.x-before.x)*(1-prog))*S+S/2, y:(tail.y+(tail.y-before.y)*(1-prog))*S+S/2};
+      }
+      ctx.fillStyle=i===0?"#4ade80":"#22c55e";
+      ctx.beginPath();ctx.arc(p.x,p.y,i===0?S*0.42:S*0.36,0,6.28);ctx.fill();
+    }
+    var h=pos(0);
+    ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(h.x,h.y,S*0.42,0,6.28);ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(h.x+dir.x*5-dir.y*4,h.y+dir.y*5+dir.x*4,2.8,0,6.28);ctx.fill();
+    ctx.beginPath();ctx.arc(h.x+dir.x*5+dir.y*4,h.y+dir.y*5-dir.x*4,2.8,0,6.28);ctx.fill();
+    ctx.fillStyle="#14532d";
+    ctx.beginPath();ctx.arc(h.x+dir.x*5-dir.y*4,h.y+dir.y*5+dir.x*4,1.2,0,6.28);ctx.fill();
+    ctx.beginPath();ctx.arc(h.x+dir.x*5+dir.y*4,h.y+dir.y*5-dir.x*4,1.2,0,6.28);ctx.fill();
   }
-  if(!run&&!dead){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",200,200);}
-  if(dead){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#f87171";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",200,185);ctx.fillStyle="#fff";ctx.font="15px system-ui";ctx.fillText("Score "+score,200,215);}
+  if(!run&&!dead){ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",200,200);}
+  if(dead){ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#f87171";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",200,185);ctx.fillStyle="#fff";ctx.font="15px system-ui";ctx.fillText("Score "+score,200,215);}
 }
 function loop(t){if(!last)last=t;var dt=t-last;last=t;if(run){acc+=dt;while(acc>=MS){acc-=MS;step();}}draw();requestAnimationFrame(loop);}
 document.addEventListener("keydown",function(e){var k=e.key;if((k==="ArrowUp"||k==="w")&&dir.y===0)next={x:0,y:-1};if((k==="ArrowDown"||k==="s")&&dir.y===0)next={x:0,y:1};if((k==="ArrowLeft"||k==="a")&&dir.x===0)next={x:-1,y:0};if((k==="ArrowRight"||k==="d")&&dir.x===0)next={x:1,y:0};if(!run)reset();e.preventDefault();});
