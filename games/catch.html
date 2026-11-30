@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
+<title>Catch</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ecfeff;font-family:system-ui,sans-serif;color:#0f172a;user-select:none;touch-action:none}
+#leave{position:fixed;top:12px;left:12px;z-index:99;width:48px;height:48px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-size:28px;font-weight:900;cursor:pointer}
+h1{margin-bottom:6px}
+#sc{margin-bottom:8px;font-weight:800;font-size:1.1rem}
+canvas{border:3px solid #67e8f9;border-radius:12px;max-width:96vw;background:#f0f9ff;cursor:pointer;box-shadow:0 12px 28px rgba(8,47,73,.12)}
+.hint{margin-top:10px;color:#0369a1;font-size:.8rem}
+</style></head><body>
+<button type="button" id="leave">&times;</button>
+<h1>CATCH</h1>
+<div id="sc">Score: 0</div>
+<canvas id="c" width="400" height="480"></canvas>
+<p class="hint">My\u0161 / prst nebo \u2190 \u2192 \u00b7 chytej ovoce</p>
+<script>
+(function(){
+document.getElementById("leave").onclick=function(){location.href="../index.html";};
+var cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=400,H=480;
+var basket={x:W/2,w:70},items=[],score=0,lives=3,run=false,over=false,spawn=0,keys={};
+var fruits=["#ef4444","#f59e0b","#84cc16","#a855f7","#ec4899"];
+function reset(){basket.x=W/2;items=[];score=0;lives=3;run=true;over=false;spawn=0;document.getElementById("sc").textContent="Score: 0";}
+function loop(){
+  if(run&&!over){
+    if(keys.L)basket.x-=6;if(keys.R)basket.x+=6;
+    basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,basket.x));
+    spawn++;
+    if(spawn>35){spawn=0;items.push({x:20+Math.random()*(W-40),y:-20,vy:2.2+Math.random()*2.2,r:12+Math.random()*6,c:fruits[(Math.random()*fruits.length)|0]});}
+    for(var i=items.length-1;i>=0;i--){
+      var it=items[i];it.y+=it.vy;
+      if(it.y>H-36&&Math.abs(it.x-basket.x)<basket.w/2+it.r*0.3){
+        items.splice(i,1);score++;document.getElementById("sc").textContent="Score: "+score;continue;
+      }
+      if(it.y>H+20){items.splice(i,1);lives--;if(lives<=0){over=true;run=false;}}
+    }
+  }
+  // bg
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#e0f2fe");g.addColorStop(1,"#f0f9ff");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // ground
+  ctx.fillStyle="#bbf7d0";ctx.fillRect(0,H-24,W,24);
+  // items
+  for(i=0;i<items.length;i++){
+    it=items[i];
+    ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(it.x,it.y,it.r,0,6.28);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(it.x-3,it.y-3,it.r*0.35,0,6.28);ctx.fill();
+  }
+  // basket
+  ctx.fillStyle="#b45309";ctx.fillRect(basket.x-basket.w/2,H-40,basket.w,16);
+  ctx.fillStyle="#f59e0b";ctx.fillRect(basket.x-basket.w/2+3,H-44,basket.w-6,8);
+  // lives
+  ctx.fillStyle="#0f172a";ctx.font="bold 14px system-ui";ctx.textAlign="left";ctx.fillText("Zivoty: "+lives,12,22);
+  if(!run&&!over){ctx.fillStyle="rgba(15,23,42,.25)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#0f172a";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",W/2,H/2);}
+  if(over){ctx.fillStyle="rgba(15,23,42,.3)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#b91c1c";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2-8);ctx.fillStyle="#0f172a";ctx.font="15px system-ui";ctx.fillText("Score "+score,W/2,H/2+22);}
+  requestAnimationFrame(loop);
+}
+document.addEventListener("keydown",function(e){
+  if(e.code==="ArrowLeft"||e.code==="KeyA")keys.L=true;
+  if(e.code==="ArrowRight"||e.code==="KeyD")keys.R=true;
+  if(!run||over)reset();
+});
+document.addEventListener("keyup",function(e){
+  if(e.code==="ArrowLeft"||e.code==="KeyA")keys.L=false;
+  if(e.code==="ArrowRight"||e.code==="KeyD")keys.R=false;
+});
+cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,(e.clientX-r.left)*(W/r.width)));});
+cv.addEventListener("pointerdown",function(){if(!run||over)reset();});
+requestAnimationFrame(loop);
+})();
+</script></body></html>
