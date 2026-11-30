@@ -196,18 +196,26 @@ canvas {
     ctx.arc(food.x * S + S / 2, food.y * S + S / 2, S * 0.32, 0, Math.PI * 2);
     ctx.fill();
 
-    // snake segments - ONLY filled rounded squares on grid, no lines between (no tail bugs)
-    for (i = 0; i < snake.length; i++) {
+    // snake body - round continuous (not squares)
+    for (i = snake.length - 1; i >= 1; i--) {
+      var a = snake[i];
+      var b = snake[i - 1];
+      ctx.strokeStyle = "#22c55e";
+      ctx.lineWidth = S * 0.7;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(a.x * S + S / 2, a.y * S + S / 2);
+      ctx.lineTo(b.x * S + S / 2, b.y * S + S / 2);
+      ctx.stroke();
+    }
+    for (i = snake.length - 1; i >= 0; i--) {
       var s = snake[i];
-      var pad = 2;
-      var x = s.x * S + pad;
-      var y = s.y * S + pad;
-      var w = S - pad * 2;
-      ctx.fillStyle = i === 0 ? "#16a34a" : "#22c55e";
-      ctx.fillRect(x, y, w, w);
-      // small highlight
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.fillRect(x + 2, y + 2, w - 4, 4);
+      var cx = s.x * S + S / 2;
+      var cy = s.y * S + S / 2;
+      ctx.fillStyle = i === 0 ? "#4ade80" : "#22c55e";
+      ctx.beginPath();
+      ctx.arc(cx, cy, i === 0 ? S * 0.4 : S * 0.35, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // eyes on head
