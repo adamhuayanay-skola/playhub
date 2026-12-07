@@ -14,13 +14,17 @@ h1{margin-bottom:8px;letter-spacing:.04em}
 #board{display:grid;grid-template-columns:repeat(8,44px);grid-template-rows:repeat(8,44px);gap:3px;background:#065f46;padding:8px;border-radius:12px;border:4px solid #047857;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .cell{width:44px;height:44px;background:#059669;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cell:hover{filter:brightness(1.08)}
-.disc{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25)}
+.disc{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25);animation:pop .28s cubic-bezier(.2,.9,.2,1);transform-origin:center}
 .disc.b{background:radial-gradient(circle at 30% 30%,#525252,#171717)}
 .disc.w{background:radial-gradient(circle at 30% 30%,#fff,#e5e5e5)}
 .hint{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)}
 #msg{margin-top:12px;min-height:28px;font-weight:700}
 button.again{margin-top:10px;padding:10px 20px;border:none;border-radius:10px;background:#34d399;color:#064e3b;font-weight:800;cursor:pointer}
 .hint-text{margin-top:8px;color:#a7f3d0;font-size:.85rem}
+@keyframes pop{0%{transform:scale(0) rotateY(90deg);opacity:.2}100%{transform:scale(1) rotateY(0);opacity:1}}
+.hint{transition:opacity .2s,transform .2s;animation:hintIn .25s ease}
+@keyframes hintIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.cell{transition:filter .15s}
 </style>
 </head>
 <body>

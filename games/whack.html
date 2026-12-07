@@ -18,110 +18,80 @@ body {
   user-select: none;
 }
 #leave {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 10px;
-  background: #e11d48;
-  color: #fff;
-  font-size: 26px;
-  font-weight: 900;
-  cursor: pointer;
+  position: fixed; top: 12px; left: 12px; width: 44px; height: 44px;
+  border: 0; border-radius: 10px; background: #e11d48; color: #fff;
+  font-size: 26px; font-weight: 900; cursor: pointer;
 }
 h1 { margin-bottom: 10px; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-#info {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
-  font-size: 20px;
-  font-weight: 800;
-}
+#info { display: flex; gap: 16px; margin-bottom: 16px; font-size: 20px; font-weight: 800; }
 #info span {
-  background: #fff;
-  color: #14532d;
-  padding: 6px 14px;
-  border-radius: 8px;
+  background: #fff; color: #14532d; padding: 6px 14px; border-radius: 8px;
   box-shadow: 0 3px 0 rgba(0,0,0,.15);
 }
 #grid {
   display: grid;
   grid-template-columns: repeat(3, 110px);
   grid-template-rows: repeat(3, 110px);
-  gap: 16px;
-  padding: 18px;
+  gap: 16px; padding: 18px;
   background: linear-gradient(180deg, #6b9a3c, #4d7a28);
-  border-radius: 18px;
-  border: 4px solid #3d6b1e;
+  border-radius: 18px; border: 4px solid #3d6b1e;
   box-shadow: inset 0 2px 0 rgba(255,255,255,.15), 0 10px 24px rgba(0,0,0,.25);
 }
 .hole {
-  width: 110px;
-  height: 110px;
+  width: 110px; height: 110px;
   background: radial-gradient(circle at 50% 40%, #2a1a0c, #0d0804 70%);
-  border-radius: 50%;
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
+  border-radius: 50%; position: relative; overflow: hidden; cursor: pointer;
   border: 7px solid #8b5a2b;
   box-shadow: inset 0 6px 12px rgba(0,0,0,.45), 0 3px 0 #5c3a1a;
 }
 .mole {
-  width: 82px;
-  height: 82px;
-  background: radial-gradient(circle at 35% 30%, #e8c49a, #c4956a 55%, #a67c52);
-  border-radius: 50%;
+  width: 78px; height: 88px;
+  background: radial-gradient(circle at 35% 28%, #e8c49a, #c4956a 50%, #a67c52);
+  border-radius: 46% 46% 48% 48%;
+  position: absolute; left: 16px; top: 120px;
+  transition: top 0.18s ease-out;
+  box-shadow: inset 0 -12px 14px rgba(0,0,0,.2);
+}
+.mole.on { top: 8px; }
+.mole .ear {
   position: absolute;
-  left: 14px;
-  top: 110px;
-  transition: top 0.15s linear;
-  box-shadow: inset 0 -10px 14px rgba(0,0,0,.18);
+  top: -2px;
+  width: 22px;
+  height: 26px;
+  background: linear-gradient(180deg, #d4a574, #a67c52);
+  border-radius: 50% 50% 35% 35%;
+  z-index: 0;
+  box-shadow: inset 0 -4px 6px rgba(0,0,0,.15);
 }
-.mole.on {
-  top: 12px;
-}
-.mole::before {
+.mole .ear.l { left: 2px; transform: rotate(-18deg); }
+.mole .ear.r { right: 2px; transform: rotate(18deg); }
+.mole .ear::after {
   content: "";
   position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #1a1a1a;
+  left: 5px; top: 7px;
+  width: 10px; height: 12px;
+  background: #e8b4b8;
   border-radius: 50%;
-  left: 18px;
-  top: 26px;
-  box-shadow: 34px 0 #1a1a1a, 0 0 0 3px #fff, 34px 0 0 3px #fff;
+  opacity: 0.85;
 }
-.mole::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 12px;
-  background: #6b3f2a;
-  border-radius: 50%;
-  left: 33px;
-  top: 48px;
+.mole .face { position: absolute; inset: 0; z-index: 1; }
+.mole .eye {
+  position: absolute; top: 28px; width: 11px; height: 11px;
+  background: #1a1a1a; border-radius: 50%; border: 2px solid #fff;
+}
+.mole .eye.l { left: 16px; }
+.mole .eye.r { right: 16px; }
+.mole .nose {
+  position: absolute; left: 50%; top: 48px; width: 16px; height: 12px;
+  margin-left: -8px; background: #6b3f2a; border-radius: 50%;
 }
 #start {
-  margin-top: 18px;
-  padding: 12px 28px;
-  font-size: 18px;
-  font-weight: 900;
-  border: 0;
-  border-radius: 10px;
-  background: #facc15;
-  color: #111;
-  cursor: pointer;
+  margin-top: 18px; padding: 12px 28px; font-size: 18px; font-weight: 900;
+  border: 0; border-radius: 10px; background: #facc15; color: #111; cursor: pointer;
   box-shadow: 0 4px 0 #ca8a04;
 }
 #start:active { transform: translateY(2px); box-shadow: 0 2px 0 #ca8a04; }
-#msg {
-  margin-top: 12px;
-  min-height: 24px;
-  font-weight: 700;
-  text-shadow: 0 1px 0 rgba(0,0,0,.3);
-}
+#msg { margin-top: 12px; min-height: 24px; font-weight: 700; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
 </style>
 </head>
 <body>
@@ -160,6 +130,7 @@ h1 { margin-bottom: 10px; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
     hole.className = "hole";
     var mole = document.createElement("div");
     mole.className = "mole";
+    mole.innerHTML = '<i class="ear l"></i><i class="ear r"></i><span class="face"><i class="eye l"></i><i class="eye r"></i><i class="nose"></i></span>';
     hole.appendChild(mole);
     hole.onclick = (function (index) {
       return function () {
