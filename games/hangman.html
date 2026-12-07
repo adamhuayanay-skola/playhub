@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Sibenice</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1e293b;font-family:system-ui,sans-serif;color:#f1f5f9;user-select:none;padding:16px}
+#leave{position:fixed;top:12px;left:12px;width:48px;height:48px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-size:28px;font-weight:900;cursor:pointer}
+h1{margin-bottom:10px}
+canvas{background:#0f172a;border-radius:12px;border:2px solid #334155;max-width:94vw}
+#word{font-size:1.8rem;letter-spacing:.35em;font-weight:800;margin:16px 0 8px;min-height:2.2rem}
+#info{color:#94a3b8;margin-bottom:12px;font-weight:600}
+#keys{display:flex;flex-wrap:wrap;gap:6px;max-width:420px;justify-content:center}
+#keys button{width:36px;height:40px;border:none;border-radius:8px;background:#334155;color:#f8fafc;font-weight:700;font-size:1rem;cursor:pointer}
+#keys button:disabled{opacity:.35;cursor:default}
+#keys button.ok{background:#16a34a}
+#keys button.bad{background:#b91c1c}
+#msg{margin-top:14px;min-height:28px;font-weight:800;font-size:1.15rem}
+#again{margin-top:10px;padding:10px 20px;border:none;border-radius:10px;background:#38bdf8;color:#0f172a;font-weight:800;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<button type="button" id="leave">&times;</button>
+<h1>Sibenice</h1>
+<canvas id="c" width="280" height="220"></canvas>
+<div id="word"></div>
+<div id="info">Zbyva pokusu: <b id="lives">6</b></div>
+<div id="keys"></div>
+<div id="msg"></div>
+<button type="button" id="again">Nova hra</button>
+<script>
+(function(){
+document.getElementById("leave").onclick=function(){location.href="../index.html";};
+var WORDS=["SKOLA","HRA","HAD","KOSTKA","HADICE","POCITAC","HUDBA","PRITEL","KNIHA","MESIC","SLUNCE","VODA","STROM","MESTO","AUTOBUS","OKNO","STUL","ZIDLE","KYTARA","FOTBAL"];
+var word="",guessed={},wrong=0,maxW=6,done=false;
+var cv=document.getElementById("c"),ctx=cv.getContext("2d");
+var alphabet="AÁBCČDĎEÉĚFGHIÍJKLMNŇOÓPRŘSŠTŤUÚŮVWXYÝZŽ";
+
+function drawGallows(){
+  ctx.clearRect(0,0,280,220);
+  ctx.strokeStyle="#94a3b8";ctx.lineWidth=4;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(40,200);ctx.lineTo(160,200);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(70,200);ctx.lineTo(70,30);ctx.lineTo(170,30);ctx.lineTo(170,50);ctx.stroke();
+  if(wrong>0){ctx.beginPath();ctx.arc(170,70,20,0,6.28);ctx.stroke();}
+  if(wrong>1){ctx.beginPath();ctx.moveTo(170,90);ctx.lineTo(170,140);ctx.stroke();}
+  if(wrong>2){ctx.beginPath();ctx.moveTo(170,100);ctx.lineTo(145,125);ctx.stroke();}
+  if(wrong>3){ctx.beginPath();ctx.moveTo(170,100);ctx.lineTo(195,125);ctx.stroke();}
+  if(wrong>4){ctx.beginPath();ctx.moveTo(170,140);ctx.lineTo(150,175);ctx.stroke();}
+  if(wrong>5){ctx.beginPath();ctx.moveTo(170,140);ctx.lineTo(190,175);ctx.stroke();}
+}
+function showWord(){
+  var s="";
+  for(var i=0;i<word.length;i++){
+    var ch=word[i];
+    s+=guessed[ch]?ch:"_";
+    s+=" ";
+  }
+  document.getElementById("word").textContent=s.trim();
+}
+function won(){
+  for(var i=0;i<word.length;i++)if(!guessed[word[i]])return false;
+  return true;
+}
+function finish(ok){
+  done=true;
+  document.getElementById("msg").textContent=ok?"Vyhral jsi!":"Prohral jsi – "+word;
+  document.getElementById("msg").style.color=ok?"#4ade80":"#f87171";
+  document.getElementById("again").style.display="inline-block";
+  var btns=document.querySelectorAll("#keys button");
+  for(var i=0;i<btns.length;i++)btns[i].disabled=true;
+}
+function press(ch,btn){
+  if(done||guessed[ch])return;
+  guessed[ch]=true;
+  if(word.indexOf(ch)>=0){
+    btn.className="ok";btn.disabled=true;
+    showWord();
+    if(won())finish(true);
+  }else{
+    btn.className="bad";btn.disabled=true;
+    wrong++;
+    document.getElementById("lives").textContent=String(maxW-wrong);
+    drawGallows();
+    if(wrong>=maxW)finish(false);
+  }
+}
+function buildKeys(){
+  var box=document.getElementById("keys");
+  box.innerHTML="";
+  for(var i=0;i<alphabet.length;i++){
+    var ch=alphabet[i];
+    var b=document.createElement("button");
+    b.type="button";b.textContent=ch;
+    b.onclick=(function(c,el){return function(){press(c,el);};})(ch,b);
+    box.appendChild(b);
+  }
+}
+function reset(){
+  word=WORDS[Math.floor(Math.random()*WORDS.length)];
+  guessed={};wrong=0;done=false;
+  document.getElementById("lives").textContent=String(maxW);
+  document.getElementById("msg").textContent="";
+  document.getElementById("again").style.display="none";
+  buildKeys();showWord();drawGallows();
+}
+document.getElementById("again").onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>

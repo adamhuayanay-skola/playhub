@@ -8,7 +8,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   min-height: 100vh;
-  background: #4a7c2e;
+  background: linear-gradient(180deg, #87b34a 0%, #5a8f2f 40%, #4a7c2e 100%);
   font-family: system-ui, Arial, sans-serif;
   display: flex;
   flex-direction: column;
@@ -31,7 +31,7 @@ body {
   font-weight: 900;
   cursor: pointer;
 }
-h1 { margin-bottom: 10px; }
+h1 { margin-bottom: 10px; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 #info {
   display: flex;
   gap: 16px;
@@ -44,46 +44,64 @@ h1 { margin-bottom: 10px; }
   color: #14532d;
   padding: 6px 14px;
   border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.15);
 }
 #grid {
   display: grid;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 100px);
-  gap: 14px;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows: repeat(3, 110px);
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(180deg, #6b9a3c, #4d7a28);
+  border-radius: 18px;
+  border: 4px solid #3d6b1e;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.15), 0 10px 24px rgba(0,0,0,.25);
 }
 .hole {
-  width: 100px;
-  height: 100px;
-  background: #1a1208;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle at 50% 40%, #2a1a0c, #0d0804 70%);
   border-radius: 50%;
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  border: 6px solid #6b3f1a;
+  border: 7px solid #8b5a2b;
+  box-shadow: inset 0 6px 12px rgba(0,0,0,.45), 0 3px 0 #5c3a1a;
 }
 .mole {
-  width: 70px;
-  height: 70px;
-  background: #d2a679;
+  width: 82px;
+  height: 82px;
+  background: radial-gradient(circle at 35% 30%, #e8c49a, #c4956a 55%, #a67c52);
   border-radius: 50%;
   position: absolute;
-  left: 15px;
-  top: 100px;
+  left: 14px;
+  top: 110px;
   transition: top 0.15s linear;
+  box-shadow: inset 0 -10px 14px rgba(0,0,0,.18);
 }
 .mole.on {
-  top: 15px;
+  top: 12px;
 }
 .mole::before {
   content: "";
   position: absolute;
-  width: 10px;
-  height: 10px;
-  background: #111;
+  width: 12px;
+  height: 12px;
+  background: #1a1a1a;
   border-radius: 50%;
-  left: 16px;
-  top: 22px;
-  box-shadow: 28px 0 #111;
+  left: 18px;
+  top: 26px;
+  box-shadow: 34px 0 #1a1a1a, 0 0 0 3px #fff, 34px 0 0 3px #fff;
+}
+.mole::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 12px;
+  background: #6b3f2a;
+  border-radius: 50%;
+  left: 33px;
+  top: 48px;
 }
 #start {
   margin-top: 18px;
@@ -95,11 +113,14 @@ h1 { margin-bottom: 10px; }
   background: #facc15;
   color: #111;
   cursor: pointer;
+  box-shadow: 0 4px 0 #ca8a04;
 }
+#start:active { transform: translateY(2px); box-shadow: 0 2px 0 #ca8a04; }
 #msg {
   margin-top: 12px;
   min-height: 24px;
   font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0,0,0,.3);
 }
 </style>
 </head>

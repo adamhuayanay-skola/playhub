@@ -44,6 +44,9 @@ a.card:hover{border-color:#a5b4fc;transform:translateY(-3px)}
     <a class="card" href="games/frogger.html" data-g="frogger"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Frogger</strong><small>Arcade</small></div></a>
     <a class="card" href="games/catch.html" data-g="catch"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Catch</strong><small>Arcade</small></div></a>
     <a class="card" href="games/whack.html" data-g="whack"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Whack-a-Mole</strong><small>Arcade</small></div></a>
+    <a class="card" href="games/reversi.html" data-g="reversi"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Reversi</strong><small>Deskovka / Bot</small></div></a>
+    <a class="card" href="games/hangman.html" data-g="hangman"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Sibenice</strong><small>Puzzle</small></div></a>
+
 
   </div>
 </div>
@@ -154,6 +157,8 @@ else if(id==="simon"){
   ctx.fillStyle="#3b82f6";ctx.fillRect(170,108,120,80);
 }
 else if(id==="catch"){ctx.fillStyle="#e0f2fe";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(80,60,14,0,6.28);ctx.fill();ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.arc(200,40,12,0,6.28);ctx.fill();ctx.fillStyle="#b45309";ctx.fillRect(W/2-40,H-36,80,16);}
+else if(id==="reversi"){ctx.fillStyle="#065f46";ctx.fillRect(0,0,W,H);for(var i=0;i<4;i++)for(var j=0;j<3;j++){ctx.fillStyle="#059669";ctx.fillRect(40+i*60,30+j*50,50,44);ctx.beginPath();ctx.arc(65+i*60,52+j*50,14,0,6.28);ctx.fillStyle=(i+j)%2?"#111":"#f8fafc";ctx.fill();}}
+else if(id==="hangman"){ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);ctx.strokeStyle="#94a3b8";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(40,170);ctx.lineTo(120,170);ctx.moveTo(60,170);ctx.lineTo(60,40);ctx.lineTo(140,40);ctx.lineTo(140,55);ctx.stroke();ctx.beginPath();ctx.arc(140,72,16,0,6.28);ctx.stroke();ctx.fillStyle="#e2e8f0";ctx.font="bold 22px system-ui";ctx.fillText("_ _ _ _ _",90,120);}
 else if(id==="whack"){ctx.fillStyle="#fef3c7";ctx.fillRect(0,0,W,H);ctx.fillStyle="#92400e";for(var i=0;i<3;i++)for(var j=0;j<2;j++){ctx.beginPath();ctx.arc(60+i*100,55+j*70,28,0,6.28);ctx.fill();}ctx.fillStyle="#a16207";ctx.beginPath();ctx.arc(160,55,20,0,6.28);ctx.fill();}
 else if(id==="frogger"){
   ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
