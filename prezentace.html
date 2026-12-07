@@ -13,16 +13,16 @@
     body { -webkit-font-smoothing: antialiased; }
 
     :root {
-      --bg-deep: #0a101c;
-      --bg-card: rgba(14, 22, 38, 0.9);
-      --border: rgba(70, 140, 220, 0.25);
-      --border-strong: rgba(70, 160, 240, 0.45);
-      --text: #e8f0fa;
-      --text-muted: #8fa4bf;
-      --accent: #4da3ff;
-      --accent-soft: #7abcff;
-      --accent-dark: #2b7fd4;
-      --glow: rgba(77, 163, 255, 0.3);
+      --bg-deep: #12081c;
+      --bg-card: rgba(28, 14, 42, 0.9);
+      --border: rgba(180, 100, 255, 0.25);
+      --border-strong: rgba(200, 120, 255, 0.45);
+      --text: #f3e8ff;
+      --text-muted: #b8a0d0;
+      --accent: #c084fc;
+      --accent-soft: #e9d5ff;
+      --accent-dark: #9333ea;
+      --glow: rgba(168, 85, 247, 0.3);
     }
 
     body {
@@ -33,9 +33,9 @@
       font-size: 21px;
       background: var(--bg-deep);
       background-image:
-        radial-gradient(ellipse 90% 70% at 10% 0%, rgba(45, 110, 190, 0.28) 0%, transparent 55%),
-        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(30, 80, 150, 0.18) 0%, transparent 50%),
-        linear-gradient(165deg, #0c1424 0%, #0a101c 50%, #080e18 100%);
+        radial-gradient(ellipse 90% 70% at 10% 0%, rgba(147, 51, 234, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(236, 72, 153, 0.18) 0%, transparent 50%),
+        linear-gradient(165deg, #1a0b2e 0%, #12081c 50%, #0c0614 100%);
       background-attachment: fixed;
     }
 
@@ -62,16 +62,16 @@
       padding: 2rem;
       background: var(--bg-deep);
       background-image:
-        radial-gradient(ellipse 90% 70% at 10% 10%, rgba(45, 110, 190, 0.3) 0%, transparent 55%),
-        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(30, 80, 150, 0.2) 0%, transparent 50%),
-        linear-gradient(165deg, #0c1424 0%, #0a101c 50%, #080e18 100%);
+        radial-gradient(ellipse 90% 70% at 10% 10%, rgba(147, 51, 234, 0.3) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+        linear-gradient(165deg, #1a0b2e 0%, #12081c 50%, #0c0614 100%);
     }
     #welcome > * { position: relative; z-index: 1; }
     #welcome h1 {
       font-size: 2.8rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      background: linear-gradient(120deg, #e9d5ff 0%, #c4b5fd 40%, #7dd3fc 100%);
+      background: linear-gradient(120deg, #fce7f3 0%, #e9d5ff 40%, #c084fc 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -89,7 +89,7 @@
     }
     #welcome button {
       margin-top: 1.8rem;
-      background: linear-gradient(135deg, #2b7fd4, #4da3ff);
+      background: linear-gradient(135deg, #9333ea, #c084fc);
       color: white;
       border: none;
       padding: 1rem 2.4rem;
@@ -98,12 +98,12 @@
       font-family: inherit;
       border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 28px rgba(77, 163, 255, 0.35);
+      box-shadow: 0 6px 28px rgba(168, 85, 247, 0.35);
       transition: transform 0.2s, box-shadow 0.2s;
     }
     #welcome button:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 36px rgba(77, 163, 255, 0.5);
+      box-shadow: 0 10px 36px rgba(168, 85, 247, 0.5);
     }
 
     .layout { display: none; min-height: 100vh; position: relative; z-index: 1; }
@@ -112,7 +112,7 @@
     .sidebar {
       width: 268px;
       background: rgba(10, 16, 28, 0.95);
-      border-right: 1px solid rgba(70, 140, 220, 0.22);
+      border-right: 1px solid rgba(180, 100, 255, 0.22);
       padding: 2rem 1.15rem;
       position: fixed;
       left: 0; top: 0; bottom: 0;
@@ -146,15 +146,15 @@
     }
     .sidebar a:hover { background: rgba(14, 165, 233, 0.12); color: var(--text); }
     .sidebar a.active {
-      background: linear-gradient(90deg, rgba(77, 163, 255, 0.28), rgba(14, 165, 233, 0.12));
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(14, 165, 233, 0.12));
       color: #fff;
-      box-shadow: inset 3px 0 0 #4da3ff;
+      box-shadow: inset 3px 0 0 #c084fc;
     }
     .sidebar .live-link {
       margin-top: 1.4rem;
       display: block;
       text-align: center;
-      background: linear-gradient(135deg, #2b7fd4, #4da3ff);
+      background: linear-gradient(135deg, #9333ea, #c084fc);
       color: #fff !important;
       padding: 0.75rem 1rem;
       border-radius: 12px;
@@ -185,7 +185,7 @@
       font-weight: 700;
       margin-bottom: 1.3rem;
       letter-spacing: -0.03em;
-      background: linear-gradient(120deg, #e9d5ff 0%, #c4b5fd 40%, #7dd3fc 100%);
+      background: linear-gradient(120deg, #fce7f3 0%, #e9d5ff 40%, #c084fc 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -217,7 +217,7 @@
       margin-top: 0.6rem;
     }
     .game-chip {
-      background: rgba(77, 163, 255, 0.12);
+      background: rgba(168, 85, 247, 0.12);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.65rem 0.8rem;
@@ -236,7 +236,7 @@
 
     .next-btn {
       margin-top: 1.2rem;
-      background: linear-gradient(135deg, #2b7fd4, #4da3ff);
+      background: linear-gradient(135deg, #9333ea, #c084fc);
       color: #fff;
       border: none;
       padding: 0.85rem 1.6rem;
@@ -245,7 +245,7 @@
       font-family: inherit;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(77, 163, 255, 0.3);
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.3);
     }
     .next-btn:hover { transform: translateY(-2px); }
 
@@ -266,16 +266,12 @@
       cursor: pointer;
     }
     .ver-btn.active {
-      background: rgba(77, 163, 255, 0.25);
+      background: rgba(168, 85, 247, 0.25);
       color: #fff;
       border-color: var(--border-strong);
     }
 
-    .full-only { display: block; }
-    .short-only { display: none; }
-    body.short .full-only { display: none; }
-    body.short .short-only { display: block; }
-
+        
     .link-big {
       display: inline-block;
       margin-top: 0.5rem;
@@ -303,6 +299,7 @@
     <h1>Retro Hry</h1>
     <p>Prezentace školního projektu – web s klasickými hrami v prohlížeči.</p>
     <p class="hint">Klikni na tlačítko a otevře se prezentace.</p>
+    <div style="margin:1rem 0"><svg width="160" height="110" viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="35" width="120" height="55" rx="20" fill="#7c3aed"/><circle cx="50" cy="62" r="14" fill="#1e1b4b"/><circle cx="50" cy="62" r="6" fill="#c084fc"/><circle cx="112" cy="55" r="7" fill="#f472b6"/><circle cx="128" cy="62" r="7" fill="#67e8f9"/><circle cx="112" cy="72" r="7" fill="#fde047"/><circle cx="96" cy="62" r="7" fill="#4ade80"/></svg></div>
     <button type="button" onclick="otevrit()">Otevřít prezentaci</button>
   </div>
 
@@ -323,33 +320,22 @@
     </aside>
 
     <main class="main">
-      <div class="ver-bar">
-        <button type="button" class="ver-btn active" id="btn-full" onclick="setVersion('full')">Plná verze</button>
-        <button type="button" class="ver-btn" id="btn-short" onclick="setVersion('short')">Kratší verze</button>
-      </div>
-
       <section id="uvod" class="section active">
         <h1>Úvod</h1>
-        <div class="box full-only">
+        <div class="box">
           <p>Toto je prezentace k projektu <strong>Retro Hry</strong> – webové stránky s klasickými hrami, které běží přímo v prohlížeči.</p>
           <p>Cíl byl udělat něco, co si může každý rovnou zahrát: bez instalace, bez účtu, jen odkaz.</p>
           <p>Web je nasazený na <strong>GitHub Pages</strong> a všechny hry jsou napsané v HTML, CSS a JavaScriptu.</p>
-        </div>
-        <div class="box short-only">
-          <p><strong>Retro Hry</strong> = web s klasickými hrami v prohlížeči. GitHub Pages, žádná instalace.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('co')">Další → Co to je</button>
       </section>
 
       <section id="co" class="section">
         <h1>Co to je</h1>
-        <div class="box full-only">
+        <div class="box">
           <p>Retro Hry je hub – hlavní stránka s kartami her. Na každé kartě je náhled a po kliknutí se otevře konkrétní hra.</p>
           <p>Hry jsou klasiky: Snake, Tetris, Pong, Breakout, 2048, Minesweeper, Flappy Bird, Memory, Tic Tac Toe, Stack, Connect 4, Simon, Frogger, Catch a Whack-a-Mole.</p>
           <p>U her pro dva hráče (Tic Tac Toe, Connect 4) jde hrát proti kamarádovi nebo proti botovi. Všude je tlačítko zpět (křížek).</p>
-        </div>
-        <div class="box short-only">
-          <p>Hub s kartami her. Klasiky v prohlížeči. Některé hry mají režim proti botovi. Křížek = zpět.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('hry')">Další → Hry</button>
       </section>
@@ -376,8 +362,9 @@
             <div class="game-chip">Catch<small>Arcade</small></div>
             <div class="game-chip">Whack-a-Mole<small>Arcade</small></div>
           </div>
+        <div style="display:flex;justify-content:center;margin:1rem 0"><svg width="180" height="80" viewBox="0 0 180 80"><rect x="10" y="10" width="28" height="28" rx="4" fill="#22d3ee"/><rect x="42" y="10" width="28" height="28" rx="4" fill="#fde047"/><rect x="74" y="10" width="28" height="28" rx="4" fill="#c084fc"/><rect x="106" y="10" width="28" height="28" rx="4" fill="#4ade80"/><rect x="42" y="42" width="28" height="28" rx="4" fill="#f472b6"/><rect x="74" y="42" width="28" height="28" rx="4" fill="#fb923c"/><rect x="106" y="42" width="28" height="28" rx="4" fill="#60a5fa"/></svg></div>
         </div>
-        <div class="box full-only">
+        <div class="box">
           <h2>Proč zrovna tyhle</h2>
           <p>Jsou jednoduché na ovládání, známé a dají se udělat tak, aby fungovaly i na školním Chromebooku – klávesnice, myš i dotyk.</p>
         </div>
@@ -386,7 +373,7 @@
 
       <section id="tech" class="section">
         <h1>Technologie</h1>
-        <div class="box full-only">
+        <div class="box">
           <ul>
             <li><strong>HTML</strong> – struktura stránek a her</li>
             <li><strong>CSS</strong> – vzhled, karty, animace, responzivita</li>
@@ -396,41 +383,32 @@
           </ul>
           <p style="margin-top:1rem">Žádný backend, žádná databáze. Všechno je statické – rychlé a jednoduché.</p>
         </div>
-        <div class="box short-only">
-          <p>HTML, CSS, JavaScript, Canvas. Hosting na GitHub Pages. Bez serveru a bez databáze.</p>
-        </div>
         <button type="button" class="next-btn" onclick="dalsi('design')">Další → Design</button>
       </section>
 
       <section id="design" class="section">
         <h1>Design</h1>
-        <div class="box full-only">
+        <div class="box">
           <p>Hlavní stránka je světlá a přehledná: fialový header, karty s náhledy her a popisky.</p>
           <p>U her jsem chtěl, aby vypadaly líp než „čtverečky z 80. let“, ale pořád měly retro nádech – zaoblené tvary, barvy, jednoduché animace (třeba skok u Froggera).</p>
           <p>Důležité bylo, aby to šlo hrát i na telefonu a na školním Chromebooku.</p>
-        </div>
-        <div class="box short-only">
-          <p>Světlý hub s kartami. Hry mají modernější vzhled, ale retro styl. Funguje i na telefonu a Chromebooku.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('prace')">Další → Jak vznikalo</button>
       </section>
 
       <section id="prace" class="section">
         <h1>Jak vznikalo</h1>
-        <div class="box full-only">
+        <div class="box">
           <p>Nejdřív vznikl hub – seznam her. Pak se postupně přidávaly jednotlivé hry a upravoval vzhled.</p>
           <p>Hodně času šlo na ladění: aby hry nebyly rozbité, aby score šlo vidět, aby ovládání nebylo divné a aby se na GitHub Pages načetla vždy aktuální verze (cache).</p>
           <p>Některé hry se předělávaly víckrát (třeba Snake nebo Whack-a-Mole), dokud nefungovaly spolehlivě.</p>
-        </div>
-        <div class="box short-only">
-          <p>Nejdřív hub, pak hry. Hodně oprav a úprav, až to šlo spustit a hrát bez rozbití.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('naucil')">Další → Co jsem se naučil</button>
       </section>
 
       <section id="naucil" class="section">
         <h1>Co jsem se naučil</h1>
-        <div class="box full-only">
+        <div class="box">
           <ul>
             <li>Jak funguje Canvas a herní smyčka (<code>requestAnimationFrame</code>)</li>
             <li>Že malá změna v kódu může rozbít celou hru</li>
@@ -438,9 +416,6 @@
             <li>Že je lepší dělat věci postupně a testovat po jedné hře</li>
             <li>Práce s ovládáním na klávesnici i na dotyk</li>
           </ul>
-        </div>
-        <div class="box short-only">
-          <p>Canvas, herní smyčka, GitHub Pages, testování po kouskách, ovládání klávesnice i dotyk.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('odkaz')">Další → Odkaz</button>
       </section>
@@ -450,14 +425,9 @@
         <div class="box">
           <p>Web s hrami:</p>
           <a class="link-big" href="https://adamhuayanay-skola.github.io/playhub/" target="_blank" rel="noopener">https://adamhuayanay-skola.github.io/playhub/</a>
-          <p style="margin-top:1.2rem">Repozitář na GitHubu:</p>
-          <a class="link-big" href="https://github.com/adamhuayanay-skola/playhub" target="_blank" rel="noopener">https://github.com/adamhuayanay-skola/playhub</a>
-        </div>
-        <div class="box full-only">
+          </div>
+        <div class="box">
           <p>Díky za pozornost. Můžete si hry rovnou vyzkoušet na odkazu výše.</p>
-        </div>
-        <div class="box short-only">
-          <p>Díky. Hry jsou na odkazu výše.</p>
         </div>
         <button type="button" class="next-btn" onclick="dalsi('uvod')">Zpět na začátek → Úvod</button>
       </section>
@@ -484,11 +454,6 @@
       window.scrollTo(0, 0);
     }
 
-    function setVersion(v) {
-      document.body.classList.toggle('short', v === 'short');
-      document.getElementById('btn-full').classList.toggle('active', v === 'full');
-      document.getElementById('btn-short').classList.toggle('active', v === 'short');
-    }
-  </script>
+      </script>
 </body>
 </html>
