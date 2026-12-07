@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Reakce</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui,sans-serif;color:#e2e8f0;user-select:none;padding:16px}
+#leave{position:fixed;top:12px;left:12px;width:48px;height:48px;border:none;border-radius:12px;background:#ef4444;color:#fff;font-size:28px;font-weight:900;cursor:pointer;z-index:5}
+h1{margin-bottom:8px}
+#box{
+  width:min(360px,90vw);height:280px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;font-weight:800;text-align:center;padding:20px;cursor:pointer;
+  background:#1e293b;border:3px solid #334155;transition:background .15s ease,transform .12s;
+  box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+#box.wait{background:#b45309;border-color:#f59e0b;color:#fff}
+#box.go{background:#16a34a;border-color:#4ade80;color:#fff;transform:scale(1.02)}
+#box.early{background:#b91c1c;border-color:#f87171;color:#fff}
+#box.result{background:#1e293b;border-color:#38bdf8}
+#best{margin-top:14px;font-weight:700;color:#94a3b8}
+#hint{margin-top:10px;color:#64748b;font-size:.85rem}
+</style>
+</head>
+<body>
+<button type="button" id="leave">&times;</button>
+<h1>Test reakce</h1>
+<div id="box">Klikni pro start</div>
+<div id="best">Nejlepsi: —</div>
+<p id="hint">Az zezelena, hned klikni. Neklikej driv.</p>
+<script>
+(function(){
+document.getElementById("leave").onclick=function(){location.href="../index.html";};
+var box=document.getElementById("box"),bestEl=document.getElementById("best");
+var state="idle",t0=0,timer=null,best=+(localStorage.reactBest||0);
+if(best)bestEl.textContent="Nejlepsi: "+best+" ms";
+function clearT(){if(timer){clearTimeout(timer);timer=null;}}
+function arm(){
+  state="wait";box.className="wait";box.textContent="Pockej na zelenou...";
+  clearT();
+  timer=setTimeout(function(){
+    state="go";t0=performance.now();
+    box.className="go";box.textContent="TEĎ!";
+  },1200+Math.random()*2200);
+}
+box.onclick=function(){
+  if(state==="idle"||state==="result"||state==="early"){arm();return;}
+  if(state==="wait"){
+    clearT();state="early";box.className="early";box.textContent="Moc brzo!\nKlikni znovu";return;
+  }
+  if(state==="go"){
+    var ms=Math.round(performance.now()-t0);
+    state="result";box.className="result";
+    box.textContent=ms+" ms\nKlikni znovu";
+    if(!best||ms<best){best=ms;localStorage.reactBest=best;bestEl.textContent="Nejlepsi: "+best+" ms";}
+  }
+};
+})();
+</script>
+</body>
+</html>
