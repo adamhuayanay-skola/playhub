@@ -183,7 +183,7 @@ body.menu-closed .controls{left:0}
 <body>
 <div id="welcome">
   <h1>Retro Hry</h1>
-  <p>Školní projekt – klasické hry v prohlížeči.</p>
+  <p>Prezentace školního projektu – web s klasickými hrami v prohlížeči.</p>
   <button type="button" id="openBtn">Otevřít prezentaci</button>
 </div>
 
@@ -211,54 +211,81 @@ body.menu-closed .controls{left:0}
     <section class="section active" data-i="0">
       <h1>Úvod</h1>
       <div class="box">
-        <p><strong>Retro Hry</strong> je školní projekt – web s klasickými hrami v prohlížeči. Bez instalace, stačí odkaz. Běží na GitHub Pages (HTML, CSS, JavaScript).</p>
+        <p><strong>Retro Hry</strong> je školní projekt – web s klasickými hrami, které běží přímo v prohlížeči.</p>
+        <p>Cíl byl udělat něco, co si může každý rovnou zahrát: bez instalace a bez účtu, stačí odkaz.</p>
+        <p>Web je na <strong>GitHub Pages</strong> a hry jsou napsané v HTML, CSS a JavaScriptu.</p>
       </div>
     </section>
 
     <section class="section" data-i="1">
       <h1>Co to je</h1>
       <div class="box">
-        <p>Hub s kartami her. Klikneš a hraješ. Některé hry mají režim proti botovi. Všude je křížek zpět.</p>
+        <p>Hlavní stránka je hub – seznam karet s hrami. Na kartě je náhled a po kliknutí se hra otevře.</p>
+        <p>Jsou to klasiky jako Snake, Tetris nebo Pong. U her pro dva jde hrát proti kamarádovi nebo proti botovi.</p>
+        <p>Z každé hry se dá vrátit křížkem zpět na seznam.</p>
       </div>
     </section>
 
     <section class="section" data-i="2">
       <h1>Hry</h1>
       <div class="box">
-        <p>Snake, Tetris, Pong, Breakout, 2048, Minesweeper, Flappy, Memory, Tic Tac Toe, Connect 4, Reversi, Šibenice, Whack-a-Mole, Lights Out, Test reakce a další.</p>
-        <p>Jsou jednoduché a jdou hrát i na školním Chromebooku.</p>
+        <p>Na webu je víc her najednou – arcade i puzzle:</p>
+        <div class="game-grid">
+          <div class="game-chip">Snake<small>Arcade</small></div>
+          <div class="game-chip">Tetris<small>Puzzle</small></div>
+          <div class="game-chip">Pong<small>Arcade</small></div>
+          <div class="game-chip">Breakout<small>Arcade</small></div>
+          <div class="game-chip">2048<small>Puzzle</small></div>
+          <div class="game-chip">Minesweeper<small>Puzzle</small></div>
+          <div class="game-chip">Flappy Bird<small>Arcade</small></div>
+          <div class="game-chip">Memory<small>Puzzle</small></div>
+          <div class="game-chip">Tic Tac Toe<small>1v1 / Bot</small></div>
+          <div class="game-chip">Connect 4<small>1v1 / Bot</small></div>
+          <div class="game-chip">Reversi<small>Deskovka</small></div>
+          <div class="game-chip">Šibenice<small>Puzzle</small></div>
+          <div class="game-chip">Whack-a-Mole<small>Arcade</small></div>
+          <div class="game-chip">Lights Out<small>Puzzle</small></div>
+          <div class="game-chip">Test reakce<small>Arcade</small></div>
+        </div>
+        <p style="margin-top:.9rem">Vybral jsem hry, které jsou známé, jednoduché na ovládání a jdou hrát i na školním Chromebooku.</p>
       </div>
     </section>
 
     <section class="section" data-i="3">
       <h1>Technologie</h1>
       <div class="box">
-        <p><strong>HTML</strong> – kostra stránky (co na ní je).</p>
-        <p><strong>CSS</strong> – vzhled (barvy, design).</p>
-        <p><strong>JavaScript</strong> – logika her a ovládání.</p>
-        <p><strong>Canvas</strong> – plocha, na kterou se hry kreslí.</p>
-        <p><strong>GitHub Pages</strong> – zdarma zveřejní web na internetu.</p>
+        <p><strong>HTML</strong> – kostra stránky. Říká prohlížeči, co na stránce je (text, tlačítka, herní plocha).</p>
+        <p><strong>CSS</strong> – vzhled. Barvy, velikosti, karty, animace a jak to vypadá na mobilu.</p>
+        <p><strong>JavaScript</strong> – logika. Pohyb, skóre, ovládání, boti, výhra a prohra.</p>
+        <p><strong>Canvas</strong> – plocha, na kterou se hry kreslí (had, kostky, překážky…).</p>
+        <p><strong>GitHub Pages</strong> – zdarma zveřejní web na internetu, stačí odkaz.</p>
+        <p>Žádný server ani databáze – vše běží v prohlížeči.</p>
       </div>
     </section>
 
     <section class="section" data-i="4">
       <h1>Design</h1>
       <div class="box">
-        <p>Světlý hub s kartami. Hry mají modernější vzhled, ale retro styl. Funguje na PC i mobilu.</p>
+        <p>Hub je světlý a přehledný – fialový header a karty s náhledy her.</p>
+        <p>U her jsem chtěl, aby vypadaly líp než jen „čtverečky“, ale pořád měly retro nádech.</p>
+        <p>Důležité bylo, aby to šlo ovládat na PC i na telefonu.</p>
       </div>
     </section>
 
     <section class="section" data-i="5">
       <h1>Jak vznikalo</h1>
       <div class="box">
-        <p>Nejdřív hub, pak hry. Hodně testování a oprav, až to bylo stabilní.</p>
+        <p>Nejdřív vznikl hub se seznamem her. Pak se postupně přidávaly jednotlivé hry.</p>
+        <p>Hodně času šlo na opravy: aby hry nebily chyby, šlo vidět skóre a ovládání dávalo smysl.</p>
+        <p>Některé hry se předělávaly víckrát, dokud nebyly stabilní.</p>
       </div>
     </section>
 
     <section class="section" data-i="6">
       <h1>Co jsem se naučil</h1>
       <div class="box">
-        <p>Canvas, herní smyčka, GitHub Pages, testovat po jedné hře, ovládání klávesnice i dotyk.</p>
+        <p>Naučil jsem se pracovat s Canvasem a herní smyčkou, dávat web na GitHub Pages a testovat věci po jedné hře.</p>
+        <p>Také že malá chyba v kódu umí rozbít celou hru a že ovládání musí fungovat na klávesnici i na dotyk.</p>
       </div>
       <div class="box" style="text-align:center">
         <p>Díky za pozornost.</p>
