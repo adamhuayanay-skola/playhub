@@ -54,7 +54,7 @@ body{
   font-size:1.45rem;font-weight:800;cursor:pointer;
   box-shadow:0 4px 16px rgba(0,0,0,.4);
 }
-#menuBtn.visible{display:none}
+#menuBtn.visible{display:block}
 
 #dim{
   display:none;position:fixed;inset:0;z-index:55;
@@ -74,7 +74,7 @@ body{
   transform:translateX(0);
   transition:transform .25s ease;
 }
-.sidebar.closed{transform:translateX(0)}
+.sidebar.closed{transform:translateX(-105%)}
 .sidebar .name{font-size:1.35rem;font-weight:700;color:#f5e1ff}
 .sidebar .sub{color:#d8b4fe;font-size:.85rem}
 .sidebar .webtitle{color:#e879f9;font-size:.8rem;margin:0 0 1.2rem}
@@ -105,7 +105,7 @@ body{
   max-width:760px;
   transition:margin-left .25s ease;
 }
-body.menu-closed .main{margin-left:260px}
+body.menu-closed .main{margin-left:0}
 
 .section{display:none}
 .section.active{display:block;animation:fade .35s ease}
@@ -146,7 +146,7 @@ body.menu-closed .main{margin-left:260px}
   border-top:1px solid rgba(232,121,249,.22);
   transition:left .25s ease;
 }
-body.menu-closed .controls{left:260px}
+body.menu-closed .controls{left:0}
 .controls button{
   border:none;border-radius:12px;padding:.7rem 1.25rem;
   font:600 .95rem Outfit,system-ui;cursor:pointer;
@@ -170,19 +170,14 @@ body.menu-closed .controls{left:260px}
   border:1px solid rgba(232,121,249,.3);
 }
 
-
 @media(max-width:860px){
-  .sidebar{
-    position:relative!important;width:100%!important;transform:none!important;
-    border-right:none;border-bottom:1px solid rgba(232,121,249,.22);
-    padding:1rem 1rem 1rem;max-height:none;
-  }
-  .main{margin-left:0!important;padding:1.3rem 1.2rem 7rem}
+  .sidebar{width:min(280px,88vw)}
+  .main{margin-left:0;padding:1.3rem 1.2rem 7rem}
+  body.menu-closed .main, body:not(.menu-closed) .main{margin-left:0}
   .controls{left:0!important}
-  #menuBtn{display:none!important}
-  #dim{display:none!important}
+  .sidebar:not(.open){transform:translateX(-105%)}
+  .sidebar.open{transform:translateX(0)}
 }
-
 </style>
 </head>
 <body>
@@ -262,14 +257,22 @@ body.menu-closed .controls{left:260px}
     <section class="section" data-i="3">
       <h1>Technologie</h1>
       <div class="box">
-        <ul>
-          <li><strong>HTML</strong> – struktura stránek a her</li>
-          <li><strong>CSS</strong> – vzhled, karty, animace</li>
-          <li><strong>JavaScript</strong> – logika her, ovládání, boti</li>
-          <li><strong>Canvas</strong> – kreslení většiny her</li>
-          <li><strong>GitHub Pages</strong> – hosting zdarma</li>
-        </ul>
-        <p style="margin-top:.9rem">Žádný backend ani databáze – všechno je statické.</p>
+        <p><strong>HTML</strong> (HyperText Markup Language) – skládá stránku. Říká prohlížeči, co na stránce je: nadpisy, tlačítka, odkazy, herní plocha. Bez HTML by stránka neměla strukturu.</p>
+      </div>
+      <div class="box">
+        <p><strong>CSS</strong> (Cascading Style Sheets) – stará se o vzhled. Barvy, velikosti, zaoblení karet, animace, rozložení na mobilu i PC. HTML je kostra, CSS je design.</p>
+      </div>
+      <div class="box">
+        <p><strong>JavaScript</strong> – programovací jazyk v prohlížeči. Díky němu hry reagují: skákání, skóre, bot, klávesnice, výhra/prohra. Bez něj by stránka jen „stála“.</p>
+      </div>
+      <div class="box">
+        <p><strong>Canvas</strong> – plocha v HTML, na kterou JavaScript kreslí (had, kostky v Tetrisu, auta ve Froggeru). Většina her na webu běží právě na Canvasu.</p>
+      </div>
+      <div class="box">
+        <p><strong>GitHub Pages</strong> – služba, která web zdarma zveřejní na internetu. Stačí nahrát soubory na GitHub a každý má odkaz, bez placeného serveru.</p>
+      </div>
+      <div class="box">
+        <p>Projekt nemá backend ani databázi – všechno běží u tebe v prohlížeči (statický web).</p>
       </div>
     </section>
 
@@ -339,12 +342,21 @@ body.menu-closed .controls{left:260px}
   function isMobile(){return window.innerWidth<=860;}
 
   function setMenu(open){
-    menuOpen=true;
-    sidebar.classList.add("open");
-    sidebar.classList.remove("closed");
-    document.body.classList.remove("menu-closed");
-    dim.classList.remove("on");
-    menuBtn.style.display="none";
+    menuOpen=open;
+    if(open){
+      sidebar.classList.add("open");
+      sidebar.classList.remove("closed");
+      document.body.classList.remove("menu-closed");
+      menuBtn.textContent="✕";
+      if(isMobile())dim.classList.add("on");
+      else dim.classList.remove("on");
+    }else{
+      sidebar.classList.remove("open");
+      sidebar.classList.add("closed");
+      document.body.classList.add("menu-closed");
+      menuBtn.textContent="☰";
+      dim.classList.remove("on");
+    }
   }
 
   function go(to){
@@ -365,12 +377,12 @@ body.menu-closed .controls{left:260px}
     document.getElementById("welcome").style.display="none";
     document.getElementById("layout").classList.add("show");
     menuBtn.classList.add("visible");
-    setMenu(true);
+    setMenu(!isMobile());
     go(0);
   };
 
-  menuBtn.onclick=function(){};
-  dim.onclick=function(){};
+  menuBtn.onclick=function(){setMenu(!menuOpen);};
+  dim.onclick=function(){setMenu(false);};
 
   document.getElementById("btnPrev").onclick=function(){go(i-1);};
   document.getElementById("btnNext").onclick=function(){if(i===n-1)go(0);else go(i+1);};
@@ -379,7 +391,7 @@ body.menu-closed .controls{left:260px}
     (function(idx){
       navs[idx].onclick=function(e){
         e.preventDefault();go(idx);
-        
+        if(isMobile())setMenu(false);
       };
     })(t);
   }
@@ -389,7 +401,7 @@ body.menu-closed .controls{left:260px}
       if(e.key==="Enter"||e.key===" "){e.preventDefault();document.getElementById("openBtn").click();}
       return;
     }
-    
+    if(e.key==="Escape")setMenu(false);
     if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();if(i===n-1)go(0);else go(i+1);}
     if(e.key==="ArrowLeft"){e.preventDefault();go(i-1);}
   });
