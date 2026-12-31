@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
-<title>Snake v1.9 | PlayHub</title>
+<title>Snake v2.0 | PlayHub</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -12,7 +12,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at 50% 0%, #1d4739, #071713 75%);
+  background: radial-gradient(ellipse at 50% 0%, #d7ff8b, #70b83d 78%);
   font-family: system-ui, Arial, sans-serif;
   color: #0f172a;
   user-select: none;
@@ -37,7 +37,8 @@ h1 {
   font-size: 1.6rem;
   font-weight: 800;
   margin-bottom: 10px;
-  color: #0f172a;
+  color: #24521f;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
 }
 .hud {
   display: flex;
@@ -45,28 +46,28 @@ h1 {
   margin-bottom: 12px;
 }
 .hud span {
-  background: #ffffff;
-  color: #0f172a;
-  border: 2px solid #94a3b8;
+  background: #f5ffe7;
+  color: #24521f;
+  border: 2px solid #75b94b;
   padding: 8px 16px;
   border-radius: 10px;
   font-weight: 800;
   font-size: 1rem;
 }
 .hud b {
-  color: #16a34a;
+  color: #16803a;
   font-size: 1.15rem;
 }
 canvas {
-  background: #f1f5f9;
-  border: 3px solid #64748b;
+  background: #a7e65b;
+  border: 5px solid #4f9e32;
   border-radius: 12px;
   max-width: 94vw;
   cursor: pointer;
 }
 .hint {
   margin-top: 12px;
-  color: #475569;
+  color: #315d24;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -180,20 +181,20 @@ canvas {
   }
 
   function draw() {
-    // Deep green arcade garden with subtle inset grid.
-    var bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,"#102b25");bg.addColorStop(1,"#071713");ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
-    var i,j;for(i=0;i<N;i++)for(j=0;j<N;j++){ctx.fillStyle=(i+j)%2===0?"rgba(116,190,135,.055)":"rgba(0,0,0,.035)";ctx.fillRect(i*S,j*S,S,S);}
+    // Bright lime checkerboard arcade field.
+    var bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,"#c9ff70");bg.addColorStop(1,"#8edb42");ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
+    var i,j;for(i=0;i<N;i++)for(j=0;j<N;j++){ctx.fillStyle=(i+j)%2===0?"rgba(255,255,255,.09)":"rgba(72,145,35,.055)";ctx.fillRect(i*S,j*S,S,S);}
     // Glowing apple with a leaf.
-    var fx=food.x*S+S/2,fy=food.y*S+S/2;ctx.save();ctx.translate(fx,fy);ctx.shadowColor="#fb405b";ctx.shadowBlur=13;ctx.fillStyle="#ef334f";ctx.beginPath();ctx.moveTo(0,-5);ctx.bezierCurveTo(-17,-18,-20,4,-8,12);ctx.quadraticCurveTo(0,18,8,12);ctx.bezierCurveTo(20,4,17,-18,0,-5);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#8b4a2b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(2,-14);ctx.stroke();ctx.fillStyle="#5ee28b";ctx.beginPath();ctx.ellipse(8,-12,7,3,-.4,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(-6,-3,3,5,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
+    var fx=food.x*S+S/2,fy=food.y*S+S/2;ctx.save();ctx.translate(fx,fy);ctx.shadowColor="#e52c22";ctx.shadowBlur=10;ctx.fillStyle="#f04432";ctx.beginPath();ctx.moveTo(0,-5);ctx.bezierCurveTo(-17,-18,-20,4,-8,12);ctx.quadraticCurveTo(0,18,8,12);ctx.bezierCurveTo(20,4,17,-18,0,-5);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#8b4a2b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(2,-14);ctx.stroke();ctx.fillStyle="#47b83d";ctx.beginPath();ctx.ellipse(8,-12,7,3,-.4,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(-6,-3,3,5,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
     // Continuous rounded body: no more blocky cube chain.
     if (snake.length) {
       ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = S * .82;
-      ctx.strokeStyle = "#16834f"; ctx.shadowColor = "rgba(52,211,153,.32)"; ctx.shadowBlur = 10; ctx.beginPath();
+      ctx.strokeStyle = "#1764df"; ctx.shadowColor = "rgba(28,92,225,.35)"; ctx.shadowBlur = 10; ctx.beginPath();
       for (i = snake.length - 1; i >= 0; i--) { var p = snake[i], px = p.x*S+S/2, py = p.y*S+S/2; if (i === snake.length-1) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
       ctx.stroke(); ctx.shadowBlur = 0;
       for (i = snake.length - 1; i >= 1; i--) {
         var p = snake[i], px = p.x*S+S/2, py = p.y*S+S/2;
-        var g = ctx.createRadialGradient(px-4,py-5,1,px,py,S*.48); g.addColorStop(0,"#a7f3d0"); g.addColorStop(.55,"#34d399"); g.addColorStop(1,"#087a50");
+        var g = ctx.createRadialGradient(px-4,py-5,1,px,py,S*.48); g.addColorStop(0,"#8fc5ff"); g.addColorStop(.48,"#347ff0"); g.addColorStop(1,"#1749b8");
         ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,S*.43,0,Math.PI*2); ctx.fill();
       }
       ctx.restore();
@@ -206,27 +207,28 @@ canvas {
       var cy = h.y * S + S / 2;
       var headScale = 1 + eatPulse * 0.24;
       ctx.save(); ctx.translate(cx,cy); ctx.scale(headScale,1/headScale); ctx.translate(-cx,-cy);
-      var hg=ctx.createRadialGradient(cx-5,cy-6,2,cx,cy,15); hg.addColorStop(0,"#bbf7d0"); hg.addColorStop(1,"#16a34a"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(cx,cy,12.5,0,Math.PI*2); ctx.fill();
+      var hg=ctx.createRadialGradient(cx-5,cy-6,2,cx,cy,15); hg.addColorStop(0,"#a9d8ff"); hg.addColorStop(1,"#1764df"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(cx,cy,14,0,Math.PI*2); ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 - dir.y * 5, cy + dir.y * 5 + dir.x * 5, 3.2, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 - dir.y * 6, cy + dir.y * 5 + dir.x * 6, 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 + dir.y * 5, cy + dir.y * 5 - dir.x * 5, 3.2, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 + dir.y * 6, cy + dir.y * 5 - dir.x * 6, 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "#14532d";
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 - dir.y * 5, cy + dir.y * 5 + dir.x * 5, 1.5, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 6 - dir.y * 6, cy + dir.y * 6 + dir.x * 6, 2.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 + dir.y * 5, cy + dir.y * 5 - dir.x * 5, 1.5, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 6 + dir.y * 6, cy + dir.y * 6 - dir.x * 6, 2.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
       // Mouth opens on every bite, with a quick chomping animation.
       var mouthAngle = Math.atan2(dir.y, dir.x);
-      var mouthOpen = eatMouth > 0 ? 0.62 + Math.sin(eatMouth * 0.9) * 0.18 : 0.16;
-      ctx.save(); ctx.fillStyle = "#064e3b"; ctx.beginPath();
-      ctx.moveTo(cx, cy); ctx.arc(cx, cy, 10.5, mouthAngle - mouthOpen, mouthAngle + mouthOpen); ctx.closePath(); ctx.fill();
+      var mouthOpen = eatMouth > 0 ? 0.92 + Math.sin(eatMouth * 0.9) * 0.16 : 0.34;
+      ctx.save(); ctx.fillStyle = "#092b67"; ctx.beginPath();
+      ctx.moveTo(cx + dir.x * 3, cy + dir.y * 3); ctx.arc(cx, cy, 13, mouthAngle - mouthOpen, mouthAngle + mouthOpen); ctx.closePath(); ctx.fill();
+      if (eatMouth > 0) { ctx.fillStyle = "#ff8eaa"; ctx.beginPath(); ctx.ellipse(cx + dir.x * 7, cy + dir.y * 7, 3.5, 2.2, mouthAngle, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
     }
 
