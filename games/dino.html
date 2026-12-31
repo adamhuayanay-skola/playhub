@@ -9,6 +9,14 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hud{width:min(700px,96vw);display:flex;justify-content:flex-end;gap:16px;font:bold 14px Courier New,monospace;margin-bottom:4px;letter-spacing:1px}
 canvas{display:block;width:min(700px,96vw);image-rendering:pixelated;image-rendering:crisp-edges;background:#f7f7f7;cursor:pointer}
 .hint{margin-top:10px;font-size:12px;color:#999}
+
+/* Dino: preserve the Chrome-style pixel desert, sharpen the game frame and HUD. */
+body{background:linear-gradient(180deg,#fff 0%,#f7f7f7 72%,#eeeeee 100%);padding:20px 12px}
+.hud{color:#626262;text-shadow:0 1px 0 #fff;font-size:clamp(12px,2vw,14px);letter-spacing:1.5px}
+.hud b{color:#444;font-variant-numeric:tabular-nums}
+canvas{border-bottom:2px solid #bdbdbd;background:linear-gradient(180deg,#fff 0%,#fff 78%,#f5f5f5 100%);box-shadow:0 10px 24px rgba(0,0,0,.045)}
+.hint{color:#8a8a8a;letter-spacing:.04em}
+
 </style><link rel="stylesheet" href="../css/game-ui.css">
 </head><body>
 <div class="hud"><span>HI <b id="hi">00000</b></span><span id="sc">00000</span></div>
