@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
-<title>Snake v2.3 | PlayHub</title>
+<title>Snake v2.4 | PlayHub</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -215,15 +215,15 @@ canvas {
       ctx.fillStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.arc(5,-8,1.1,0,Math.PI*2);ctx.arc(5,4,1.1,0,Math.PI*2);ctx.fill();
       // Wide curved smile. It opens into a rounded mouth on an apple bite.
       if(eatMouth>0){
-        // A brief closed-mouth "nom" when the apple is collected.
-        ctx.strokeStyle="#092b69";ctx.lineWidth=3.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(7,5);ctx.quadraticCurveTo(12,8,18,5);ctx.stroke();
-        ctx.strokeStyle="#78aaff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(8,6);ctx.quadraticCurveTo(12,9,17,6);ctx.stroke();
+        // Mouth closes briefly at the front of the face when an apple is eaten.
+        ctx.strokeStyle="#092b69";ctx.lineWidth=3.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(9,-4);ctx.quadraticCurveTo(18,0,9,4);ctx.stroke();
+        ctx.strokeStyle="#78aaff";ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(10,-3);ctx.quadraticCurveTo(16,0,10,3);ctx.stroke();
       }else{
-        // Keep the cheerful open smile visible between bites, like the reference image.
-        ctx.fillStyle="#092b69";ctx.beginPath();ctx.moveTo(6,2);ctx.quadraticCurveTo(12,16,20,3);ctx.quadraticCurveTo(13,0,6,2);ctx.closePath();ctx.fill();
-        ctx.strokeStyle="#74aaff";ctx.lineWidth=3.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(7,3);ctx.quadraticCurveTo(13,16,19,3);ctx.stroke();
-        ctx.fillStyle="#ff8eaa";ctx.beginPath();ctx.ellipse(13,8,3.4,2.5,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(10,4,2.4,1.6,-.15,0,Math.PI*2);ctx.fill();
+        // Open, rounded smile centered on the forward-facing muzzle, between the eyes.
+        ctx.fillStyle="#092b69";ctx.beginPath();ctx.moveTo(8,-5);ctx.quadraticCurveTo(20,0,8,5);ctx.quadraticCurveTo(12,0,8,-5);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="#74aaff";ctx.lineWidth=2.6;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(9,-4);ctx.quadraticCurveTo(18,0,9,4);ctx.stroke();
+        ctx.fillStyle="#ff8eaa";ctx.beginPath();ctx.ellipse(12,0,2.4,1.8,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(10,-2.8,2,1.1,-.25,0,Math.PI*2);ctx.fill();
       }
       ctx.restore();
     }
