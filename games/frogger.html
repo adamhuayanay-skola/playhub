@@ -37,7 +37,7 @@ canvas{image-rendering:auto!important}
 document.getElementById("leave").onclick=function(){location.href="../index.html";};
 var cv=document.getElementById("c"),ctx=cv.getContext("2d");
 var W=400,H=480,CS=40;
-var frog={x:4,y:11},cars=[],score=0,run=false,dead=false,frame=0,hopT=0,hopX=0,hopY=0;
+var frog={x:4,y:11},cars=[],score=0,run=false,dead=false,frame=0,hopT=0,hopX=0,hopY=0,stunT=0,winT=0;
 function spawn(){
   cars=[];
   for(var row=0;row<5;row++){
@@ -110,9 +110,9 @@ function loop(){
       c.x+=c.spd*0.05;
       if(c.x>12)c.x=-c.w;
       if(c.x<-c.w)c.x=12;
-      if(c.y===frog.y&&frog.x+0.7>c.x&&frog.x<c.x+c.w){dead=true;run=false;}
+      if(c.y===frog.y&&frog.x+0.7>c.x&&frog.x<c.x+c.w){dead=true;run=false;stunT=120;}
     }
-    if(frog.y<=0){score++;document.getElementById("sc").textContent="Score "+score;frog={x:4,y:11};}
+    if(frog.y<=0){score++;winT=70;document.getElementById("sc").textContent="Score "+score;frog={x:4,y:11};}
   }
 
   // === SCENE ===
@@ -173,6 +173,8 @@ function loop(){
   for(i=0;i<cars.length;i++)carDraw(cars[i]);
   // frog
   frogDraw(frog.x,frog.y);
+   if(stunT>0||dead){ctx.save();ctx.textAlign="center";ctx.font="bold 22px system-ui";for(var q=0;q<3;q++){var a=frame*.12+q*2.094;ctx.fillStyle="#fde047";ctx.fillText("✦",frog.x*CS+20+Math.cos(a)*22, frog.y*CS+20+Math.sin(a)*13-23);}ctx.restore();}
+   else if(winT>0){ctx.save();ctx.textAlign="center";ctx.font="bold 18px system-ui";ctx.fillStyle="#fef08a";ctx.fillText("★ NICE! ★",frog.x*CS+20,frog.y*CS-7-Math.sin(frame*.2)*4);ctx.restore();}
 
   if(!run&&!dead){
     ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,0,W,H);
