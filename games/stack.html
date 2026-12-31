@@ -50,8 +50,8 @@ function drop(){if(over||!play){start();return;}if(!mov)return;var p=stack[stack
 function loop(){if(play&&mov){mov.x+=mov.vx;if(mov.x+mov.w>W+40)mov.vx=-Math.abs(spd);if(mov.x<-40)mov.vx=Math.abs(spd);}
 var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#312e81");g.addColorStop(1,"#0f172a");FX.bg(ctx,W,H,(250+score*6)%360);
 function rr(x,y,w,h){ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();}
-stack.forEach(function(b,i){ctx.fillStyle=col(i);rr(b.x,b.y,b.w,BH);ctx.fillStyle="rgba(255,255,255,.2)";ctx.fillRect(b.x+3,b.y+2,b.w-6,5);});
-if(mov){ctx.fillStyle=col(stack.length);rr(mov.x,mov.y,mov.w,BH);}
+stack.forEach(function(b,i){ctx.fillStyle=col(i);rr(b.x,b.y,b.w,BH);ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(b.x+3,b.y+2,b.w-6,5);ctx.fillStyle="rgba(0,0,0,.2)";ctx.beginPath();ctx.moveTo(b.x+b.w,b.y+3);ctx.lineTo(b.x+b.w+5,b.y+7);ctx.lineTo(b.x+b.w+5,b.y+BH+3);ctx.lineTo(b.x+b.w,b.y+BH);ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(255,255,255,.18)";ctx.strokeRect(b.x+.5,b.y+.5,b.w-1,BH-1);});
+if(mov){ctx.fillStyle=col(stack.length);rr(mov.x,mov.y,mov.w,BH);ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(mov.x+3,mov.y+2,mov.w-6,5);ctx.strokeStyle="rgba(255,255,255,.22)";ctx.strokeRect(mov.x+.5,mov.y+.5,mov.w-1,BH-1);}
 FX.end(ctx,W,H);if(!play&&!over)FX.panel(ctx,W,H,"STACK","Ťukni a stav věž");if(over)FX.panel(ctx,W,H,"Konec hry","Skóre "+score+" · ťukni znovu");if(0){ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",W/2,H/2);}
 if(0){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2-10);ctx.font="16px system-ui";ctx.fillText("Score "+score,W/2,H/2+20);}
 requestAnimationFrame(loop);}

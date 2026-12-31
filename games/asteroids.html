@@ -23,6 +23,7 @@ canvas{border:2px solid #334155;border-radius:12px;max-width:96vw;background:#00
 document.getElementById("leave").onclick=function(){location.href="../index.html";};
 var cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=480,H=480;
 var ship,bullets,rocks,score=0,run=false,dead=false,keys={},cool=0;
+var stars=Array.from({length:95},function(){return {x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+0.35,a:0.35+Math.random()*0.65};});
 function mkRock(x,y,r,lvl){
   var pts=[],n=7+((Math.random()*4)|0);
   for(var i=0;i<n;i++){var a=(i/n)*Math.PI*2,rr=r*(0.7+Math.random()*0.35);pts.push({x:Math.cos(a)*rr,y:Math.sin(a)*rr});}
@@ -78,14 +79,16 @@ function loop(){
       for(i=0;i<4;i++){var a=Math.random()*6.28,d=180;rocks.push(mkRock(W/2+Math.cos(a)*d,H/2+Math.sin(a)*d,34,1));}
     }
   }
-  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#030712");bg.addColorStop(1,"#111827");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  stars.forEach(function(s){ctx.globalAlpha=s.a;ctx.fillStyle="#dbeafe";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
   // rocks
-  ctx.strokeStyle="#cbd5e1";ctx.lineWidth=2;
+  ctx.shadowColor="#94a3b8";ctx.shadowBlur=8;ctx.strokeStyle="#cbd5e1";ctx.fillStyle="#334155";ctx.lineWidth=2;
   for(i=0;i<rocks.length;i++){
     r=rocks[i];ctx.beginPath();
     for(j=0;j<r.pts.length;j++){var p=r.pts[j];var px=r.x+p.x,py=r.y+p.y;if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
-    ctx.closePath();ctx.stroke();
+    ctx.closePath();ctx.fill();ctx.stroke();
   }
+  ctx.shadowBlur=0;
   // bullets
   ctx.fillStyle="#f8fafc";
   for(i=0;i<bullets.length;i++){b=bullets[i];ctx.beginPath();ctx.arc(b.x,b.y,2.5,0,6.28);ctx.fill();}
@@ -114,6 +117,7 @@ document.addEventListener("keyup",function(e){
   if(e.code==="Space")keys.S=false;
 });
 cv.addEventListener("pointerdown",function(){if(!run||dead)reset();else shoot();});
+reset();run=false;
 requestAnimationFrame(loop);
 })();
 </script><script src="../js/game-ui.js"></script>

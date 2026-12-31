@@ -105,11 +105,11 @@ function draw(){
     ctx.fillStyle="#37474F";
     for(let j=0;j<14;j++){
       const y=290+((j*48+bgY*0.9)%320);
-      ctx.fillRect(lx-32,y,64,8);
+      const depth=(y-290)/(H-290);const rw=18+depth*46;ctx.fillRect(lx-rw/2,y,rw,Math.max(2,3+depth*5));
     }
     ctx.strokeStyle="#FFC107";ctx.lineWidth=4;
-    ctx.beginPath();ctx.moveTo(lx-24,285);ctx.lineTo(lx-24,H);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(lx+24,285);ctx.lineTo(lx+24,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(210+(lx-210)*0.15-5,285);ctx.lineTo(lx-24,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(210+(lx-210)*0.15+5,285);ctx.lineTo(lx+24,H);ctx.stroke();
   }
   // lane lines
   ctx.strokeStyle="rgba(255,255,255,.2)";ctx.lineWidth=2;ctx.setLineDash([20,20]);

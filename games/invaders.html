@@ -58,9 +58,9 @@ for(i=bullets.length-1;i>=0;i--){bullets[i].y-=9;if(bullets[i].y<0){bullets.spli
 for(i=0;i<inv.length;i++)if(inv[i].alive&&inv[i].y+24>=ship.y){over=true;run=false;}
 var left=false;for(i=0;i<inv.length;i++)if(inv[i].alive)left=true;if(!left)spawn();
 }
-ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ctx.fillStyle="#020617";ctx.fillRect(0,0,W,H);ctx.fillStyle="rgba(148,163,184,.35)";for(var st=0;st<55;st++){var sx=(st*83)%W,sy=(st*47)%H;ctx.fillRect(sx,sy,1.5,1.5);}
 ctx.fillStyle="#0f0";ctx.fillRect(ship.x+12,ship.y,8,6);ctx.fillRect(ship.x,ship.y+6,32,12);
-for(i=0;i<inv.length;i++){a=inv[i];if(!a.alive)continue;ctx.fillStyle=["#f0f","#f0f","#0ff","#0ff","#ff0"][a.row];ctx.fillRect(a.x+4,a.y,24,8);ctx.fillRect(a.x,a.y+8,32,8);ctx.fillRect(a.x+4,a.y+16,8,6);ctx.fillRect(a.x+20,a.y+16,8,6);}
+for(i=0;i<inv.length;i++){a=inv[i];if(!a.alive)continue;ctx.fillStyle=["#f0f","#f0f","#0ff","#0ff","#ff0"][a.row];ctx.fillRect(a.x+4,a.y,24,8);ctx.fillRect(a.x,a.y+8,32,8);ctx.fillRect(a.x+4,a.y+16,8,6);ctx.fillRect(a.x+20,a.y+16,8,6);ctx.fillStyle="#020617";ctx.fillRect(a.x+8,a.y+7,4,4);ctx.fillRect(a.x+20,a.y+7,4,4);ctx.fillStyle=["#f0f","#f0f","#0ff","#0ff","#ff0"][a.row];ctx.fillRect(a.x+2,a.y+22,5,3);ctx.fillRect(a.x+25,a.y+22,5,3);}
 ctx.fillStyle="#fff";for(i=0;i<bullets.length;i++)ctx.fillRect(bullets[i].x,bullets[i].y,3,10);
 if(!run&&!over){ctx.fillStyle="#0f0";ctx.font="18px Courier New";ctx.textAlign="center";ctx.fillText("CLICK TO START",W/2,H/2);}
 if(over){ctx.fillStyle="#f44";ctx.font="bold 28px Courier New";ctx.textAlign="center";ctx.fillText("GAME OVER",W/2,H/2);}

@@ -198,26 +198,13 @@ canvas {
     ctx.arc(food.x * S + S / 2, food.y * S + S / 2, S * 0.32, 0, Math.PI * 2);
     ctx.fill();
 
-    // snake body - round continuous (not squares)
-    for (i = snake.length - 1; i >= 1; i--) {
-      var a = snake[i];
-      var b = snake[i - 1];
-      ctx.strokeStyle = "#22c55e";
-      ctx.lineWidth = S * 0.7;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(a.x * S + S / 2, a.y * S + S / 2);
-      ctx.lineTo(b.x * S + S / 2, b.y * S + S / 2);
-      ctx.stroke();
-    }
+    // classic grid-aligned snake segments with connected square bodies
     for (i = snake.length - 1; i >= 0; i--) {
-      var s = snake[i];
-      var cx = s.x * S + S / 2;
-      var cy = s.y * S + S / 2;
-      ctx.fillStyle = i === 0 ? "#4ade80" : "#22c55e";
-      ctx.beginPath();
-      ctx.arc(cx, cy, i === 0 ? S * 0.4 : S * 0.35, 0, Math.PI * 2);
-      ctx.fill();
+      var seg = snake[i], pad = i === 0 ? 1 : 2;
+      var grad = ctx.createLinearGradient(seg.x*S,seg.y*S,seg.x*S+S,seg.y*S+S);
+      grad.addColorStop(0,i===0?"#86efac":"#4ade80");grad.addColorStop(1,i===0?"#16a34a":"#15803d");
+      ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(seg.x*S+pad,seg.y*S+pad,S-pad*2,S-pad*2,5);ctx.fill();
+      ctx.strokeStyle="rgba(20,83,45,.28)";ctx.lineWidth=1;ctx.stroke();
     }
 
     // eyes on head
