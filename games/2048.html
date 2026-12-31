@@ -30,6 +30,15 @@ button,a,.cell,.btn,.tile,.card-face{
   transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
 }
 canvas{image-rendering:auto!important}
+
+/* 2048 classic board finish: warm paper, raised wooden board, crisp numbered tiles. */
+body{background:radial-gradient(ellipse at 50% 35%,#fffdf6 0%,#faf8ef 58%,#eee9dc 100%);padding:28px 14px 20px}
+h1{font-family:Georgia,serif;font-size:clamp(3.2rem,10vw,4.2rem);letter-spacing:-.07em;text-shadow:0 2px 0 #fff,0 5px 12px rgba(119,110,101,.12)}
+.hud{gap:12px}.box{background:linear-gradient(145deg,#c7b9aa,#aa9a89);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 8px rgba(119,110,101,.14)}
+.board{background:linear-gradient(145deg,#c4b6a7,#b2a394);padding:12px;gap:10px;box-shadow:inset 0 3px 8px rgba(80,60,40,.16),0 12px 26px rgba(119,110,101,.16)}
+.cell{box-shadow:inset 0 1px 0 rgba(255,255,255,.18);font-variant-numeric:tabular-nums}.n2,.n4{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 2px 4px rgba(119,110,101,.08)}
+.btn{background:linear-gradient(180deg,#9b856f,#806b58);box-shadow:0 3px 0 #665343,0 6px 12px rgba(80,60,40,.16)}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.hint{color:#9c9185}
+
 </style><link rel="stylesheet" href="../css/game-ui.css">
 </head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>

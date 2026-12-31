@@ -40,6 +40,14 @@ button,a,.cell,.btn,.tile,.card-face{
   transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
 }
 canvas{image-rendering:auto!important}
+
+/* Breakout: luminous arcade cabinet feel, distinct from the space shooter. */
+body{background:radial-gradient(ellipse at 50% 35%,#202e55 0%,#111a32 48%,#080d1c 100%);padding:24px 12px}
+h1{font-family:ui-monospace,SFMono-Regular,monospace;font-size:clamp(1.7rem,5vw,2.2rem);letter-spacing:.16em;color:#f1f5ff;text-shadow:0 0 8px rgba(129,140,248,.75),0 3px 0 #27345c}
+.sc{font-family:ui-monospace,monospace;letter-spacing:.04em;color:#c4b5fd;text-shadow:0 0 10px rgba(167,139,250,.25)}
+canvas{border:2px solid #596a9a;border-radius:8px;background:#090e20;box-shadow:0 0 0 5px #151e3b,0 0 0 7px #3e4d7b,0 22px 55px rgba(0,0,0,.55),0 0 26px rgba(129,140,248,.14)}
+.hint{color:#9aa8ca;letter-spacing:.03em}
+
 </style><link rel="stylesheet" href="../css/game-ui.css">
 </head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
