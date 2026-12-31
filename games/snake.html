@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
-<title>Snake v2.0 | PlayHub</title>
+<title>Snake v2.2 | PlayHub</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -96,6 +96,7 @@ canvas {
   var S = 25;
   var MS = 120;
   var snake = [];
+  var prevSnake = [];
   var dir = { x: 1, y: 0 };
   var nextDir = { x: 1, y: 0 };
   var food = { x: 10, y: 8 };
@@ -129,6 +130,7 @@ canvas {
       { x: 3, y: 8 },
       { x: 2, y: 8 }
     ];
+    prevSnake = snake.map(function(p){ return {x:p.x,y:p.y}; });
     dir = { x: 1, y: 0 };
     nextDir = { x: 1, y: 0 };
     score = 0;
@@ -141,6 +143,7 @@ canvas {
   }
 
   function step() {
+    prevSnake = snake.map(function(p){ return {x:p.x,y:p.y}; });
     dir = nextDir;
     var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
@@ -181,89 +184,52 @@ canvas {
   }
 
   function draw() {
-    // Bright lime checkerboard arcade field.
-    var bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,"#c9ff70");bg.addColorStop(1,"#8edb42");ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
-    var i,j;for(i=0;i<N;i++)for(j=0;j<N;j++){ctx.fillStyle=(i+j)%2===0?"rgba(255,255,255,.09)":"rgba(72,145,35,.055)";ctx.fillRect(i*S,j*S,S,S);}
-    // Glowing apple with a leaf.
-    var fx=food.x*S+S/2,fy=food.y*S+S/2;ctx.save();ctx.translate(fx,fy);ctx.shadowColor="#e52c22";ctx.shadowBlur=10;ctx.fillStyle="#f04432";ctx.beginPath();ctx.moveTo(0,-5);ctx.bezierCurveTo(-17,-18,-20,4,-8,12);ctx.quadraticCurveTo(0,18,8,12);ctx.bezierCurveTo(20,4,17,-18,0,-5);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#8b4a2b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(2,-14);ctx.stroke();ctx.fillStyle="#47b83d";ctx.beginPath();ctx.ellipse(8,-12,7,3,-.4,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(-6,-3,3,5,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
-    // Continuous rounded body: no more blocky cube chain.
-    if (snake.length) {
-      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = S * .82;
-      ctx.strokeStyle = "#1764df"; ctx.shadowColor = "rgba(28,92,225,.35)"; ctx.shadowBlur = 10; ctx.beginPath();
-      for (i = snake.length - 1; i >= 0; i--) { var p = snake[i], px = p.x*S+S/2, py = p.y*S+S/2; if (i === snake.length-1) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
-      ctx.stroke(); ctx.shadowBlur = 0;
-      for (i = snake.length - 1; i >= 1; i--) {
-        var p = snake[i], px = p.x*S+S/2, py = p.y*S+S/2;
-        var g = ctx.createRadialGradient(px-4,py-5,1,px,py,S*.48); g.addColorStop(0,"#8fc5ff"); g.addColorStop(.48,"#347ff0"); g.addColorStop(1,"#1749b8");
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,S*.43,0,Math.PI*2); ctx.fill();
+    // Lime checkerboard field inspired by the supplied reference.
+    var bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,"#c9f66b");bg.addColorStop(1,"#91d94b");ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
+    for(var gy=0;gy<N;gy++)for(var gx=0;gx<N;gx++){ctx.fillStyle=(gx+gy)%2===0?"rgba(255,255,255,.075)":"rgba(72,145,35,.045)";ctx.fillRect(gx*S,gy*S,S,S);}
+    var fx=food.x*S+S/2,fy=food.y*S+S/2;
+    ctx.save();ctx.translate(fx,fy);ctx.shadowColor="#d92e20";ctx.shadowBlur=8;ctx.fillStyle="#ef3829";ctx.beginPath();ctx.moveTo(0,-5);ctx.bezierCurveTo(-16,-17,-19,3,-8,12);ctx.quadraticCurveTo(0,18,8,12);ctx.bezierCurveTo(19,3,16,-17,0,-5);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#80502b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(2,-14);ctx.stroke();ctx.fillStyle="#36a94b";ctx.beginPath();ctx.ellipse(8,-12,7,3,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
+
+    var progress=Math.max(0,Math.min(1,acc/MS));
+    function pointAt(i){
+      var now=snake[i]||snake[snake.length-1];
+      var before;
+      if(i===0) before=(prevSnake[0]||now);
+      else before=(prevSnake[i-1]||now);
+      return {x:(before.x+(now.x-before.x)*progress)*S+S/2,y:(before.y+(now.y-before.y)*progress)*S+S/2};
+    }
+    if(snake.length){
+      var pts=[];for(var bi=0;bi<snake.length;bi++)pts.push(pointAt(bi));
+      // A single thick, rounded stroke makes the body read as one soft tube.
+      ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=19;ctx.strokeStyle="#174ec5";ctx.shadowColor="rgba(17,63,174,.22)";ctx.shadowBlur=3;ctx.beginPath();ctx.moveTo(pts[pts.length-1].x,pts[pts.length-1].y);
+      for(var pi=pts.length-2;pi>=0;pi--){var midx=(pts[pi].x+pts[pi+1].x)/2,midy=(pts[pi].y+pts[pi+1].y)/2;ctx.quadraticCurveTo(pts[pi+1].x,pts[pi+1].y,midx,midy);}ctx.lineTo(pts[0].x,pts[0].y);ctx.stroke();
+      // Soft blue highlight follows the body like the cartoon reference.
+      ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle="rgba(120,174,255,.42)";ctx.beginPath();ctx.moveTo(pts[pts.length-1].x-2,pts[pts.length-1].y-4);for(var hi=pts.length-2;hi>=0;hi--){var mx=(pts[hi].x+pts[hi+1].x)/2,my=(pts[hi].y+pts[hi+1].y)/2;ctx.quadraticCurveTo(pts[hi+1].x-2,pts[hi+1].y-4,mx-2,my-4);}ctx.stroke();ctx.restore();
+
+      var head=pts[0],angle=Math.atan2(dir.y,dir.x);var scale=1+eatPulse*.12;
+      ctx.save();ctx.translate(head.x,head.y);ctx.rotate(angle);ctx.scale(scale,scale);
+      var hg=ctx.createRadialGradient(-5,-7,2,0,0,18);hg.addColorStop(0,"#5d9bff");hg.addColorStop(.58,"#2868e5");hg.addColorStop(1,"#1749b9");ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,0,16,15,0,0,Math.PI*2);ctx.fill();
+      // Big friendly eyes, set above the muzzle.
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(2,-7,6,7,0,0,Math.PI*2);ctx.ellipse(2,7,6,7,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#102d69";ctx.beginPath();ctx.arc(4,-6,2.7,0,Math.PI*2);ctx.arc(4,6,2.7,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.arc(5,-8,1.1,0,Math.PI*2);ctx.arc(5,4,1.1,0,Math.PI*2);ctx.fill();
+      // Wide curved smile. It opens into a rounded mouth on an apple bite.
+      if(eatMouth>0){
+        var jaw=0.82+Math.sin(eatMouth*.72)*.12;
+        ctx.fillStyle="#092b69";ctx.beginPath();ctx.ellipse(11,0,7.3,7.5*jaw,0,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="#74aaff";ctx.lineWidth=3.5;ctx.lineCap="round";ctx.beginPath();ctx.arc(10,1,8,0.12,Math.PI-.12);ctx.stroke();
+        ctx.fillStyle="#ff8eaa";ctx.beginPath();ctx.ellipse(13,3,3.5,2.2,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(8,-4,2.2,1.4,-.2,0,Math.PI*2);ctx.fill();
+      }else{
+        ctx.strokeStyle="#092b69";ctx.lineWidth=2.8;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(7,4);ctx.quadraticCurveTo(12,11,18,4);ctx.stroke();
+        ctx.strokeStyle="#78aaff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(8,5);ctx.quadraticCurveTo(12,10,17,5);ctx.stroke();
       }
       ctx.restore();
     }
-
-    // eyes on head
-    if (snake.length > 0) {
-      var h = snake[0];
-      var cx = h.x * S + S / 2;
-      var cy = h.y * S + S / 2;
-      var headScale = 1 + eatPulse * 0.24;
-      ctx.save(); ctx.translate(cx,cy); ctx.scale(headScale,1/headScale); ctx.translate(-cx,-cy);
-      var hg=ctx.createRadialGradient(cx-5,cy-6,2,cx,cy,15); hg.addColorStop(0,"#a9d8ff"); hg.addColorStop(1,"#1764df"); ctx.fillStyle=hg; ctx.beginPath(); ctx.arc(cx,cy,14,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 - dir.y * 6, cy + dir.y * 5 + dir.x * 6, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx + dir.x * 5 + dir.y * 6, cy + dir.y * 5 - dir.x * 6, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#14532d";
-      ctx.beginPath();
-      ctx.arc(cx + dir.x * 6 - dir.y * 6, cy + dir.y * 6 + dir.x * 6, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(cx + dir.x * 6 + dir.y * 6, cy + dir.y * 6 - dir.x * 6, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      // Mouth opens on every bite, with a quick chomping animation.
-      var mouthAngle = Math.atan2(dir.y, dir.x);
-      var mouthOpen = eatMouth > 0 ? 0.92 + Math.sin(eatMouth * 0.9) * 0.16 : 0.34;
-      ctx.save(); ctx.fillStyle = "#092b67"; ctx.beginPath();
-      ctx.moveTo(cx + dir.x * 3, cy + dir.y * 3); ctx.arc(cx, cy, 13, mouthAngle - mouthOpen, mouthAngle + mouthOpen); ctx.closePath(); ctx.fill();
-      if (eatMouth > 0) { ctx.fillStyle = "#ff8eaa"; ctx.beginPath(); ctx.ellipse(cx + dir.x * 7, cy + dir.y * 7, 3.5, 2.2, mouthAngle, 0, Math.PI * 2); ctx.fill(); }
-      ctx.restore();
-    }
-
-    // Collision reaction like Flappy Bird: bright stars burst around the snake's head.
-    if (hitT > 0 && snake.length) {
-      var sh = snake[0], sx = sh.x * S + S / 2, sy = sh.y * S + S / 2;
-      ctx.save(); ctx.textAlign = "center"; ctx.font = "bold 20px system-ui";
-      for (var q = 0; q < 5; q++) {
-        var a = frame * 0.14 + q * (Math.PI * 2 / 5);
-        ctx.fillStyle = q % 2 ? "#fff59d" : "#fde047";
-        ctx.fillText("✦", sx + Math.cos(a) * 25, sy - 23 + Math.sin(a) * 12);
-      }
-      ctx.restore();
-    }
-
-    if (!run && !dead) {
-      ctx.fillStyle = "rgba(15, 23, 42, 0.2)";
-      ctx.fillRect(0, 0, 400, 400);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 22px system-ui";
-      ctx.textAlign = "center";
-      ctx.fillText("Klikni pro start", 200, 200);
-    }
-
-    if (dead) {
-      ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
-      ctx.fillRect(0, 0, 400, 400);
-      ctx.fillStyle = "#b91c1c";
-      ctx.font = "bold 26px system-ui";
-      ctx.textAlign = "center";
-      ctx.fillText("Game Over", 200, 185);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "16px system-ui";
-      ctx.fillText("Score " + score + "  ·  klikni znovu", 200, 215);
-    }
+    // Collision stars, matching the expressive reaction used by Flappy Bird.
+    if(hitT>0&&snake.length){var sh=pointAt(0);ctx.save();ctx.textAlign="center";ctx.font="bold 20px system-ui";for(var q=0;q<5;q++){var a=frame*.14+q*Math.PI*2/5;ctx.fillStyle=q%2?"#fff59d":"#fde047";ctx.fillText("✦",sh.x+Math.cos(a)*25,sh.y-23+Math.sin(a)*12);}ctx.restore();}
+    if(!run&&!dead){ctx.fillStyle="rgba(15,23,42,.18)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#24521f";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",200,200);}
+    if(dead){ctx.fillStyle="rgba(15,23,42,.22)";ctx.fillRect(0,0,400,400);ctx.fillStyle="#9e251d";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",200,185);ctx.fillStyle="#24521f";ctx.font="16px system-ui";ctx.fillText("Score "+score+"  ·  klikni znovu",200,215);}
   }
 
   function loop(t) {
@@ -302,6 +268,7 @@ canvas {
     { x: 3, y: 8 },
     { x: 2, y: 8 }
   ];
+  prevSnake = snake.map(function(p){ return {x:p.x,y:p.y}; });
   food = { x: 11, y: 8 };
   requestAnimationFrame(loop);
 })();
