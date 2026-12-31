@@ -42,11 +42,11 @@ canvas{image-rendering:auto!important}
 (function(){
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),scEl=document.getElementById("sc");
 const W=360,H=520,BH=32;
-let stack=[],mov=null,score=0,play=false,over=false,spd=3;
+let stack=[],mov=null,score=0,play=false,over=false,spd=3,perfectStreak=0;
 function col(i){return "hsl("+((i*37)%360)+",78%,55%)";}
-function start(){stack=[{x:W/2-50,y:H-60,w:100}];spd=3;score=0;scEl.textContent="0";over=false;play=true;spawn();}
+function start(){stack=[{x:W/2-50,y:H-60,w:100}];spd=3;score=0;perfectStreak=0;scEl.textContent="0";over=false;play=true;spawn();}
 function spawn(){var p=stack[stack.length-1],w=p.w,y=p.y-BH-3,left=score%2===0;mov={x:left?-w:W,y:y,w:w,vx:left?spd:-spd};if(y<80){var dy=80-y;stack.forEach(function(b){b.y+=dy;});mov.y+=dy;stack=stack.filter(function(b){return b.y<H+40;});}}
-function drop(){if(over||!play){start();return;}if(!mov)return;var p=stack[stack.length-1],L=Math.max(mov.x,p.x),R=Math.min(mov.x+mov.w,p.x+p.w),nw=R-L;if(nw<6){play=false;over=true;mov=null;return;}if(Math.abs(mov.x-p.x)<4){FX.say("Perfektní!");L=p.x;nw=p.w;}else FX.shake(5);FX.burst(L+nw/2,mov.y+BH,col(stack.length),18);stack.push({x:L,y:mov.y,w:nw});score++;scEl.textContent=score;spd=Math.min(7,3+score*0.15);mov=null;spawn();}
+function drop(){if(over||!play){start();return;}if(!mov)return;var p=stack[stack.length-1],L=Math.max(mov.x,p.x),R=Math.min(mov.x+mov.w,p.x+p.w),nw=R-L;if(nw<6){play=false;over=true;mov=null;return;}if(Math.abs(mov.x-p.x)<4){perfectStreak++;FX.say("PERFECT! "+perfectStreak+"/3");L=p.x;nw=p.w;if(perfectStreak>=3){nw=Math.min(170,nw+12);L=Math.max(0,Math.min(W-nw,p.x-(nw-p.w)/2));perfectStreak=0;FX.say("PERFECT STREAK · BIGGER BLOCK!");}}else{perfectStreak=0;FX.shake(5);}FX.burst(L+nw/2,mov.y+BH,col(stack.length),18);stack.push({x:L,y:mov.y,w:nw});score++;scEl.textContent=score;spd=Math.min(7,3+score*0.15);mov=null;spawn();}
 function loop(){if(play&&mov){mov.x+=mov.vx;if(mov.x+mov.w>W+40)mov.vx=-Math.abs(spd);if(mov.x<-40)mov.vx=Math.abs(spd);}
 var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#312e81");g.addColorStop(1,"#0f172a");FX.bg(ctx,W,H,(250+score*6)%360);
 function rr(x,y,w,h){ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();}

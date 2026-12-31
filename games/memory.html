@@ -26,15 +26,15 @@ h1{
   .board{grid-template-columns:repeat(4,minmax(52px,70px));}
 }
 .card{width:100%;aspect-ratio:1;perspective:600px;cursor:pointer}
-.inner{width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d;position:relative}
+.inner{width:100%;height:100%;transition:transform .52s cubic-bezier(.2,.72,.2,1);transform-style:preserve-3d;position:relative}
 .card.on .inner,.card.ok .inner{transform:rotateY(180deg)}
 .face{
   position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;
   display:flex;align-items:center;justify-content:center;font-size:clamp(1.4rem,4vw,1.9rem);
 }
-.front{background:linear-gradient(135deg,#6366f1,#8b5cf6);border:2px solid rgba(255,255,255,.15)}
-.back{background:#1e293b;border:2px solid #334155;transform:rotateY(180deg)}
-.card.ok .back{border-color:#34d399;box-shadow:0 0 14px rgba(52,211,153,.35)}
+.front{background:linear-gradient(145deg,#8b5cf6 0%,#4f46e5 55%,#312e81 100%);border:2px solid rgba(255,255,255,.32);font-size:clamp(2rem,6vw,2.8rem);font-weight:1000;color:#fff;text-shadow:0 3px 0 rgba(30,27,75,.5),0 0 16px rgba(255,255,255,.5);box-shadow:inset 0 3px 0 rgba(255,255,255,.28),0 6px 12px rgba(0,0,0,.25)}
+.back{background:radial-gradient(circle at 30% 25%,#fff7ed,#cbd5e1 75%);border:2px solid #fff;transform:rotateY(180deg);font-size:clamp(2rem,6vw,3rem);box-shadow:inset 0 2px 6px rgba(15,23,42,.14)}
+.card.ok .back{border-color:#34d399;box-shadow:0 0 18px rgba(52,211,153,.5);background:linear-gradient(145deg,#ecfdf5,#a7f3d0)}.card{transform:translateZ(0)}.card:active .inner{filter:brightness(1.12)}.card.ok .inner{transition-duration:.34s}
 .overlay{
   position:fixed;inset:0;display:none;align-items:center;justify-content:center;
   background:rgba(0,0,0,.65);z-index:50;padding:16px;
@@ -83,7 +83,7 @@ canvas{image-rendering:auto!important}
 
 .card,.mem-card,button.card{transition:transform .28s ease,background .28s ease,box-shadow .28s ease!important}
 .card:active{transform:scale(.96)}
-body{background:radial-gradient(ellipse at 50% 0%,#312e81 0,#0f172a 62%)}.board{gap:9px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}.front{background:linear-gradient(145deg,#818cf8,#4f46e5);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 10px rgba(30,27,75,.22)}.front:after{content:'✦';font-size:1.4rem;color:rgba(255,255,255,.7);position:absolute}.back{background:radial-gradient(circle at 30% 25%,#334155,#111827);box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}.card.ok .back{background:linear-gradient(145deg,#064e3b,#134e4a)}
+body{background:radial-gradient(ellipse at 50% 0%,#312e81 0,#0f172a 62%)}.board{gap:9px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}.front{background:linear-gradient(145deg,#818cf8,#4f46e5);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 10px rgba(30,27,75,.22)}.front:after{content:none}.back{background:radial-gradient(circle at 30% 25%,#334155,#111827);box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}.card.ok .back{background:linear-gradient(145deg,#064e3b,#134e4a)}
 </style><link rel="stylesheet" href="../css/game-ui.css">
 </head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">&times;</button>
