@@ -103,7 +103,7 @@ canvas {
   var run = false;
   var dead = false;
   var acc = 0;
-  var eatPulse = 0;
+  var eatPulse = 0; var blinkFrame = 0;
   var last = 0;
   var scEl = document.getElementById("sc");
   var hiEl = document.getElementById("hi");
@@ -249,7 +249,7 @@ canvas {
     if (!last) last = t;
     var dt = t - last;
     last = t;
-    eatPulse *= 0.82; if (eatPulse < 0.025) eatPulse = 0;
+    blinkFrame++; eatPulse *= 0.82; if (eatPulse < 0.025) eatPulse = 0;
     if (run) {
       acc += dt;
       while (acc >= MS) {
