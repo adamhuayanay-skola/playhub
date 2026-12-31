@@ -35,6 +35,7 @@ canvas{image-rendering:auto!important}
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
 <h1>PONG</h1><canvas id="c" width="700" height="400"></canvas><p class="hint">Mys = palka · prvni na 7</p>
 <script src="../js/smooth.js"></script>
+<script src="../js/fx.js"></script>
 <script>
 (function(){
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=700,H=400;
@@ -48,19 +49,19 @@ function loop(){
     if(ball.y<8||ball.y>H-8)ball.vy*=-1;
     var t=ball.y-40;p2.y+=Math.max(-ai,Math.min(ai,(t-p2.y)*0.12));
     p2.y=Math.max(0,Math.min(H-80,p2.y));
-    if(ball.x<28&&ball.y>p1.y&&ball.y<p1.y+80){ball.vx=Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-p1.y-40)*0.12;ball.x=28;}
-    if(ball.x>W-28&&ball.y>p2.y&&ball.y<p2.y+80){ball.vx=-Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-p2.y-40)*0.12;ball.x=W-28;}
+    if(ball.x<28&&ball.y>p1.y&&ball.y<p1.y+80){ball.vx=Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-p1.y-40)*0.12;ball.x=28;FX.burst(28,ball.y,"#22d3ee");}
+    if(ball.x>W-28&&ball.y>p2.y&&ball.y<p2.y+80){ball.vx=-Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-p2.y-40)*0.12;ball.x=W-28;FX.burst(W-28,ball.y,"#f472b6");}
     trail.push({x:ball.x,y:ball.y});if(trail.length>14)trail.shift();
-    if(ball.x<0){p2.s++;serve(1);if(p2.s>=7)run=false;}if(ball.x>W){p1.s++;serve(-1);if(p1.s>=7)run=false;}
+    if(ball.x<0){p2.s++;FX.shake(12);serve(1);if(p2.s>=7)run=false;}if(ball.x>W){p1.s++;FX.say("Bod!");serve(-1);if(p1.s>=7)run=false;}
   }
-  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  FX.bg(ctx,W,H,230);
   ctx.strokeStyle="#222";ctx.setLineDash([8,12]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
   trail.forEach(function(t,i){ctx.fillStyle="rgba(255,255,255,"+(i/trail.length*0.4)+")";ctx.beginPath();ctx.arc(t.x,t.y,3,0,6.28);ctx.fill();});
   ctx.fillStyle="#fff";ctx.shadowColor="#fff";ctx.shadowBlur=10;
-  ctx.fillRect(12,p1.y,10,80);ctx.fillRect(W-22,p2.y,10,80);
+  ctx.fillStyle="#22d3ee";ctx.shadowColor="#22d3ee";ctx.fillRect(12,p1.y,10,80);ctx.fillStyle="#f472b6";ctx.shadowColor="#f472b6";ctx.fillRect(W-22,p2.y,10,80);ctx.fillStyle="#fff";ctx.shadowColor="#fff";
   ctx.beginPath();ctx.arc(ball.x,ball.y,7,0,6.28);ctx.fill();ctx.shadowBlur=0;
   ctx.font="bold 48px system-ui";ctx.textAlign="center";ctx.fillText(p1.s,W/2-60,50);ctx.fillText(p2.s,W/2+60,50);
-  if(!run){ctx.font="20px system-ui";ctx.fillText(p1.s>=7?"Vyhral jsi!":"Klikni pro start",W/2,H/2);}
+  FX.end(ctx,W,H);if(!run)FX.panel(ctx,W,H,p1.s>=7?"Vyhrál jsi!":p2.s>=7?"Prohrál jsi":"PONG","Ťukni a hraj");
   requestAnimationFrame(loop);
 }
 cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();p1.y=Math.max(0,Math.min(H-80,(e.clientY-r.top)*(H/r.height)-40));});

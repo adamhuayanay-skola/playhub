@@ -36,6 +36,7 @@ canvas{image-rendering:auto!important}
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
 <h1>STACK</h1><div class="sc" id="sc">0</div><canvas id="c" width="360" height="520"></canvas><p class="hint">Klik / Space = polozit</p>
 <script src="../js/smooth.js"></script>
+<script src="../js/fx.js"></script>
 <script>
 (function(){
 const cv=document.getElementById("c"),ctx=cv.getContext("2d"),scEl=document.getElementById("sc");
@@ -44,14 +45,14 @@ let stack=[],mov=null,score=0,play=false,over=false,spd=3;
 function col(i){return "hsl("+((i*37)%360)+",78%,55%)";}
 function start(){stack=[{x:W/2-50,y:H-60,w:100}];spd=3;score=0;scEl.textContent="0";over=false;play=true;spawn();}
 function spawn(){var p=stack[stack.length-1],w=p.w,y=p.y-BH-3,left=score%2===0;mov={x:left?-w:W,y:y,w:w,vx:left?spd:-spd};if(y<80){var dy=80-y;stack.forEach(function(b){b.y+=dy;});mov.y+=dy;stack=stack.filter(function(b){return b.y<H+40;});}}
-function drop(){if(over||!play){start();return;}if(!mov)return;var p=stack[stack.length-1],L=Math.max(mov.x,p.x),R=Math.min(mov.x+mov.w,p.x+p.w),nw=R-L;if(nw<6){play=false;over=true;mov=null;return;}stack.push({x:L,y:mov.y,w:nw});score++;scEl.textContent=score;spd=Math.min(7,3+score*0.15);mov=null;spawn();}
+function drop(){if(over||!play){start();return;}if(!mov)return;var p=stack[stack.length-1],L=Math.max(mov.x,p.x),R=Math.min(mov.x+mov.w,p.x+p.w),nw=R-L;if(nw<6){play=false;over=true;mov=null;return;}if(Math.abs(mov.x-p.x)<4){FX.say("Perfektní!");L=p.x;nw=p.w;}else FX.shake(5);FX.burst(L+nw/2,mov.y+BH,col(stack.length),18);stack.push({x:L,y:mov.y,w:nw});score++;scEl.textContent=score;spd=Math.min(7,3+score*0.15);mov=null;spawn();}
 function loop(){if(play&&mov){mov.x+=mov.vx;if(mov.x+mov.w>W+40)mov.vx=-Math.abs(spd);if(mov.x<-40)mov.vx=Math.abs(spd);}
-var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#312e81");g.addColorStop(1,"#0f172a");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#312e81");g.addColorStop(1,"#0f172a");FX.bg(ctx,W,H,(250+score*6)%360);
 function rr(x,y,w,h){ctx.beginPath();ctx.roundRect(x,y,w,h,5);ctx.fill();}
 stack.forEach(function(b,i){ctx.fillStyle=col(i);rr(b.x,b.y,b.w,BH);ctx.fillStyle="rgba(255,255,255,.2)";ctx.fillRect(b.x+3,b.y+2,b.w-6,5);});
 if(mov){ctx.fillStyle=col(stack.length);rr(mov.x,mov.y,mov.w,BH);}
-if(!play&&!over){ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",W/2,H/2);}
-if(over){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2-10);ctx.font="16px system-ui";ctx.fillText("Score "+score,W/2,H/2+20);}
+FX.end(ctx,W,H);if(!play&&!over)FX.panel(ctx,W,H,"STACK","Ťukni a stav věž");if(over)FX.panel(ctx,W,H,"Konec hry","Skóre "+score+" · ťukni znovu");if(0){ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("Klikni pro start",W/2,H/2);}
+if(0){ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 26px system-ui";ctx.textAlign="center";ctx.fillText("Game Over",W/2,H/2-10);ctx.font="16px system-ui";ctx.fillText("Score "+score,W/2,H/2+20);}
 requestAnimationFrame(loop);}
 cv.addEventListener("pointerdown",function(e){e.preventDefault();drop();});document.addEventListener("keydown",function(e){if(e.code==="Space"){e.preventDefault();drop();}});
 requestAnimationFrame(loop);

@@ -47,6 +47,7 @@ canvas{image-rendering:auto!important}
 <canvas id="c" width="480" height="560"></canvas>
 <p class="hint">Mys / touch = padlo · klik = start</p>
 <script src="../js/smooth.js"></script>
+<script src="../js/fx.js"></script>
 <script>
 const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;
 const W=480,H=560;
@@ -73,7 +74,7 @@ function loop(){
     if(ball.x<ball.r||ball.x>W-ball.r){ball.vx*=-1;ball.x=Math.max(ball.r,Math.min(W-ball.r,ball.x));}
     if(ball.y<ball.r)ball.vy=Math.abs(ball.vy);
     if(ball.y>H){
-      lives--;document.getElementById("lv").textContent=lives;
+      lives--;FX.shake(14);document.getElementById("lv").textContent=lives;
       if(lives<=0)run=false;
       else{ball={x:W/2,y:H-50,vx:4.2,vy:-5.2,r:7};run=false;}
     }
@@ -87,16 +88,16 @@ function loop(){
       if(!b.on||bounced)return;
       if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){
         bounced=true;b.on=false;if(Math.min(ball.x+ball.r-b.x,b.x+b.w-ball.x+ball.r)<Math.min(ball.y+ball.r-b.y,b.y+b.h-ball.y+ball.r))ball.vx*=-1;else ball.vy*=-1;score+=10;document.getElementById("sc").textContent=score;
-        burst(b.x+b.w/2,b.y+b.h/2,b.c);
+        FX.burst(b.x+b.w/2,b.y+b.h/2,b.c);
       }
     });
-    if(bricks.every(function(b){return !b.on;})){build();ball.vx*=1.05;ball.vy*=1.05;}
+    if(bricks.every(function(b){return !b.on;})){FX.say("Další vlna!");build();ball.vx*=1.05;ball.vy*=1.05;}
   }
   particles=particles.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.life-=0.04;return p.life>0;});
   // draw
   var grd=ctx.createLinearGradient(0,0,0,H);
   grd.addColorStop(0,"#0f172a");grd.addColorStop(1,"#020617");
-  ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+  FX.bg(ctx,W,H,260);
   bricks.forEach(function(b){
     if(!b.on)return;
     ctx.fillStyle=b.c;
@@ -112,11 +113,8 @@ function loop(){
   ctx.shadowColor="#fbbf24";ctx.shadowBlur=10;
   ctx.fillStyle="rgba(251,191,36,.35)";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r+4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(ball.x-2,ball.y-2,Math.max(2,ball.r*0.35),0,Math.PI*2);ctx.fill();
   ctx.shadowBlur=0;
-  if(!run){
-    ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="#fff";ctx.font="bold 20px system-ui";ctx.textAlign="center";
-    ctx.fillText(lives<=0?"Game Over · klikni":"Klikni pro start",W/2,H/2);
-  }
+  FX.end(ctx,W,H);
+  if(!run)FX.panel(ctx,W,H,lives<=0?"Konec hry":"Připraven?",lives<=0?"Skóre "+score+" · ťukni znovu":"Ťukni a hraj");
   requestAnimationFrame(loop);
 }
 function roundRect(ctx,x,y,w,h,r){
