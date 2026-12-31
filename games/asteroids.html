@@ -10,7 +10,8 @@ h1{margin-bottom:6px;letter-spacing:.08em}
 #sc{margin-bottom:8px;font-weight:700}
 canvas{border:2px solid #334155;border-radius:12px;max-width:96vw;background:#000;cursor:pointer}
 .hint{margin-top:10px;color:#64748b;font-size:.8rem}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <button type="button" id="leave">&times;</button>
 <h1>ASTEROIDS</h1>
 <div id="sc">Score 0</div>
@@ -115,4 +116,5 @@ document.addEventListener("keyup",function(e){
 cv.addEventListener("pointerdown",function(){if(!run||dead)reset();else shoot();});
 requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script src="../js/game-ui.js"></script>
+</body></html>

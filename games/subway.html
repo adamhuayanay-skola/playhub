@@ -12,7 +12,8 @@ body{background:linear-gradient(#87CEEB,#E0F7FA);display:flex;flex-direction:col
 .hud span{background:rgba(0,0,0,.35);padding:4px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.3)}
 canvas{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4);max-width:96vw;border:3px solid #fff}
 .hint{margin-top:8px;color:#546E7A;font-size:.8rem;font-family:system-ui}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <div class="logo">Subway Surfers</div>
 <div class="hud"><span>\uD83E\uDE99 <b id="coins">0</b></span><span>SCORE <b id="sc">0</b></span></div>
 <canvas id="c" width="420" height="600"></canvas>
@@ -218,4 +219,5 @@ canvas.addEventListener("pointerup",e=>{
   } else if(dy<-30)doJump();else if(dy>30)doSlide();else doJump();
 });
 tick();
-</script></body></html>
+</script><script src="../js/game-ui.js"></script>
+</body></html>

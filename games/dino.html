@@ -9,7 +9,8 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .hud{width:min(700px,96vw);display:flex;justify-content:flex-end;gap:16px;font:bold 14px Courier New,monospace;margin-bottom:4px;letter-spacing:1px}
 canvas{display:block;width:min(700px,96vw);image-rendering:pixelated;image-rendering:crisp-edges;background:#f7f7f7;cursor:pointer}
 .hint{margin-top:10px;font-size:12px;color:#999}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <div class="hud"><span>HI <b id="hi">00000</b></span><span id="sc">00000</span></div>
 <canvas id="c" width="700" height="200"></canvas>
 <p class="hint">SPACE / TAP = jump</p>
@@ -41,4 +42,5 @@ document.addEventListener("keydown",function(e){if(e.code==="Space"||e.code==="A
 canvas.addEventListener("pointerdown",function(e){e.preventDefault();jump();});
 requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script src="../js/game-ui.js"></script>
+</body></html>
