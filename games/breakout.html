@@ -103,7 +103,7 @@ function loop(){
     if(!b.on)return;
     ctx.fillStyle=b.c;
     roundRect(ctx,b.x,b.y,b.w,b.h,4);ctx.fill();
-    ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(b.x+3,b.y+2,b.w-6,4);
+    ctx.fillStyle="rgba(255,255,255,.38)";ctx.fillRect(b.x+3,b.y+2,b.w-6,4);ctx.fillStyle="rgba(15,23,42,.28)";ctx.fillRect(b.x+2,b.y+b.h-4,b.w-4,3);ctx.strokeStyle="rgba(255,255,255,.22)";ctx.lineWidth=1;roundRect(ctx,b.x+.5,b.y+.5,b.w-1,b.h-1,4);ctx.stroke();
   });
   particles.forEach(function(p){
     ctx.globalAlpha=p.life;ctx.fillStyle=p.c;

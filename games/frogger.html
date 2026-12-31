@@ -126,6 +126,8 @@ function loop(){
     ctx.lineTo(40+i*65,(frame*0.5+i*8+6)%CS);
     ctx.stroke();
   }
+  // floating logs and turtle shells add the classic river detail
+  for(var l=0;l<3;l++){var lx=((l*151-frame*.7)%(W+120))-60,ly=24+l*38;ctx.fillStyle="#854d0e";ctx.beginPath();ctx.roundRect(lx,ly,92,18,9);ctx.fill();ctx.strokeStyle="#d6a15b";ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle="rgba(69,26,3,.55)";for(var k=0;k<3;k++){ctx.beginPath();ctx.moveTo(lx+18+k*25,ly+3);ctx.lineTo(lx+18+k*25,ly+15);ctx.stroke();}}
   // lilypads
   for(var p=0;p<5;p++){
     ctx.fillStyle="#16a34a";

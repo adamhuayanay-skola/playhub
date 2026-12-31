@@ -21,6 +21,7 @@ h1{margin-bottom:8px}
 #box.result{background:#1e293b;border-color:#38bdf8}
 #best{margin-top:14px;font-weight:700;color:#94a3b8}
 #hint{margin-top:10px;color:#64748b;font-size:.85rem}
+#box{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#334155,#172033 70%);border:3px solid #475569}#box.wait{background:radial-gradient(circle at 50% 35%,#fbbf24,#92400e 80%)}#box.go{background:radial-gradient(circle at 50% 35%,#86efac,#15803d 80%)}#box.result{background:radial-gradient(circle at 50% 35%,#334155,#0f172a 80%)}#box.result:after{content:'';position:absolute;left:12%;bottom:18px;height:9px;width:var(--reaction-score,20%);max-width:76%;border-radius:10px;background:linear-gradient(90deg,#22c55e,#a3e635);box-shadow:0 0 12px rgba(74,222,128,.5)}
 </style>
 <link rel="stylesheet" href="../css/game-ui.css">
 </head>
@@ -54,7 +55,7 @@ box.onclick=function(){
   if(state==="go"){
     var ms=Math.round(performance.now()-t0);
     state="result";box.className="result";
-    box.textContent=ms+" ms\nKlikni znovu";
+    box.textContent=ms+" ms\nKlikni znovu";box.style.setProperty("--reaction-score",Math.max(8,Math.min(76,76-ms*0.12))+"%");
     if(!best||ms<best){best=ms;localStorage.reactBest=best;bestEl.textContent="Nejlepsi: "+best+" ms";}
   }
 };

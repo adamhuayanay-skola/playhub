@@ -56,10 +56,10 @@ function loop(){
     if(ball.x<0){p2.s++;FX.shake(12);serve(1);if(p2.s>=7)run=false;}if(ball.x>W){p1.s++;FX.say("Bod!");serve(-1);if(p1.s>=7)run=false;}
   }
   FX.bg(ctx,W,H,230);
-  ctx.strokeStyle="#222";ctx.setLineDash([8,12]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=2;ctx.setLineDash([8,12]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
   trail.forEach(function(t,i){ctx.fillStyle="rgba(255,255,255,"+(i/trail.length*0.4)+")";ctx.beginPath();ctx.arc(t.x,t.y,3,0,6.28);ctx.fill();});
   ctx.fillStyle="#fff";ctx.shadowColor="#fff";ctx.shadowBlur=10;
-  ctx.fillStyle="#22d3ee";ctx.shadowColor="#22d3ee";ctx.fillRect(12,p1.y,10,80);ctx.fillStyle="#f472b6";ctx.shadowColor="#f472b6";ctx.fillRect(W-22,p2.y,10,80);ctx.fillStyle="#fff";ctx.shadowColor="#fff";
+  ctx.shadowBlur=0;ctx.fillStyle="#f8fafc";ctx.fillRect(12,p1.y,10,80);ctx.fillRect(W-22,p2.y,10,80);ctx.fillStyle="#fff";ctx.shadowColor="#fff";
   ctx.beginPath();ctx.arc(ball.x,ball.y,7,0,6.28);ctx.fill();ctx.shadowBlur=0;
   ctx.font="bold 48px system-ui";ctx.textAlign="center";ctx.fillText(p1.s,W/2-60,50);ctx.fillText(p2.s,W/2+60,50);
   FX.end(ctx,W,H);if(!run)FX.panel(ctx,W,H,p1.s>=7?"Vyhrál jsi!":p2.s>=7?"Prohrál jsi":"PONG","Ťukni a hraj");
