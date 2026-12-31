@@ -178,12 +178,24 @@ body.menu-closed .controls{left:0}
   .sidebar:not(.open){transform:translateX(-105%)}
   .sidebar.open{transform:translateX(0)}
 }
+
+.box strong, .box mark, .box .hi{
+  color:#fce7f3;
+  background:linear-gradient(120deg,rgba(192,132,252,.35),rgba(236,72,153,.25));
+  padding:0 .2em;
+  border-radius:6px;
+  font-weight:700;
+}
+.box mark{
+  background:linear-gradient(120deg,rgba(250,204,21,.35),rgba(251,146,60,.25));
+  color:#fff7ed;
+}
 </style>
 </head>
 <body>
 <div id="welcome">
   <h1>Retro Hry</h1>
-  <p>Prezentace školního projektu – web s klasickými hrami v prohlížeči.</p>
+  <p>Prezentace <strong>školního projektu</strong> – web s <strong>klasickými hrami</strong> v prohlížeči.</p>
   <button type="button" id="openBtn">Otevřít prezentaci</button>
 </div>
 
@@ -211,25 +223,25 @@ body.menu-closed .controls{left:0}
     <section class="section active" data-i="0">
       <h1>Úvod</h1>
       <div class="box">
-        <p><strong>Retro Hry</strong> je školní projekt – web s klasickými hrami, které běží přímo v prohlížeči.</p>
-        <p>Cíl byl udělat něco, co si může každý rovnou zahrát: bez instalace a bez účtu, stačí odkaz.</p>
-        <p>Web je na <strong>GitHub Pages</strong> a hry jsou napsané v HTML, CSS a JavaScriptu.</p>
+        <p><strong>Retro Hry</strong> je <strong>školní projekt</strong> – web s <strong>klasickými hrami</strong>, které běží přímo v <strong>prohlížeči</strong>.</p>
+        <p>Cíl byl udělat něco, co si může každý rovnou zahrát: <strong>bez instalace</strong> a <strong>bez účtu</strong>, stačí <strong>odkaz</strong>.</p>
+        <p>Web je na <strong>GitHub Pages</strong> a hry jsou napsané v <strong>HTML</strong>, <strong>CSS</strong> a <strong>JavaScriptu</strong>.</p>
       </div>
     </section>
 
     <section class="section" data-i="1">
       <h1>Co to je</h1>
       <div class="box">
-        <p>Hlavní stránka je hub – seznam karet s hrami. Na kartě je náhled a po kliknutí se hra otevře.</p>
-        <p>Jsou to klasiky jako Snake, Tetris nebo Pong. U her pro dva jde hrát proti kamarádovi nebo proti botovi.</p>
-        <p>Z každé hry se dá vrátit křížkem zpět na seznam.</p>
+        <p>Hlavní stránka je <strong>hub</strong> – seznam <strong>karet s hrami</strong>. Na kartě je <strong>náhled</strong> a po kliknutí se <strong>hra otevře</strong>.</p>
+        <p>Jsou to klasiky jako <strong>Snake</strong>, <strong>Tetris</strong> nebo <strong>Pong</strong>. U her pro dva jde hrát proti <strong>kamarádovi</strong> nebo proti <strong>botovi</strong>.</p>
+        <p>Z každé hry se dá vrátit <strong>křížkem</strong> zpět na seznam.</p>
       </div>
     </section>
 
     <section class="section" data-i="2">
       <h1>Hry</h1>
       <div class="box">
-        <p>Na webu je víc her najednou – arcade i puzzle:</p>
+        <p>Na webu je <strong>víc her najednou</strong> – <strong>arcade</strong> i <strong>puzzle</strong>:</p>
         <div class="game-grid">
           <div class="game-chip">Snake<small>Arcade</small></div>
           <div class="game-chip">Tetris<small>Puzzle</small></div>
@@ -247,48 +259,48 @@ body.menu-closed .controls{left:0}
           <div class="game-chip">Lights Out<small>Puzzle</small></div>
           <div class="game-chip">Test reakce<small>Arcade</small></div>
         </div>
-        <p style="margin-top:.9rem">Vybral jsem hry, které jsou známé, jednoduché na ovládání a jdou hrát i na školním Chromebooku.</p>
+        <p style="margin-top:.9rem">Vybral jsem hry, které jsou <strong>známé</strong>, <strong>jednoduché na ovládání</strong> a jdou hrát i na školním <strong>Chromebooku</strong>.</p>
       </div>
     </section>
 
     <section class="section" data-i="3">
       <h1>Technologie</h1>
       <div class="box">
-        <p><strong>HTML</strong> – kostra stránky. Říká prohlížeči, co na stránce je (text, tlačítka, herní plocha).</p>
-        <p><strong>CSS</strong> – vzhled. Barvy, velikosti, karty, animace a jak to vypadá na mobilu.</p>
-        <p><strong>JavaScript</strong> – logika. Pohyb, skóre, ovládání, boti, výhra a prohra.</p>
-        <p><strong>Canvas</strong> – plocha, na kterou se hry kreslí (had, kostky, překážky…).</p>
-        <p><strong>GitHub Pages</strong> – zdarma zveřejní web na internetu, stačí odkaz.</p>
-        <p>Žádný server ani databáze – vše běží v prohlížeči.</p>
+        <p><strong>HTML</strong> – <mark>kostra</mark> stránky. Říká prohlížeči, co na stránce je (text, tlačítka, herní plocha).</p>
+        <p><strong>CSS</strong> – <mark>vzhled</mark>. Barvy, velikosti, karty, animace a jak to vypadá na mobilu.</p>
+        <p><strong>JavaScript</strong> – <mark>logika</mark>. Pohyb, skóre, ovládání, boti, výhra a prohra.</p>
+        <p><strong>Canvas</strong> – <mark>plocha</mark>, na kterou se hry kreslí (had, kostky, překážky…).</p>
+        <p><strong>GitHub Pages</strong> – <mark>zdarma</mark> zveřejní web na internetu, stačí odkaz.</p>
+        <p>Žádný server ani databáze – vše běží v <strong>prohlížeči</strong>.</p>
       </div>
     </section>
 
     <section class="section" data-i="4">
       <h1>Design</h1>
       <div class="box">
-        <p>Hub je světlý a přehledný – fialový header a karty s náhledy her.</p>
-        <p>U her jsem chtěl, aby vypadaly líp než jen „čtverečky“, ale pořád měly retro nádech.</p>
-        <p>Důležité bylo, aby to šlo ovládat na PC i na telefonu.</p>
+        <p>Hub je <strong>světlý</strong> a <strong>přehledný</strong> – fialový header a karty s <strong>náhledy her</strong>.</p>
+        <p>U her jsem chtěl, aby vypadaly líp než jen „čtverečky“, ale pořád měly <strong>retro nádech</strong>.</p>
+        <p>Důležité bylo, aby to šlo ovládat na <strong>PC</strong> i na <strong>telefonu</strong>.</p>
       </div>
     </section>
 
     <section class="section" data-i="5">
       <h1>Jak vznikalo</h1>
       <div class="box">
-        <p>Nejdřív vznikl hub se seznamem her. Pak se postupně přidávaly jednotlivé hry.</p>
-        <p>Hodně času šlo na opravy: aby hry nebily chyby, šlo vidět skóre a ovládání dávalo smysl.</p>
-        <p>Některé hry se předělávaly víckrát, dokud nebyly stabilní.</p>
+        <p>Nejdřív vznikl <strong>hub</strong> se seznamem her. Pak se postupně přidávaly <strong>jednotlivé hry</strong>.</p>
+        <p>Hodně času šlo na <strong>opravy</strong>: aby hry neměly chyby, šlo vidět <strong>skóre</strong> a <strong>ovládání</strong> dávalo smysl.</p>
+        <p>Některé hry se <strong>předělávaly víckrát</strong>, dokud nebyly <strong>stabilní</strong>.</p>
       </div>
     </section>
 
     <section class="section" data-i="6">
       <h1>Co jsem se naučil</h1>
       <div class="box">
-        <p>Naučil jsem se pracovat s Canvasem a herní smyčkou, dávat web na GitHub Pages a testovat věci po jedné hře.</p>
-        <p>Také že malá chyba v kódu umí rozbít celou hru a že ovládání musí fungovat na klávesnici i na dotyk.</p>
+        <p>Naučil jsem se pracovat s <strong>Canvasem</strong> a <strong>herní smyčkou</strong>, dávat web na <strong>GitHub Pages</strong> a <strong>testovat</strong> věci po jedné hře.</p>
+        <p>Také že <strong>malá chyba</strong> v kódu umí rozbít celou hru a že ovládání musí fungovat na <strong>klávesnici</strong> i na <strong>dotyk</strong>.</p>
       </div>
       <div class="box" style="text-align:center">
-        <p>Díky za pozornost.</p>
+        <p><strong>Díky za pozornost.</strong></p>
         <p style="margin-top:.8rem">
           <a href="https://adamhuayanay-skola.github.io/playhub/" target="_blank" rel="noopener"
              style="display:inline-block;padding:.75rem 1.3rem;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:600;text-decoration:none">Otevřít web s hrami →</a>
