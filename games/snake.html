@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
-<title>Snake</title>
+<title>Snake v1.9 | PlayHub</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -103,7 +103,7 @@ canvas {
   var run = false;
   var dead = false;
   var acc = 0;
-  var eatPulse = 0; var blinkFrame = 0;
+  var eatPulse = 0; var blinkFrame = 0; var eatMouth = 0; var hitT = 0; var frame = 0;
   var last = 0;
   var scEl = document.getElementById("sc");
   var hiEl = document.getElementById("hi");
@@ -136,6 +136,7 @@ canvas {
     run = true;
     dead = false;
     acc = 0;
+    eatMouth = 0; hitT = 0;
   }
 
   function step() {
@@ -144,7 +145,7 @@ canvas {
 
     if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N) {
       dead = true;
-      run = false;
+      run = false; hitT = 120;
       if (score > hi) {
         hi = score;
         localStorage.setItem("snakeHi", hi);
@@ -156,7 +157,7 @@ canvas {
     for (var i = 0; i < snake.length; i++) {
       if (snake[i].x === head.x && snake[i].y === head.y) {
         dead = true;
-        run = false;
+        run = false; hitT = 120;
         if (score > hi) {
           hi = score;
           localStorage.setItem("snakeHi", hi);
@@ -170,7 +171,7 @@ canvas {
 
     if (head.x === food.x && head.y === food.y) {
       score += 1;
-      eatPulse = 1;
+      eatPulse = 1; eatMouth = 18;
       scEl.textContent = score;
       food = randomFood();
     } else {
@@ -221,6 +222,24 @@ canvas {
       ctx.arc(cx + dir.x * 5 + dir.y * 5, cy + dir.y * 5 - dir.x * 5, 1.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+      // Mouth opens on every bite, with a quick chomping animation.
+      var mouthAngle = Math.atan2(dir.y, dir.x);
+      var mouthOpen = eatMouth > 0 ? 0.62 + Math.sin(eatMouth * 0.9) * 0.18 : 0.16;
+      ctx.save(); ctx.fillStyle = "#064e3b"; ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.arc(cx, cy, 10.5, mouthAngle - mouthOpen, mouthAngle + mouthOpen); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    // Collision reaction like Flappy Bird: bright stars burst around the snake's head.
+    if (hitT > 0 && snake.length) {
+      var sh = snake[0], sx = sh.x * S + S / 2, sy = sh.y * S + S / 2;
+      ctx.save(); ctx.textAlign = "center"; ctx.font = "bold 20px system-ui";
+      for (var q = 0; q < 5; q++) {
+        var a = frame * 0.14 + q * (Math.PI * 2 / 5);
+        ctx.fillStyle = q % 2 ? "#fff59d" : "#fde047";
+        ctx.fillText("✦", sx + Math.cos(a) * 25, sy - 23 + Math.sin(a) * 12);
+      }
+      ctx.restore();
     }
 
     if (!run && !dead) {
@@ -249,7 +268,7 @@ canvas {
     if (!last) last = t;
     var dt = t - last;
     last = t;
-    blinkFrame++; eatPulse *= 0.82; if (eatPulse < 0.025) eatPulse = 0;
+    frame++; blinkFrame++; if (eatMouth > 0) eatMouth--; if (hitT > 0) hitT--; eatPulse *= 0.82; if (eatPulse < 0.025) eatPulse = 0;
     if (run) {
       acc += dt;
       while (acc >= MS) {
