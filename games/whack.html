@@ -257,16 +257,7 @@ h1 { margin-bottom: 10px; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
 
     var mole = document.createElement("div");
     mole.className = "mole";
-    mole.innerHTML =
-      '<span class="ear l"><i></i></span>' +
-      '<span class="ear r"><i></i></span>' +
-      '<span class="body"></span>' +
-      '<span class="eye l"></span>' +
-      '<span class="eye r"></span>' +
-      '<span class="snout"></span>' +
-      '<span class="nose"></span>' +
-      '<span class="paw l"></span>' +
-      '<span class="paw r"></span>';
+    mole.innerHTML = '<span class="mole-art" aria-hidden="true"><i class="mole-ear left"></i><i class="mole-ear right"></i><i class="mole-eye left"></i><i class="mole-eye right"></i><i class="mole-muzzle"></i><i class="mole-nose"></i><i class="mole-tooth"></i></span>';
 
     var dirt = document.createElement("div");
     dirt.className = "dirt";

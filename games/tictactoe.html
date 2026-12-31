@@ -51,7 +51,7 @@ button,a,.cell,.btn,.tile,.card-face{
   transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
 }
 canvas{image-rendering:auto!important}
- .board{gap:9px;padding:12px;background:linear-gradient(145deg,#334155,#0f172a);border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.3)}.cell{background:linear-gradient(145deg,#27364a,#172235);box-shadow:inset 0 2px 0 rgba(255,255,255,.07),0 5px 10px rgba(0,0,0,.2);font-family:ui-rounded,system-ui,sans-serif;font-size:3rem}.cell.x{text-shadow:0 0 18px rgba(56,189,248,.45)}.cell.o{text-shadow:0 0 18px rgba(244,114,182,.45)}
+ .board{gap:9px;padding:12px;background:linear-gradient(145deg,#334155,#0f172a);border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.3)}.cell{background:linear-gradient(145deg,#27364a,#172235);box-shadow:inset 0 2px 0 rgba(255,255,255,.07),0 5px 10px rgba(0,0,0,.2);font-family:ui-rounded,system-ui,sans-serif;font-size:3rem}.cell.x{font-weight:1000;-webkit-text-stroke:3px currentColor;text-shadow:0 0 18px rgba(56,189,248,.55);animation:markDraw .34s cubic-bezier(.2,.85,.25,1) both}.cell.o{font-weight:1000;-webkit-text-stroke:3px currentColor;text-shadow:0 0 18px rgba(244,114,182,.55);animation:markDraw .34s cubic-bezier(.2,.85,.25,1) both}@keyframes markDraw{0%{opacity:0;transform:scale(.35) rotate(-18deg)}65%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
 </style><link rel="stylesheet" href="../css/game-ui.css">
 </head><body>
 <button type="button" id="leave">&times;</button>
@@ -115,10 +115,20 @@ function botPlay(){
   for(i=0;i<e.length;i++){b[e[i]]="O";if(lines(b)==="O"){move=e[i];b[e[i]]=null;break;}b[e[i]]=null;}
   if(move==null){for(i=0;i<e.length;i++){b[e[i]]="X";if(lines(b)==="X"){move=e[i];b[e[i]]=null;break;}b[e[i]]=null;}}
   if(move==null){
-    if(Math.random()<0.15&&e.length){
-      var pref=e.filter(function(i){return i===4||i%2===0;});
-      move=(pref.length?pref:e)[(Math.random()*(pref.length||e.length))|0];
-    }else move=minimax(b,true).i;
+    // Score every legal reply, then randomize among equally good choices.
+    // The bot remains strategic without repeating the same opening every round.
+    var ranked=[],bestScore=-Infinity;
+    for(i=0;i<e.length;i++){
+      var candidate=e[i];b[candidate]="O";var value=minimax(b,false).s;b[candidate]=null;
+      if(value>bestScore){bestScore=value;ranked=[candidate];}
+      else if(value===bestScore)ranked.push(candidate);
+    }
+    if(ranked.length){
+      // A little variety in non-forced positions, while never ignoring an immediate win/block.
+      var safe=ranked.filter(function(v){return v===4||v%2===0;});
+      var pool=safe.length&&Math.random()<0.55?safe:ranked;
+      move=pool[(Math.random()*pool.length)|0];
+    }
   }
   if(move==null)move=e[0];
   setTimeout(function(){place(move,"O");},280+Math.random()*250);

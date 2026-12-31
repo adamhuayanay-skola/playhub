@@ -15,7 +15,7 @@ canvas{border-radius:16px;max-width:96vw;cursor:pointer;touch-action:none;box-sh
 .modal[hidden]{display:none!important}
 .panel{background:#fff;color:#0f172a;border-radius:20px;padding:28px 22px;width:min(340px,100%);text-align:center}
 .panel h2{font-size:1.8rem;font-weight:900;margin-bottom:8px}
-.panel.red h2{color:#dc2626}.panel.yellow h2{color:#ca8a04}.panel.draw h2{color:#475569}
+.panel.red h2{color:#dc2626}.panel.blue h2{color:#2563eb}.panel.draw h2{color:#475569}
 .panel p{color:#64748b;margin-bottom:14px}
 .panel button{display:block;width:100%;margin:8px 0;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:1rem}
 .btn-blue{background:#1d4ed8;color:#fff}.btn-gray{background:#e2e8f0;color:#0f172a}.btn-purple{background:#7c3aed;color:#fff}
@@ -95,7 +95,7 @@ function showWin(color){
   var text=document.getElementById("winText");
   if(color===0){panel.className="panel draw";title.textContent="Remiza!";text.textContent="Deska je plna";}
   else if(color===1){panel.className="panel red";title.textContent="Cervena vyhrala!";text.textContent=vsBot?"Vyhral jsi!":"4 v rade";}
-  else{panel.className="panel yellow";title.textContent="Zluta vyhrala!";text.textContent=vsBot?"Bot vyhral":"4 v rade";}
+  else{panel.className="panel blue";title.textContent="Modra vyhrala!";text.textContent=vsBot?"Bot vyhral":"4 v rade";}
   document.getElementById("st").textContent=title.textContent;
   document.getElementById("winModal").hidden=false;
 }
@@ -120,7 +120,7 @@ function finishDrop(){
   if(vsBot){
     if(turn===1)document.getElementById("st").textContent="Ty (cervena)";
     else{document.getElementById("st").textContent="Bot tahne...";setTimeout(botMove,280);}
-  }else document.getElementById("st").textContent="Hraje: "+(turn===1?"Cervena":"Zluta");
+  }else document.getElementById("st").textContent="Hraje: "+(turn===1?"Cervena":"Modra");
 }
 
 function botMove(){
@@ -140,7 +140,7 @@ function drawDisc(x,y,color,scale){
   ctx.beginPath();ctx.arc(cx+1.5,cy+2.5,rad,0,Math.PI*2);ctx.fillStyle="rgba(0,0,0,.28)";ctx.fill();
   var g=ctx.createRadialGradient(cx-rad*0.28,cy-rad*0.32,1,cx,cy,rad);
   if(color===1){g.addColorStop(0,"#fecaca");g.addColorStop(0.4,"#f87171");g.addColorStop(1,"#dc2626");}
-  else if(color===2){g.addColorStop(0,"#fef08a");g.addColorStop(0.4,"#facc15");g.addColorStop(1,"#ca8a04");}
+  else if(color===2){g.addColorStop(0,"#bfdbfe");g.addColorStop(0.4,"#3b82f6");g.addColorStop(1,"#1e40af");}
   else{g.addColorStop(0,"#334155");g.addColorStop(1,"#020617");}
   ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
   if(color){
@@ -168,13 +168,9 @@ function loop(ts){
     var p=Math.min(1,anim.t/anim.dur);
     // smooth ease-in, tiny bounce at end
     var e;
-    if(p<0.88){
-      var q=p/0.88;
-      e=q*q;
-    }else{
-      var b=(p-0.88)/0.12;
-      e=1-Math.sin(b*Math.PI)*0.08*(1-b);
-    }
+    // Smooth cubic ease-out with a very small settling bounce.
+    var q=1-Math.pow(1-p,3);
+    e=p<0.9?q:Math.min(1,q+Math.sin((p-0.9)/0.1*Math.PI)*0.012);
     anim.y=anim.startY+(anim.targetY-anim.startY)*e;
     if(p>=1){
       anim.y=anim.targetY;

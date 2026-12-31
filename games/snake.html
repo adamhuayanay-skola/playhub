@@ -12,7 +12,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #dbe4ee;
+  background: radial-gradient(ellipse at 50% 0%, #1d4739, #071713 75%);
   font-family: system-ui, Arial, sans-serif;
   color: #0f172a;
   user-select: none;
@@ -177,35 +177,14 @@ canvas {
   }
 
   function draw() {
-    // light field
-    ctx.fillStyle = "#f8fafc";
-    ctx.fillRect(0, 0, 400, 400);
+    // Deep green arcade garden with subtle inset grid.
+    var bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,"#102b25");bg.addColorStop(1,"#071713");ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
+    var i,j;for(i=0;i<N;i++)for(j=0;j<N;j++){ctx.fillStyle=(i+j)%2===0?"rgba(116,190,135,.055)":"rgba(0,0,0,.035)";ctx.fillRect(i*S,j*S,S,S);}
+    // Glowing apple with a leaf.
+    var fx=food.x*S+S/2,fy=food.y*S+S/2;ctx.save();ctx.translate(fx,fy);ctx.shadowColor="#fb405b";ctx.shadowBlur=13;ctx.fillStyle="#ef334f";ctx.beginPath();ctx.moveTo(0,-5);ctx.bezierCurveTo(-17,-18,-20,4,-8,12);ctx.quadraticCurveTo(0,18,8,12);ctx.bezierCurveTo(20,4,17,-18,0,-5);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#8b4a2b";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(2,-14);ctx.stroke();ctx.fillStyle="#5ee28b";ctx.beginPath();ctx.ellipse(8,-12,7,3,-.4,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(-6,-3,3,5,-.4,0,Math.PI*2);ctx.fill();ctx.restore();
+    // Segments connect visually, with a bright head and soft green glow.
+    for(i=snake.length-1;i>=0;i--){var seg=snake[i],pad=i===0?1:2,x=seg.x*S+pad,y=seg.y*S+pad,sz=S-pad*2;var grad=ctx.createLinearGradient(x,y,x+sz,y+sz);grad.addColorStop(0,i===0?"#c2ff9a":"#6ee7a0");grad.addColorStop(.48,i===0?"#43d66f":"#24b66a");grad.addColorStop(1,"#087a50");ctx.fillStyle=grad;if(i===0){ctx.shadowColor="#42e58b";ctx.shadowBlur=12;}ctx.beginPath();ctx.roundRect(x,y,sz,sz, i===0?9:8);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="rgba(220,255,230,.22)";ctx.lineWidth=1;ctx.stroke();}
 
-    // checkerboard
-    var i, j;
-    for (i = 0; i < N; i++) {
-      for (j = 0; j < N; j++) {
-        if ((i + j) % 2 === 0) {
-          ctx.fillStyle = "#e8eef5";
-          ctx.fillRect(i * S, j * S, S, S);
-        }
-      }
-    }
-
-    // food
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath();
-    ctx.arc(food.x * S + S / 2, food.y * S + S / 2, S * 0.32, 0, Math.PI * 2);
-    ctx.fill();
-
-    // classic grid-aligned snake segments with connected square bodies
-    for (i = snake.length - 1; i >= 0; i--) {
-      var seg = snake[i], pad = i === 0 ? 1 : 2;
-      var grad = ctx.createLinearGradient(seg.x*S,seg.y*S,seg.x*S+S,seg.y*S+S);
-      grad.addColorStop(0,i===0?"#86efac":"#4ade80");grad.addColorStop(1,i===0?"#16a34a":"#15803d");
-      ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(seg.x*S+pad,seg.y*S+pad,S-pad*2,S-pad*2,5);ctx.fill();
-      ctx.strokeStyle="rgba(20,83,45,.28)";ctx.lineWidth=1;ctx.stroke();
-    }
 
     // eyes on head
     if (snake.length > 0) {
@@ -214,17 +193,17 @@ canvas {
       var cy = h.y * S + S / 2;
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 4 - dir.y * 4, cy + dir.y * 4 + dir.x * 4, 2.5, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 - dir.y * 5, cy + dir.y * 5 + dir.x * 5, 3.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 4 + dir.y * 4, cy + dir.y * 4 - dir.x * 4, 2.5, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 + dir.y * 5, cy + dir.y * 5 - dir.x * 5, 3.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "#14532d";
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 4 - dir.y * 4, cy + dir.y * 4 + dir.x * 4, 1.2, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 - dir.y * 5, cy + dir.y * 5 + dir.x * 5, 1.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(cx + dir.x * 4 + dir.y * 4, cy + dir.y * 4 - dir.x * 4, 1.2, 0, Math.PI * 2);
+      ctx.arc(cx + dir.x * 5 + dir.y * 5, cy + dir.y * 5 - dir.x * 5, 1.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -267,11 +246,11 @@ canvas {
 
   document.addEventListener("keydown", function (e) {
     var k = e.key;
+    if (!run) reset();
     if ((k === "ArrowUp" || k === "w" || k === "W") && dir.y === 0) nextDir = { x: 0, y: -1 };
     if ((k === "ArrowDown" || k === "s" || k === "S") && dir.y === 0) nextDir = { x: 0, y: 1 };
     if ((k === "ArrowLeft" || k === "a" || k === "A") && dir.x === 0) nextDir = { x: -1, y: 0 };
     if ((k === "ArrowRight" || k === "d" || k === "D") && dir.x === 0) nextDir = { x: 1, y: 0 };
-    if (!run) reset();
     e.preventDefault();
   });
 
@@ -290,5 +269,5 @@ canvas {
 })();
 </script>
 <script src="../js/game-ui.js"></script>
-</body>
+<style id="touch-pad-style">.touch-pad{position:fixed;z-index:9999;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;border-radius:18px;background:rgba(5,12,24,.76);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(10px);touch-action:none}.touch-pad button{min-width:48px;height:48px;padding:0 12px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:linear-gradient(145deg,#334155,#172033);color:#f8fafc;font-size:1.15rem;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}.touch-pad button.action{background:linear-gradient(145deg,#0e7490,#164e63)}.touch-pad button:active,.touch-pad button.down{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.3)}@media(min-width:900px){.touch-pad{opacity:.68}.touch-pad:hover{opacity:1}}body{padding-bottom:76px!important}</style><div class="touch-pad" aria-label="Dotykove ovladani"><button type="button" class="" data-code="ArrowUp" data-tap="1" aria-label="↑">↑</button><button type="button" class="" data-code="ArrowLeft" data-tap="1" aria-label="←">←</button><button type="button" class="" data-code="ArrowDown" data-tap="1" aria-label="↓">↓</button><button type="button" class="" data-code="ArrowRight" data-tap="1" aria-label="→">→</button></div><script>(function(){var pad=document.querySelector(".touch-pad");if(!pad)return;function send(type,code){var key=code==="Space"?" ":code;document.dispatchEvent(new KeyboardEvent(type,{bubbles:true,code:code,key:key,repeat:false}));}pad.querySelectorAll("button").forEach(function(btn){var code=btn.dataset.code,tap=btn.dataset.tap==="1",down=false;var repeatId=null;function press(e){e.preventDefault();if(down)return;down=true;btn.classList.add("down");send("keydown",code);if(tap){setTimeout(function(){send("keyup",code);down=false;btn.classList.remove("down");},70);}else{repeatId=setInterval(function(){if(down)send("keydown",code);},95);}}function release(e){if(!down)return;e.preventDefault();if(repeatId){clearInterval(repeatId);repeatId=null;}if(!tap)send("keyup",code);down=false;btn.classList.remove("down");}btn.addEventListener("pointerdown",press);btn.addEventListener("pointerup",release);btn.addEventListener("pointercancel",release);btn.addEventListener("lostpointercapture",release);});})();</script></body>
 </html>
