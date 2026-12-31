@@ -149,3 +149,29 @@ a { color: inherit; }
 .game-card { box-shadow:0 12px 32px rgba(0,0,0,.12); }
 .game-card:hover { box-shadow:0 18px 42px rgba(0,0,0,.32),0 0 0 1px rgba(167,139,250,.16); }
 @media (max-width:650px) { .game-art { min-height:118px; } .game-art > span { width:62px;height:62px;border-radius:19px;font-size:2.35rem; } }
+
+
+/* PlayHub v1.6: compact school-project retro arcade menu */
+body.retro-home{background:radial-gradient(ellipse at 50% 0%,#17264a 0,#090b16 58%);min-height:100vh}
+.retro-home .home-wrap{width:min(1180px,100%);margin:0 auto;padding:54px 24px 70px}
+.school-heading{text-align:center;margin:0 auto 25px}
+.school-heading p{margin:0 0 7px;color:#aab1d1;font-size:.78rem;font-weight:800;letter-spacing:.28em}
+.school-heading h1{margin:0;font:700 clamp(2.8rem,8vw,5.2rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.07em;color:#f7f7ff}
+.school-heading h1 span{color:transparent;background:linear-gradient(100deg,#c4b5fd,#67e8f9);background-clip:text;-webkit-background-clip:text}
+.retro-home .home-search{display:flex;width:min(560px,100%);height:52px;margin:0 auto 26px;border:1px solid rgba(195,190,255,.22);border-radius:14px;background:#11182bcc;box-shadow:0 10px 35px #0003}
+.retro-home .home-search input{font-size:.98rem}
+.retro-home .catalog{max-width:none;padding:0;margin:0}
+.retro-home .game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.retro-home .game-card{border-radius:14px;background:#11182b;border-color:#273653}
+.retro-home .game-art.preview-art{height:150px;min-height:0;display:block;padding:0;position:relative;background:#11182b;overflow:hidden}
+.retro-home .preview-art svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s}
+.retro-home .game-card:hover .preview-art svg{transform:scale(1.055)}
+.retro-home .preview-art::before,.retro-home .preview-art::after{display:none}
+.retro-home .preview-art small{position:absolute;z-index:2;top:10px;left:11px;padding:4px 7px;border:1px solid #ffffff35;border-radius:6px;background:#080d1dbb;color:#e5edff;font-size:.56rem;letter-spacing:.12em}
+.retro-home .game-info{min-height:54px;padding:12px 13px}
+.retro-home .game-info h3{font-size:.92rem}
+.retro-home .play-icon{margin-left:auto}
+.retro-home .empty-state{margin-top:12px}
+@media(max-width:900px){.retro-home .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.retro-home .home-wrap{padding:38px 15px 48px}.school-heading{margin-bottom:20px}.retro-home .home-search{margin-bottom:18px}.retro-home .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.retro-home .game-art.preview-art{height:120px}.retro-home .game-info{padding:10px 11px}.retro-home .game-info h3{font-size:.84rem}}
+@media(max-width:360px){.retro-home .game-grid{gap:8px}.retro-home .game-art.preview-art{height:105px}}
