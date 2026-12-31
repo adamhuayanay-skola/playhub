@@ -24,7 +24,8 @@ button,a,.cell,.btn,.tile,.card-face{
   transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
 }
 canvas{image-rendering:auto!important}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <button type="button" id="leave">&times;</button>
 <h1>FROGGER</h1>
 <div id="sc">Score 0</div>
@@ -201,4 +202,5 @@ document.addEventListener("keydown",function(e){
 cv.addEventListener("pointerdown",function(){if(!run||dead)reset();});
 requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script src="../js/game-ui.js"></script>
+</body></html>

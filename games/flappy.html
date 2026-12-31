@@ -31,7 +31,8 @@ button,a,.cell,.btn,.tile,.card-face{
   transition:transform .18s ease,opacity .2s ease,background .2s ease,box-shadow .2s ease!important;
 }
 canvas{image-rendering:auto!important}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
 <h1>Flappy Bird</h1><canvas id="c" width="400" height="560"></canvas><p class="hint">Space / klik = mavnuti</p>
 <script src="../js/smooth.js"></script>
@@ -68,4 +69,5 @@ function loop(){
 document.addEventListener("keydown",function(e){if(e.code==="Space"){e.preventDefault();flap();}});cv.addEventListener("pointerdown",flap);
 requestAnimationFrame(loop);
 })();</script><script>(function(){var b=document.getElementById("leaveBtn");if(b)b.onclick=function(){if(history.length>1)history.back();else location.href="../index.html";};})();</script>
+<script src="../js/game-ui.js"></script>
 </body></html>

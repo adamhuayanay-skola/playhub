@@ -83,7 +83,8 @@ canvas{image-rendering:auto!important}
 
 .card,.mem-card,button.card{transition:transform .28s ease,background .28s ease,box-shadow .28s ease!important}
 .card:active{transform:scale(.96)}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">&times;</button>
 <h1>MEMORY MATCH</h1>
 <div class="hud">Tahy: <b id="m">0</b> · Pary: <b id="p">0</b>/<span id="total">12</span></div>
@@ -169,4 +170,5 @@ document.getElementById("again").onclick=init;
 init();
 })();
 </script>
+<script src="../js/game-ui.js"></script>
 </body></html>

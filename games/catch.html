@@ -10,7 +10,8 @@ h1{margin-bottom:6px}
 #sc{margin-bottom:8px;font-weight:800;font-size:1.1rem}
 canvas{border:3px solid #67e8f9;border-radius:12px;max-width:96vw;background:#f0f9ff;cursor:pointer;box-shadow:0 12px 28px rgba(8,47,73,.12)}
 .hint{margin-top:10px;color:#0369a1;font-size:.8rem}
-</style></head><body>
+</style><link rel="stylesheet" href="../css/game-ui.css">
+</head><body>
 <button type="button" id="leave">&times;</button>
 <h1>CATCH</h1>
 <div id="sc">Score: 0</div>
@@ -71,4 +72,5 @@ cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();b
 cv.addEventListener("pointerdown",function(){if(!run||over)reset();});
 requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script><script src="../js/game-ui.js"></script>
+</body></html>
