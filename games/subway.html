@@ -44,7 +44,7 @@ function spawn(z){
   }
 }
 function start(){if(!run){run=true;reset()}}
-function doJump(){if(jump===0&&slide===0){vy=-14;jump=1}}
+function doJump(){if(jump===0&&slide===0){vy=-14;jump=1;blinkPop=1}}
 function doSlide(){if(jump===0)slide=28}
 
 function tick(){
@@ -70,7 +70,7 @@ function tick(){
   }
   coins.forEach(c=>{
     if(!c.got&&c.lane===targetLane&&c.z>370&&c.z<450){
-      c.got=true;coinC++;score+=10;scEl.textContent=score;coinEl.textContent=coinC;
+      c.got=true;coinC++;score+=10;coinPop=24;scEl.textContent=score;coinEl.textContent=coinC;
     }
   });
   draw();requestAnimationFrame(tick);
@@ -210,7 +210,7 @@ document.addEventListener("keydown",e=>{
   if(e.code==="ArrowUp"||e.code==="Space"){e.preventDefault();start();doJump()}
   if(e.code==="ArrowDown"){e.preventDefault();start();doSlide()}
 });
-let tx=0,ty=0;
+let tx=0,ty=0,blinkPop=0,coinPop=0,crashPop=0;
 canvas.addEventListener("pointerdown",e=>{tx=e.clientX;ty=e.clientY;start()});
 canvas.addEventListener("pointerup",e=>{
   const dx=e.clientX-tx,dy=e.clientY-ty;
