@@ -17,6 +17,7 @@ canvas{border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4);max-width:96vw;b
 <div class="hud"><span>\uD83E\uDE99 <b id="coins">0</b></span><span>SCORE <b id="sc">0</b></span></div>
 <canvas id="c" width="420" height="600"></canvas>
 <p class="hint">Swipe / \u2190\u2192 lanes \u00b7 \u2191 jump \u00b7 \u2193 roll</p>
+<script src="../js/smooth.js"></script>
 <script>
 const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");
 const scEl=document.getElementById("sc"),coinEl=document.getElementById("coins");
@@ -90,7 +91,7 @@ function draw(){
     ctx.fillRect(x,280-h,48,h);
     ctx.fillStyle="#FFEB3B";
     for(let wy=0;wy<h-10;wy+=14)for(let wx=6;wx<40;wx+=12)
-      if(Math.random()>0.3)ctx.fillRect(x+wx,280-h+8+wy,5,7);
+      if((i*7+wy+wx)%5>1)ctx.fillRect(x+wx,280-h+8+wy,5,7);
     ctx.fillStyle="#5C6BC0";
   }
   // platform

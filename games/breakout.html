@@ -46,6 +46,7 @@ canvas{image-rendering:auto!important}
 <div class="sc">Score: <span id="sc">0</span> · Lives: <span id="lv">3</span></div>
 <canvas id="c" width="480" height="560"></canvas>
 <p class="hint">Mys / touch = padlo · klik = start</p>
+<script src="../js/smooth.js"></script>
 <script>
 const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;
 const W=480,H=560;
@@ -81,10 +82,11 @@ function loop(){
       ball.vx=(ball.x-(paddle.x+paddle.w/2))*0.16;
       ball.y=paddle.y-ball.r;
     }
+    var bounced=false;
     bricks.forEach(function(b){
-      if(!b.on)return;
+      if(!b.on||bounced)return;
       if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){
-        b.on=false;ball.vy*=-1;score+=10;document.getElementById("sc").textContent=score;
+        bounced=true;b.on=false;if(Math.min(ball.x+ball.r-b.x,b.x+b.w-ball.x+ball.r)<Math.min(ball.y+ball.r-b.y,b.y+b.h-ball.y+ball.r))ball.vx*=-1;else ball.vy*=-1;score+=10;document.getElementById("sc").textContent=score;
         burst(b.x+b.w/2,b.y+b.h/2,b.c);
       }
     });

@@ -34,6 +34,7 @@ canvas{image-rendering:auto!important}
 <button type="button" class="leave-btn" id="leaveBtn" title="Zpet">×</button>
 <h1>2048</h1><div class="hud"><div class="box"><div class="l">Score</div><div class="v" id="sc">0</div></div><div class="box"><div class="l">Best</div><div class="v" id="hi">0</div></div></div>
 <div class="board" id="board"></div><button class="btn" id="new">Nova hra</button><p class="hint">Sipky nebo swipe</p>
+<script src="../js/smooth.js"></script>
 <script>
 const boardEl=document.getElementById("board"),scEl=document.getElementById("sc"),hiEl=document.getElementById("hi");
 let grid,score=0,hi=+(localStorage.getItem("hi2048")||0);hiEl.textContent=hi;
@@ -43,7 +44,8 @@ function init(){grid=empty();score=0;scEl.textContent=0;add();add();render()}
 function cls(n){if(!n)return"";if(n<=2048)return"n"+n;return"nbig"}
 function render(){boardEl.innerHTML="";for(let r=0;r<4;r++)for(let c=0;c<4;c++){const n=grid[r][c];const d=document.createElement("div");d.className="cell "+(n?cls(n):"");d.textContent=n||"";boardEl.appendChild(d)}}
 function slide(row){const a=row.filter(x=>x);for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score+=a[i];a[i+1]=0}}const b=a.filter(x=>x);while(b.length<4)b.push(0);return b}
-function move(dir){const prev=JSON.stringify(grid);if(dir==="L")grid=grid.map(slide);if(dir==="R")grid=grid.map(r=>slide(r.slice().reverse()).reverse());if(dir==="U"){let t=grid[0].map((_,c)=>grid.map(r=>r[c]));t=t.map(slide);grid=t[0].map((_,r)=>t.map(row=>row[r]))}if(dir==="D"){let t=grid[0].map((_,c)=>grid.map(r=>r[c]));t=t.map(r=>slide(r.slice().reverse()).reverse());grid=t[0].map((_,r)=>t.map(row=>row[r]))}if(JSON.stringify(grid)!==prev){add();scEl.textContent=score;if(score>hi){hi=score;localStorage.setItem("hi2048",hi);hiEl.textContent=hi}}render()}
+function move(dir){const prev=JSON.stringify(grid);if(dir==="L")grid=grid.map(slide);if(dir==="R")grid=grid.map(r=>slide(r.slice().reverse()).reverse());if(dir==="U"){let t=grid[0].map((_,c)=>grid.map(r=>r[c]));t=t.map(slide);grid=t[0].map((_,r)=>t.map(row=>row[r]))}if(dir==="D"){let t=grid[0].map((_,c)=>grid.map(r=>r[c]));t=t.map(r=>slide(r.slice().reverse()).reverse());grid=t[0].map((_,r)=>t.map(row=>row[r]))}if(JSON.stringify(grid)!==prev){add();scEl.textContent=score;if(score>hi){hi=score;localStorage.setItem("hi2048",hi);hiEl.textContent=hi}}render();if(!["L","R","U","D"].some(canMove))scEl.textContent=score+" · Konec hry!"}
+function canMove(){return grid.some((r,i)=>r.some((v,j)=>!v||v===r[j+1]||(i<3&&v===grid[i+1][j])))}
 document.addEventListener("keydown",e=>{const m={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D"};if(m[e.key]){e.preventDefault();move(m[e.key])}});
 let tx,ty;document.addEventListener("pointerdown",e=>{tx=e.clientX;ty=e.clientY});document.addEventListener("pointerup",e=>{const dx=e.clientX-tx,dy=e.clientY-ty;if(Math.abs(dx)<30&&Math.abs(dy)<30)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?"R":"L");else move(dy>0?"D":"U")});
 document.getElementById("new").onclick=init;init();

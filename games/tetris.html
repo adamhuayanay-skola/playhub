@@ -33,6 +33,7 @@ canvas{image-rendering:auto!important}
 </div>
 </div>
 <p class="hint">Sipky pohyb/otoceni · Space hard drop</p>
+<script src="../js/smooth.js"></script>
 <script>
 const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");
 const COLS=10,ROWS=20,SZ=30;
@@ -65,7 +66,7 @@ function merge(){
 }
 function rotate(){
   const p=piece[0].map((_,i)=>piece.map(r=>r[i]).reverse());
-  if(!collide(0,0,p))piece=p;
+  for(const k of [0,-1,1,-2,2])if(!collide(k,0,p)){piece=p;x+=k;return;}
 }
 function clearLines(){
   let n=0;

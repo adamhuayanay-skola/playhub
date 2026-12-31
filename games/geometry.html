@@ -28,6 +28,7 @@ canvas{display:block;border-radius:4px;max-width:96vw;box-shadow:0 0 0 3px #222,
 <div class="topbar"><span class="att" id="att">Attempt 1</span><span class="pct" id="pct">0%</span></div>
 <div class="wrap"><canvas id="c" width="640" height="360"></canvas><div class="overlay" id="ov"></div></div>
 <p class="hint">Space / klik = skok</p>
+<script src="../js/smooth.js"></script>
 <script>
 const canvas=document.getElementById("c"),ctx=canvas.getContext("2d");
 const ov=document.getElementById("ov"),attEl=document.getElementById("att"),pctEl=document.getElementById("pct");

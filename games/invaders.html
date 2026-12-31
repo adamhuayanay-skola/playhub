@@ -39,6 +39,7 @@ h1{
 <div class="hud"><span>SCORE <b id="sc">0</b></span><span>HI <b id="hi">0</b></span></div>
 <canvas id="c" width="480" height="560"></canvas>
 <p class="hint">\u2190 \u2192 pohyb \u00b7 Space / klik = strelba</p>
+<script src="../js/smooth.js"></script>
 <script>
 (function(){
 document.getElementById("leave").onclick=function(){location.href="../index.html";};
@@ -51,7 +52,7 @@ function shoot(){if(!run||over){reset();return;}if(bullets.length<4)bullets.push
 function loop(){
 if(run&&!over){
 if(keys.L)ship.x-=5;if(keys.R)ship.x+=5;ship.x=Math.max(4,Math.min(W-36,ship.x));
-tick++;if(tick%36===0){var edge=false;for(var i=0;i<inv.length;i++){if(inv[i].alive&&(inv[i].x<8||inv[i].x>W-40))edge=true;}if(edge){dir*=-1;for(i=0;i<inv.length;i++)if(inv[i].alive)inv[i].y+=14;}else for(i=0;i<inv.length;i++)if(inv[i].alive)inv[i].x+=dir*10;}
+tick++;if(tick%36===0){var edge=false;for(var i=0;i<inv.length;i++){if(inv[i].alive&&((dir<0&&inv[i].x<8)||(dir>0&&inv[i].x>W-40)))edge=true;}if(edge){dir*=-1;for(i=0;i<inv.length;i++)if(inv[i].alive)inv[i].y+=14;}else for(i=0;i<inv.length;i++)if(inv[i].alive)inv[i].x+=dir*10;}
 for(i=bullets.length-1;i>=0;i--){bullets[i].y-=9;if(bullets[i].y<0){bullets.splice(i,1);continue;}for(var j=0;j<inv.length;j++){var a=inv[j];if(!a.alive)continue;if(bullets[i]&&bullets[i].x>a.x&&bullets[i].x<a.x+32&&bullets[i].y>a.y&&bullets[i].y<a.y+24){a.alive=false;bullets.splice(i,1);score+=10*(5-a.row);document.getElementById("sc").textContent=score;if(score>hi){hi=score;localStorage.invHi=hi;document.getElementById("hi").textContent=hi;}break;}}}
 for(i=0;i<inv.length;i++)if(inv[i].alive&&inv[i].y+24>=ship.y){over=true;run=false;}
 var left=false;for(i=0;i<inv.length;i++)if(inv[i].alive)left=true;if(!left)spawn();
