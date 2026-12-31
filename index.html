@@ -1,193 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Retro Hry</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,Arial,sans-serif;background:#f1f5f9;color:#0f172a;min-height:100vh}
-header{background:#4f46e5;color:#fff;padding:14px 20px;font-size:1.3rem;font-weight:800}
-.wrap{max-width:1040px;margin:0 auto;padding:16px}
-.hero{background:linear-gradient(135deg,#eef2ff,#ecfeff);border-radius:16px;padding:20px;margin:12px 0 16px;border:1px solid #e2e8f0}
-.hero h1{font-size:1.4rem;margin-bottom:4px}
-.hero p{color:#64748b}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
-a.card{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0f172a;border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-a.card:hover{border-color:#a5b4fc;transform:translateY(-3px)}
-.thumb{height:112px;background:#0f172a;overflow:hidden}
-.thumb canvas{width:100%;height:100%;display:block}
-.info{padding:10px 12px 12px}
-.info strong{display:block;font-size:.95rem}
-.info small{color:#64748b;font-size:.75rem}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="PlayHub – tvoje herní centrum. Zahraj si rychlé arkádovky, logické hry a klasiky přímo v prohlížeči.">
+  <title>PlayHub — Hry bez čekání</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>Retro Hry</header>
-<div class="wrap">
-  <div class="hero"><h1>Vyber hru</h1><p>Nahlady gameplaye · klikni na kartu</p>
-  <p style="margin-top:10px"><a href="prezentace.html" style="color:#4f46e5;font-weight:700;text-decoration:none">Prezentace projektu →</a></p>
-</div>
-  <div class="grid">
-    <a class="card" href="games/snake.html" data-g="snake"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Snake</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/tetris.html" data-g="tetris"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Tetris</strong><small>Puzzle</small></div></a>
-    <a class="card" href="games/pong.html" data-g="pong"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Pong</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/breakout.html" data-g="breakout"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Breakout</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/2048.html" data-g="g2048"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>2048</strong><small>Puzzle</small></div></a>
-    <a class="card" href="games/minesweeper.html" data-g="mines"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Minesweeper</strong><small>Puzzle</small></div></a>
-    <a class="card" href="games/flappy.html" data-g="flappy"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Flappy Bird</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/memory.html" data-g="memory"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Memory Match</strong><small>Puzzle</small></div></a>
-    <a class="card" href="games/tictactoe.html" data-g="ttt"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Tic Tac Toe</strong><small>1v1 / Bot</small></div></a>
-    <a class="card" href="games/stack.html" data-g="stack"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Stack</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/connect4.html" data-g="connect4"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Connect 4</strong><small>1v1 / Bot</small></div></a>
-    <a class="card" href="games/simon.html" data-g="simon"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Simon</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/frogger.html" data-g="frogger"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Frogger</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/catch.html" data-g="catch"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Catch</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/whack.html" data-g="whack"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Whack-a-Mole</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/reversi.html" data-g="reversi"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Reversi</strong><small>Deskovka / Bot</small></div></a>
-    <a class="card" href="games/hangman.html" data-g="hangman"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Sibenice</strong><small>Puzzle</small></div></a>
-    <a class="card" href="games/rps.html" data-g="rps"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Kamen-nuzky-papir</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/reaction.html" data-g="reaction"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Test reakce</strong><small>Arcade</small></div></a>
-    <a class="card" href="games/lightsout.html" data-g="lightsout"><div class="thumb"><canvas width="320" height="200"></canvas></div><div class="info"><strong>Lights Out</strong><small>Puzzle</small></div></a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PlayHub – domů"><span class="brand-mark">P</span><span>play<span class="brand-accent">hub</span></span></a>
+    <nav class="top-links" aria-label="Hlavní navigace"><a class="top-link active" href="#games">Hry</a><a class="top-link" href="#about">O projektu</a></nav>
+    <label class="search" for="gameSearch"><span aria-hidden="true">⌕</span><input id="gameSearch" type="search" placeholder="Hledat hru..." autocomplete="off"></label>
+  </header>
 
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> TVOJE DALŠÍ PAUZA ZAČÍNÁ TADY</span>
+        <h1>Vypni svět.<br><span>Zapni hru.</span></h1>
+        <p>Rychlé arkádovky, chytré puzzle a klasiky, které tě jen tak nepustí. Bez instalace. Přímo v prohlížeči.</p>
+        <a class="primary-btn" href="#games">Prozkoumat hry <span aria-hidden="true">↘</span></a>
+        <div class="hero-meta"><span><strong id="heroCount">26</strong> her v katalogu</span><i></i><span>100 % zdarma</span><i></i><span>Hraješ hned</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="float-card float-main"><span class="art-symbol">✦</span><b>GAME<br>ON</b><small>PLAYHUB ARCADE</small></div>
+        <div class="float-card float-small small-one">🎮</div><div class="float-card float-small small-two">⚡</div><div class="float-card float-small small-three">👾</div>
+      </div>
+    </section>
 
-
-  </div>
-</div>
-<script>
-function draw(id,cv){
-var ctx=cv.getContext("2d");
-var W=cv.width,H=cv.height;
-ctx.clearRect(0,0,W,H);
-try{
-if(id==="snake"){
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="#22c55e";ctx.lineWidth=16;ctx.lineCap="round";
-  ctx.beginPath();ctx.moveTo(36,H*0.55);ctx.quadraticCurveTo(120,H*0.55,150,H*0.35);ctx.quadraticCurveTo(200,H*0.2,250,H*0.5);ctx.stroke();
-  ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(250,H*0.5,11,0,6.28);ctx.fill();
-  ctx.fillStyle="#f43f5e";ctx.beginPath();ctx.arc(W-50,H*0.45,13,0,6.28);ctx.fill();
-}
-else if(id==="tetris"){
-  ctx.fillStyle="#0a0a12";ctx.fillRect(0,0,W,H);
-  var blocks=[[90,40,"#7dd3fc"],[126,40,"#7dd3fc"],[126,76,"#7dd3fc"],[162,76,"#7dd3fc"],[50,120,"#fde047"],[86,120,"#fde047"],[50,156,"#fde047"],[86,156,"#fde047"],[190,120,"#e9d5ff"],[226,120,"#e9d5ff"],[262,120,"#e9d5ff"],[226,156,"#e9d5ff"]];
-  for(var i=0;i<blocks.length;i++){ctx.fillStyle=blocks[i][2];ctx.fillRect(blocks[i][0],blocks[i][1],34,34);ctx.fillStyle="rgba(255,255,255,.3)";ctx.fillRect(blocks[i][0]+2,blocks[i][1]+2,30,8);}
-}
-else if(id==="pong"){
-  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="#333";ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle="#fff";ctx.fillRect(16,H*0.35,10,70);ctx.fillRect(W-26,H*0.45,10,70);
-  ctx.beginPath();ctx.arc(W*0.6,H*0.4,8,0,6.28);ctx.fill();
-  ctx.font="bold 26px Arial";ctx.textAlign="center";ctx.fillText("3",W/2-40,40);ctx.fillText("2",W/2+40,40);
-}
-else if(id==="breakout"){
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
-  var rows=["#f87171","#fb923c","#facc15","#4ade80","#60a5fa"];
-  for(var r=0;r<5;r++)for(var c=0;c<7;c++){ctx.fillStyle=rows[r];ctx.fillRect(14+c*42,14+r*18,38,14);}
-  ctx.fillStyle="#e2e8f0";ctx.fillRect(W/2-50,H-28,100,12);
-  ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(W/2+20,H-50,8,0,6.28);ctx.fill();
-}
-else if(id==="g2048"){
-  ctx.fillStyle="#bbada0";ctx.fillRect(0,0,W,H);
-  var grid=[[2,4,8,16],[32,64,2,4],[8,16,32,128],[4,2,8,256]];
-  var col={2:"#eee4da",4:"#ede0c8",8:"#f2b179",16:"#f59563",32:"#f67c5f",64:"#f65e3b",128:"#edcf72",256:"#edcc61"};
-  for(var r=0;r<4;r++)for(var c=0;c<4;c++){
-    var v=grid[r][c],x=16+c*74,y=14+r*46;
-    ctx.fillStyle=col[v]||"#f9f6f2";ctx.fillRect(x,y,66,40);
-    ctx.fillStyle=v<=4?"#776e65":"#f9f6f2";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText(String(v),x+33,y+26);
-  }
-}
-else if(id==="mines"){
-  ctx.fillStyle="#1e293b";ctx.fillRect(0,0,W,H);
-  for(var r=0;r<4;r++)for(var c=0;c<5;c++){
-    var x=18+c*58,y=16+r*44;
-    ctx.fillStyle="#0f172a";ctx.fillRect(x,y,52,38);
-    if((r+c)%4===0){ctx.fillStyle="#f87171";ctx.font="18px Arial";ctx.textAlign="center";ctx.fillText("*",x+26,y+26);}
-    else if((r+c)%3===0){ctx.fillStyle="#60a5fa";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("1",x+26,y+26);}
-  }
-}
-else if(id==="flappy"){
-  ctx.fillStyle="#70c5ce";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="rgba(255,255,255,.45)";ctx.beginPath();ctx.arc(70,40,28,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(95,40,22,0,6.28);ctx.fill();
-  ctx.fillStyle="#3d9b12";ctx.fillRect(210,0,48,72);ctx.fillRect(210,140,48,60);
-  ctx.fillStyle="#58c918";ctx.fillRect(204,64,60,16);ctx.fillRect(204,132,60,16);
-  ctx.fillStyle="#ded895";ctx.fillRect(0,H-32,W,32);
-  ctx.fillStyle="#f7d23a";ctx.beginPath();ctx.arc(95,105,16,0,6.28);ctx.fill();
-  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(101,100,5,0,6.28);ctx.fill();
-  ctx.fillStyle="#222";ctx.beginPath();ctx.arc(102,100,2.5,0,6.28);ctx.fill();
-  ctx.fillStyle="#f39c12";ctx.fillRect(108,102,14,6);
-  ctx.fillStyle="#fff";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("7",W/2,32);
-}
-else if(id==="memory"){
-  ctx.fillStyle="#1e1b4b";ctx.fillRect(0,0,W,H);
-  var em=["🍎","⭐","🔥","💎"];
-  for(var i=0;i<8;i++){
-    var x=16+(i%4)*74,y=20+Math.floor(i/4)*85;
-    if(i%2===0){ctx.fillStyle="#1e293b";ctx.fillRect(x,y,66,72);ctx.font="28px Arial";ctx.textAlign="center";ctx.fillText(em[i%4],x+33,y+46);}
-    else{ctx.fillStyle="#7c3aed";ctx.fillRect(x,y,66,72);ctx.fillStyle="#fff";ctx.font="bold 24px Arial";ctx.textAlign="center";ctx.fillText("?",x+33,y+46);}
-  }
-}
-else if(id==="ttt"){
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="#64748b";ctx.lineWidth=4;
-  ctx.beginPath();ctx.moveTo(W/3,16);ctx.lineTo(W/3,H-16);ctx.moveTo(2*W/3,16);ctx.lineTo(2*W/3,H-16);
-  ctx.moveTo(16,H/3);ctx.lineTo(W-16,H/3);ctx.moveTo(16,2*H/3);ctx.lineTo(W-16,2*H/3);ctx.stroke();
-  ctx.font="bold 40px Arial";ctx.textAlign="center";
-  ctx.fillStyle="#38bdf8";ctx.fillText("X",W/6,H/6+8);ctx.fillText("X",W/2,H/2+8);
-  ctx.fillStyle="#f472b6";ctx.fillText("O",5*W/6,H/6+8);ctx.fillText("O",W/6,5*H/6+8);
-}
-else if(id==="stack"){
-  ctx.fillStyle="#1e1b4b";ctx.fillRect(0,0,W,H);
-  for(var i=0;i<5;i++){
-    var w=160-i*12,x=(W-w)/2;
-    ctx.fillStyle="hsl("+((i*48)%360)+",80%,58%)";ctx.fillRect(x,H-28-i*28,w,24);
-    ctx.fillStyle="rgba(255,255,255,.25)";ctx.fillRect(x+4,H-28-i*28+3,w-8,6);
-  }
-  ctx.fillStyle="#c4b5fd";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.fillText("5",W/2,26);
-}
-else if(id==="connect4"){
-  ctx.fillStyle="#1d4ed8";ctx.fillRect(0,0,W,H);
-  var board=[[0,0,0,1,0,0,0],[0,0,2,1,0,0,0],[0,2,1,2,0,0,0],[1,2,1,2,1,0,0],[1,2,1,2,1,2,0],[1,2,1,2,1,2,1]];
-  for(var r=0;r<6;r++)for(var c=0;c<7;c++){
-    var cx=28+c*42,cy=22+r*28;
-    ctx.beginPath();ctx.arc(cx,cy,12,0,6.28);
-    ctx.fillStyle=board[r][c]===1?"#ef4444":(board[r][c]===2?"#eab308":"#0f172a");ctx.fill();
-  }
-}
-else if(id==="simon"){
-  ctx.fillStyle="#0a0a0a";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#22c55e";ctx.fillRect(30,18,120,80);
-  ctx.fillStyle="#ef4444";ctx.fillRect(170,18,120,80);
-  ctx.fillStyle="#eab308";ctx.fillRect(30,108,120,80);
-  ctx.fillStyle="#3b82f6";ctx.fillRect(170,108,120,80);
-}
-else if(id==="catch"){ctx.fillStyle="#e0f2fe";ctx.fillRect(0,0,W,H);ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(80,60,14,0,6.28);ctx.fill();ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.arc(200,40,12,0,6.28);ctx.fill();ctx.fillStyle="#b45309";ctx.fillRect(W/2-40,H-36,80,16);}
-else if(id==="reversi"){ctx.fillStyle="#065f46";ctx.fillRect(0,0,W,H);for(var i=0;i<4;i++)for(var j=0;j<3;j++){ctx.fillStyle="#059669";ctx.fillRect(40+i*60,30+j*50,50,44);ctx.beginPath();ctx.arc(65+i*60,52+j*50,14,0,6.28);ctx.fillStyle=(i+j)%2?"#111":"#f8fafc";ctx.fill();}}
-else if(id==="rps"){ctx.fillStyle="#312e81";ctx.fillRect(0,0,W,H);ctx.font="48px serif";ctx.textAlign="center";ctx.fillText("🪨",W/2-70,H/2+10);ctx.fillText("✂️",W/2,H/2+10);ctx.fillText("📄",W/2+70,H/2+10);}
-else if(id==="reaction"){ctx.fillStyle="#16a34a";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 28px system-ui";ctx.textAlign="center";ctx.fillText("TEĎ!",W/2,H/2+10);}
-else if(id==="lightsout"){ctx.fillStyle="#0b1020";ctx.fillRect(0,0,W,H);for(var i=0;i<5;i++)for(var j=0;j<3;j++){ctx.fillStyle=(i+j)%2?"#f59e0b":"#1f2937";ctx.beginPath();ctx.roundRect?ctx.roundRect(40+i*50,40+j*45,42,38,8):(ctx.fillRect(40+i*50,40+j*45,42,38));ctx.fill();}}
-else if(id==="hangman"){ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);ctx.strokeStyle="#94a3b8";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(40,170);ctx.lineTo(120,170);ctx.moveTo(60,170);ctx.lineTo(60,40);ctx.lineTo(140,40);ctx.lineTo(140,55);ctx.stroke();ctx.beginPath();ctx.arc(140,72,16,0,6.28);ctx.stroke();ctx.fillStyle="#e2e8f0";ctx.font="bold 22px system-ui";ctx.fillText("_ _ _ _ _",90,120);}
-else if(id==="whack"){ctx.fillStyle="#fef3c7";ctx.fillRect(0,0,W,H);ctx.fillStyle="#92400e";for(var i=0;i<3;i++)for(var j=0;j<2;j++){ctx.beginPath();ctx.arc(60+i*100,55+j*70,28,0,6.28);ctx.fill();}ctx.fillStyle="#a16207";ctx.beginPath();ctx.arc(160,55,20,0,6.28);ctx.fill();}
-else if(id==="frogger"){
-  ctx.fillStyle="#0f172a";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#0284c7";ctx.fillRect(0,0,W,28);
-  ctx.fillStyle="#4ade80";for(var p=0;p<5;p++){ctx.beginPath();ctx.arc(36+p*62,14,10,0,6.28);ctx.fill();}
-  ctx.fillStyle="#22c55e";ctx.fillRect(0,28,W,22);
-  ctx.fillStyle="#1f2937";ctx.fillRect(0,50,W,90);
-  ctx.strokeStyle="#fbbf24";ctx.setLineDash([10,12]);ctx.beginPath();ctx.moveTo(0,95);ctx.lineTo(W,95);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle="#ef4444";ctx.fillRect(24,58,56,22);ctx.fillStyle="#7dd3fc";ctx.fillRect(48,62,16,8);
-  ctx.fillStyle="#3b82f6";ctx.fillRect(150,100,60,22);ctx.fillStyle="#7dd3fc";ctx.fillRect(160,104,14,8);
-  ctx.fillStyle="#22c55e";ctx.fillRect(0,H-40,W,40);
-  ctx.fillStyle="#4ade80";ctx.beginPath();ctx.arc(W/2,H-18,14,0,6.28);ctx.fill();
-  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(W/2-5,H-22,3,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(W/2+5,H-22,3,0,6.28);ctx.fill();
-}
-else{ctx.fillStyle="#6366f1";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="bold 18px Arial";ctx.textAlign="center";ctx.fillText(id,W/2,H/2);}
-}catch(e){ctx.fillStyle="#334155";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff";ctx.font="16px Arial";ctx.textAlign="center";ctx.fillText(id,W/2,H/2);}
-}
-var cards=document.querySelectorAll("a.card");
-for(var i=0;i<cards.length;i++){
-  var a=cards[i],cv=a.querySelector("canvas");
-  if(cv)draw(a.getAttribute("data-g"),cv);
-}
-</script>
+    <section class="catalog" id="games">
+      <div class="section-heading"><div><span class="eyebrow muted-eyebrow">VYBER SI SVŮJ LEVEL</span><h2>Herní katalog<span>.</span></h2><p class="section-subtitle">Od rychlých reflexů po pořádné přemýšlení.</p></div><div class="result-count" id="resultCount">26 her</div></div>
+      <div class="filters" id="filters" aria-label="Filtrovat hry">
+        <button class="filter active" data-category="all" type="button">Všechny hry</button>
+        <button class="filter" data-category="arcade" type="button">⚡ Arcade</button>
+        <button class="filter" data-category="puzzle" type="button">🧩 Puzzle</button>
+        <button class="filter" data-category="strategy" type="button">♟ Strategie</button>
+        <button class="filter" data-category="classic" type="button">🕹 Klasiky</button>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <a class="game-card" href="games/snake.html" data-category="arcade" data-title="Snake"><div class="game-art art-green"><span>🐍</span><small>ARCADE</small></div><div class="game-info"><div><h3>Snake</h3><p>Klasika, která nikdy nekončí.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/tetris.html" data-category="puzzle" data-title="Tetris"><div class="game-art art-cyan"><span>🧱</span><small>PUZZLE</small></div><div class="game-info"><div><h3>Tetris</h3><p>Skládej, maž a vydrž co nejdéle.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/pong.html" data-category="classic" data-title="Pong"><div class="game-art art-blue"><span>🏓</span><small>KLASIKA</small></div><div class="game-info"><div><h3>Pong</h3><p>Jednoduchý souboj dvou hráčů.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/breakout.html" data-category="arcade" data-title="Breakout"><div class="game-art art-orange"><span>💥</span><small>ARCADE</small></div><div class="game-info"><div><h3>Breakout</h3><p>Rozbij všechny cihly.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/2048.html" data-category="puzzle" data-title="2048"><div class="game-art art-gold"><span>🔢</span><small>PUZZLE</small></div><div class="game-info"><div><h3>2048</h3><p>Spojuj čísla až k cíli.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/minesweeper.html" data-category="puzzle" data-title="Minesweeper"><div class="game-art art-slate"><span>💣</span><small>PUZZLE</small></div><div class="game-info"><div><h3>Minesweeper</h3><p>Odhal bezpečná políčka.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/flappy.html" data-category="arcade" data-title="Flappy Bird"><div class="game-art art-sky"><span>🐤</span><small>ARCADE</small></div><div class="game-info"><div><h3>Flappy Bird</h3><p>Proleť mezi překážkami.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/memory.html" data-category="puzzle" data-title="Memory Match"><div class="game-art art-violet"><span>🧠</span><small>PUZZLE</small></div><div class="game-info"><div><h3>Memory Match</h3><p>Otestuj svou paměť.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/tictactoe.html" data-category="strategy" data-title="Tic Tac Toe"><div class="game-art art-pink"><span>❎</span><small>STRATEGIE</small></div><div class="game-info"><div><h3>Tic Tac Toe</h3><p>Souboj X proti O.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/stack.html" data-category="arcade" data-title="Stack"><div class="game-art art-purple"><span>🗼</span><small>ARCADE</small></div><div class="game-info"><div><h3>Stack</h3><p>Postav co nejvyšší věž.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/connect4.html" data-category="strategy" data-title="Connect 4"><div class="game-art art-blue"><span>🔵</span><small>STRATEGIE</small></div><div class="game-info"><div><h3>Connect 4</h3><p>Spoj čtyři kameny do řady.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/simon.html" data-category="classic" data-title="Simon"><div class="game-art art-neon"><span>🟢</span><small>KLASIKA</small></div><div class="game-info"><div><h3>Simon</h3><p>Zapamatuj si barevnou sekvenci.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/frogger.html" data-category="arcade" data-title="Frogger"><div class="game-art art-green"><span>🐸</span><small>ARCADE</small></div><div class="game-info"><div><h3>Frogger</h3><p>Dostaň žabku bezpečně domů.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/catch.html" data-category="arcade" data-title="Catch"><div class="game-art art-orange"><span>🧺</span><small>ARCADE</small></div><div class="game-info"><div><h3>Catch</h3><p>Chytej padající předměty.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/whack.html" data-category="arcade" data-title="Whack-a-Mole"><div class="game-art art-gold"><span>🔨</span><small>ARCADE</small></div><div class="game-info"><div><h3>Whack-a-Mole</h3><p>Buď rychlejší než krtci.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/reversi.html" data-category="strategy" data-title="Reversi"><div class="game-art art-green"><span>⚫</span><small>STRATEGIE</small></div><div class="game-info"><div><h3>Reversi</h3><p>Převracej kameny a plánuj.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/hangman.html" data-category="puzzle" data-title="Šibenice"><div class="game-art art-violet"><span>🔤</span><small>PUZZLE</small></div><div class="game-info"><div><h3>Šibenice</h3><p>Uhádni skryté slovo.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/rps.html" data-category="classic" data-title="Kámen nůžky papír"><div class="game-art art-pink"><span>✊</span><small>KLASIKA</small></div><div class="game-info"><div><h3>Kámen, nůžky, papír</h3><p>Rozhodne rychlá volba.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/reaction.html" data-category="arcade" data-title="Test reakce"><div class="game-art art-neon"><span>⚡</span><small>ARCADE</small></div><div class="game-info"><div><h3>Test reakce</h3><p>Jak rychlé máš reflexy?</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/lightsout.html" data-category="puzzle" data-title="Lights Out"><div class="game-art art-gold"><span>💡</span><small>PUZZLE</small></div><div class="game-info"><div><h3>Lights Out</h3><p>Vypni všechna světla.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/asteroids.html" data-category="arcade" data-title="Asteroids"><div class="game-art art-space"><span>☄️</span><small>ARCADE</small></div><div class="game-info"><div><h3>Asteroids</h3><p>Vyhýbej se asteroidům.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/dino.html" data-category="classic" data-title="Dino Run"><div class="game-art art-slate"><span>🦖</span><small>KLASIKA</small></div><div class="game-info"><div><h3>Dino Run</h3><p>Přeskakuj překážky.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/geometry.html" data-category="arcade" data-title="Geometry Dash"><div class="game-art art-purple"><span>🔺</span><small>ARCADE</small></div><div class="game-info"><div><h3>Geometry Dash</h3><p>Načasuj každý skok.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/invaders.html" data-category="arcade" data-title="Space Invaders"><div class="game-art art-space"><span>👾</span><small>ARCADE</small></div><div class="game-info"><div><h3>Space Invaders</h3><p>Bráň planetu před invazí.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/race.html" data-category="arcade" data-title="Racing"><div class="game-art art-orange"><span>🏎️</span><small>ARCADE</small></div><div class="game-info"><div><h3>Racing</h3><p>Vyhni se provozu na trati.</p></div><span class="play-icon">↗</span></div></a>
+        <a class="game-card" href="games/slope.html" data-category="arcade" data-title="Slope"><div class="game-art art-cyan"><span>🟣</span><small>ARCADE</small></div><div class="game-info"><div><h3>Slope</h3><p>Udrž míč na nekonečné dráze.</p></div><span class="play-icon">↗</span></div></a>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span>🔎</span><h3>Žádná hra nenalezena</h3><p>Zkus jiný název nebo kategorii.</p></div>
+    </section>
+    <section class="about" id="about"><div class="about-icon">✦</div><div><span class="eyebrow muted-eyebrow">MALÝ PROJEKT, VELKÁ ZÁBAVA</span><h2>Hraj rovnou.<br><span>Bez zbytečností.</span></h2><p>PlayHub spojuje oblíbené herní klasiky a jednoduché arkádovky na jednom místě. Vyber si kartu a hra se otevře přímo v prohlížeči.</p></div><a class="text-link" href="#games">Zpátky ke hrám ↑</a></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>play<span class="brand-accent">hub</span></span></a><p>Malé herní centrum pro velké pauzy.</p><span class="copyright">© 2026 PlayHub</span></footer>
+  <script>
+    (function () {
+      var search = document.getElementById('gameSearch');
+      var filters = document.getElementById('filters');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.game-card'));
+      var count = document.getElementById('resultCount');
+      var empty = document.getElementById('emptyState');
+      var active = 'all';
+      function update() {
+        var query = search.value.trim().toLocaleLowerCase('cs');
+        var visible = 0;
+        cards.forEach(function (card) {
+          var categoryMatch = active === 'all' || card.dataset.category === active;
+          var queryMatch = !query || card.dataset.title.toLocaleLowerCase('cs').indexOf(query) !== -1;
+          var show = categoryMatch && queryMatch;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        count.textContent = visible + (visible === 1 ? ' hra' : visible >= 2 && visible <= 4 ? ' hry' : ' her');
+        empty.hidden = visible !== 0;
+      }
+      search.addEventListener('input', update);
+      filters.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-category]');
+        if (!button) return;
+        active = button.dataset.category;
+        filters.querySelectorAll('button').forEach(function (item) { item.classList.toggle('active', item === button); });
+        update();
+      });
+      document.getElementById('heroCount').textContent = cards.length;
+      update();
+    }());
+  </script>
 </body>
 </html>
